@@ -1,4 +1,5 @@
 using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Logging;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
@@ -6,7 +7,8 @@ using Tintelo.iOS.Utils.Extensions;
 namespace Tintelo.iOS.Services;
 
 public sealed class EntryRepository(
-	Database database)
+	Database database,
+	ILogger<EntryRepository> logger)
 {
 	static Entry? ReadEntry(
 		SqliteConnection connection,
@@ -157,13 +159,14 @@ public sealed class EntryRepository(
 				("$to", SqliteValues.ToText(to))),
 			cancellationToken);
 
-	public Task<Entry> CreateAsync(
+	public async Task<Entry> CreateAsync(
 		DateOnly date,
 		Mood mood,
 		string? note,
 		IReadOnlyList<Guid> activityIds,
-		CancellationToken cancellationToken = default) =>
-		database.WriteAsync((connection, transaction) =>
+		CancellationToken cancellationToken = default)
+	{
+		Entry entry = await database.WriteAsync((connection, transaction) =>
 		{
 			Guid id = Guid.CreateVersion7();
 			string? normalizedNote = string.IsNullOrWhiteSpace(note) ? null : note;
@@ -185,16 +188,21 @@ public sealed class EntryRepository(
 			ReplaceActivities(connection, transaction, id, activityIds);
 
 			return new Entry(id, date, mood, normalizedNote, ReadActivities(connection, transaction, id), now, now);
-		}, cancellationToken);
+		}, cancellationToken).ConfigureAwait(false);
 
-	public Task<bool> UpdateAsync(
+		logger.LogInformation("Created entry {Id} for {Date}.", entry.Id, date);
+		return entry;
+	}
+
+	public async Task<bool> UpdateAsync(
 		Guid id,
 		DateOnly date,
 		Mood mood,
 		string? note,
 		IReadOnlyList<Guid> activityIds,
-		CancellationToken cancellationToken = default) =>
-		database.WriteAsync((connection, transaction) =>
+		CancellationToken cancellationToken = default)
+	{
+		bool updated = await database.WriteAsync((connection, transaction) =>
 		{
 			using SqliteCommand command = connection.CreateCommand(
 				transaction,
@@ -214,12 +222,21 @@ public sealed class EntryRepository(
 
 			ReplaceActivities(connection, transaction, id, activityIds);
 			return true;
-		}, cancellationToken);
+		}, cancellationToken).ConfigureAwait(false);
 
-	public Task<bool> DeleteAsync(
+		if (updated)
+			logger.LogInformation("Updated entry {Id} for {Date}.", id, date);
+		else
+			logger.LogWarning("Could not update entry {Id} because it does not exist.", id);
+
+		return updated;
+	}
+
+	public async Task<bool> DeleteAsync(
 		Guid id,
-		CancellationToken cancellationToken = default) =>
-		database.WriteAsync((connection, transaction) =>
+		CancellationToken cancellationToken = default)
+	{
+		bool deleted = await database.WriteAsync((connection, transaction) =>
 		{
 			using SqliteCommand command = connection.CreateCommand(
 				transaction,
@@ -227,5 +244,13 @@ public sealed class EntryRepository(
 				("$id", id.ToString("D")));
 
 			return command.ExecuteNonQuery() == 1;
-		}, cancellationToken);
+		}, cancellationToken).ConfigureAwait(false);
+
+		if (deleted)
+			logger.LogInformation("Deleted entry {Id}.", id);
+		else
+			logger.LogWarning("Could not delete entry {Id} because it does not exist.", id);
+
+		return deleted;
+	}
 }

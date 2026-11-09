@@ -11,7 +11,7 @@ public sealed class Database(
 {
 	static class Migrations
 	{
-		const int CurrentVersion = 1;
+		public const int CurrentVersion = 1;
 	
 	
 		static int ReadVersion(
@@ -88,7 +88,7 @@ public sealed class Database(
 			command.ExecuteNonQuery();
 		}
 	
-		public static void Apply(
+		public static int Apply(
 			SqliteConnection connection,
 			CancellationToken cancellationToken = default)
 		{
@@ -101,7 +101,7 @@ public sealed class Database(
 			{
 				case < 0:
 				case > CurrentVersion:
-					throw new InvalidOperationException($"Database schema version {version} is not supported (current version: {CurrentVersion}).");
+					throw new InvalidOperationException($"Database schema version {version} is not supported; current version: {CurrentVersion}.");
 				
 				case < 1:
 					ApplyVersion1(connection, transaction);
@@ -110,6 +110,8 @@ public sealed class Database(
 			
 			cancellationToken.ThrowIfCancellationRequested();
 			transaction.Commit();
+
+			return version;
 		}
 	}
 	
@@ -156,9 +158,12 @@ public sealed class Database(
 				""";
 			command.ExecuteNonQuery();
 			
-			Migrations.Apply(opened, cancellationToken);
+			int version = Migrations.Apply(opened, cancellationToken);
 			stopwatch.Stop();
 			
+			if (version != Migrations.CurrentVersion)
+				logger.LogInformation("Migrated database schema from version {From} to {To}.", version, Migrations.CurrentVersion);
+
 			logger.LogInformation("Opened database at '{DatabasePath}' in {Elapsed} ms.", Paths.Database, stopwatch.ElapsedMilliseconds);
 			return connection = opened;
 		}
@@ -177,6 +182,11 @@ public sealed class Database(
 		try
 		{
 			return await Task.Run(operation, cancellationToken).ConfigureAwait(false);
+		}
+		catch (Exception ex) when (ex is not OperationCanceledException)
+		{
+			logger.LogError(ex, "Database operation failed.");
+			throw;
 		}
 		finally
 		{
@@ -273,7 +283,8 @@ public sealed class Database(
 				
 				cancellationToken.ThrowIfCancellationRequested();
 				File.Move(stagingPath, destination);
-				
+
+				logger.LogInformation("Created database snapshot at '{SnapshotPath}'.", destination);
 				return true;
 			}
 			finally

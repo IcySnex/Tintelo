@@ -1,4 +1,5 @@
 using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Logging;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
@@ -6,7 +7,8 @@ using Tintelo.iOS.Utils.Extensions;
 namespace Tintelo.iOS.Services;
 
 public sealed class ActivityRepository(
-	Database database)
+	Database database,
+	ILogger<ActivityRepository> logger)
 {
 	const string SelectAll = "SELECT Id, Name, Icon, Color, IsArchived, SortOrder FROM Activity ORDER BY IsArchived, SortOrder, Name, Id;";
 	const string SelectActive = "SELECT Id, Name, Icon, Color, IsArchived, SortOrder FROM Activity WHERE IsArchived = 0 ORDER BY SortOrder, Name, Id;";
@@ -56,7 +58,7 @@ public sealed class ActivityRepository(
 	public Task<IReadOnlyList<Activity>> GetAsync(
 		bool includeArchived = false,
 		CancellationToken cancellationToken = default) =>
-		database.ReadAsync((connection, transaction) =>
+		database.ReadAsync<IReadOnlyList<Activity>>((connection, transaction) =>
 		{
 			using SqliteCommand command = connection.CreateCommand(
 				transaction,
@@ -68,16 +70,17 @@ public sealed class ActivityRepository(
 			while (reader.Read())
 				activities.Add(ReadActivity(reader));
 
-			return (IReadOnlyList<Activity>)activities;
+			return activities;
 		}, cancellationToken);
 
 	
-	public Task<Activity> CreateAsync(
+	public async Task<Activity> CreateAsync(
 		string name,
 		ActivityIcon? icon,
 		string color,
-		CancellationToken cancellationToken = default) =>
-		database.WriteAsync((connection, transaction) =>
+		CancellationToken cancellationToken = default)
+	{
+		Activity activity = await database.WriteAsync((connection, transaction) =>
 		{
 			Guid id = Guid.CreateVersion7();
 			string trimmedName = name.Trim();
@@ -99,17 +102,22 @@ public sealed class ActivityRepository(
 			command.ExecuteNonQuery();
 
 			return new Activity(id, trimmedName, icon, trimmedColor, false, sortOrder);
-		}, cancellationToken);
+		}, cancellationToken).ConfigureAwait(false);
 
-	
-	public Task<bool> UpdateAsync(
+		logger.LogInformation("Created activity {Id}.", activity.Id);
+		return activity;
+	}
+
+
+	public async Task<bool> UpdateAsync(
 		Guid id,
 		string name,
 		ActivityIcon? icon,
 		string color,
 		bool isArchived,
-		CancellationToken cancellationToken = default) =>
-		database.WriteAsync((connection, transaction) =>
+		CancellationToken cancellationToken = default)
+	{
+		bool updated = await database.WriteAsync((connection, transaction) =>
 		{
 			using SqliteCommand command = connection.CreateCommand(
 				transaction,
@@ -125,16 +133,25 @@ public sealed class ActivityRepository(
 				("$isArchived", isArchived ? 1 : 0));
 
 			return command.ExecuteNonQuery() == 1;
-		}, cancellationToken);
+		}, cancellationToken).ConfigureAwait(false);
 
-	
-	public Task<string> MoveAsync(
+		if (updated)
+			logger.LogInformation("Updated activity {Id}.", id);
+		else
+			logger.LogWarning("Could not update activity {Id} because it does not exist.", id);
+
+		return updated;
+	}
+
+
+	public async Task<string> MoveAsync(
 		Guid id,
 		Guid? previousId,
 		Guid? nextId,
 		bool isArchived,
-		CancellationToken cancellationToken = default) =>
-		database.WriteAsync((connection, transaction) =>
+		CancellationToken cancellationToken = default)
+	{
+		string sortOrder = await database.WriteAsync((connection, transaction) =>
 		{
 			string? previous = previousId is Guid previousKey
 				? ReadSortOrder(connection, transaction, previousKey)
@@ -169,14 +186,19 @@ public sealed class ActivityRepository(
 				throw new InvalidOperationException("The activity could not be moved.");
 
 			return sortOrder;
-		}, cancellationToken);
+		}, cancellationToken).ConfigureAwait(false);
+
+		logger.LogInformation("Moved activity {Id} to sort order '{SortOrder}'; archived: {IsArchived}.", id, sortOrder, isArchived);
+		return sortOrder;
+	}
 
 
-	public Task<int> SetArchivedAsync(
+	public async Task<int> SetArchivedAsync(
 		IReadOnlyCollection<Guid> ids,
 		bool isArchived,
-		CancellationToken cancellationToken = default) =>
-		database.WriteAsync((connection, transaction) =>
+		CancellationToken cancellationToken = default)
+	{
+		int count = await database.WriteAsync((connection, transaction) =>
 		{
 			using SqliteCommand command = connection.CreateCommand(
 				transaction,
@@ -189,7 +211,11 @@ public sealed class ActivityRepository(
 				("$ids", SerializeIds(ids)));
 
 			return command.ExecuteNonQuery();
-		}, cancellationToken);
+		}, cancellationToken).ConfigureAwait(false);
+
+		logger.LogInformation("{Action} {Count} of {Requested} activities.", isArchived ? "Archived" : "Unarchived", count, ids.Count);
+		return count;
+	}
 
 	public async Task<bool> SetArchivedAsync(
 		Guid id,
@@ -198,10 +224,11 @@ public sealed class ActivityRepository(
 		await SetArchivedAsync([id], isArchived, cancellationToken).ConfigureAwait(false) == 1;
 	
 	
-	public Task<int> DeleteAsync(
+	public async Task<int> DeleteAsync(
 		IReadOnlyCollection<Guid> ids,
-		CancellationToken cancellationToken = default) =>
-		database.WriteAsync((connection, transaction) =>
+		CancellationToken cancellationToken = default)
+	{
+		int count = await database.WriteAsync((connection, transaction) =>
 		{
 			using SqliteCommand command = connection.CreateCommand(
 				transaction,
@@ -209,7 +236,11 @@ public sealed class ActivityRepository(
 				("$ids", SerializeIds(ids)));
 
 			return command.ExecuteNonQuery();
-		}, cancellationToken);
+		}, cancellationToken).ConfigureAwait(false);
+
+		logger.LogInformation("Deleted {Count} of {Requested} activities.", count, ids.Count);
+		return count;
+	}
 
 	public async Task<bool> DeleteAsync(
 		Guid id,

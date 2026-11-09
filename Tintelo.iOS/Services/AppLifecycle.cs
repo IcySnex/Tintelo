@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using SkeleKit;
 using Tintelo.iOS.Models.Config;
+using Tintelo.iOS.Utils;
 using Tintelo.iOS.ViewModels.Calendar;
 
 namespace Tintelo.iOS.Services;
@@ -16,7 +17,14 @@ internal sealed class AppLifecycle(
 {
 	public async Task StartAsync()
 	{
-		logger.LogInformation("App has started.");
+		AppDomain.CurrentDomain.UnhandledException += (_, e) => logger.LogCritical(e.ExceptionObject as Exception, "Unhandled exception; terminating: {IsTerminating}.", e.IsTerminating);
+		TaskScheduler.UnobservedTaskException += (_, e) => logger.LogError(e.Exception, "Unobserved task exception.");
+
+		logger.LogInformation(
+			"App has started; version: {Version}, device: {Device}, OS: {OperatingSystem}.",
+			SystemInfo.GetAppVersion(),
+			SystemInfo.GetDeviceModel(),
+			SystemInfo.GetOperatingSystem());
 
 		config.Theme.Apply();
 
@@ -35,11 +43,26 @@ internal sealed class AppLifecycle(
 		await calendar.LoadAsync();
 	}
 
+	public Task StopAsync()
+	{
+		logger.LogInformation("App is stopping.");
+
+		return Task.CompletedTask;
+	}
+	
+	
 	public Task EnterForegroundAsync()
 	{
 		logger.LogInformation("App has entered foreground.");
-		
+
 		currentDay.Refresh();
+
+		return Task.CompletedTask;
+	}
+
+	public Task EnterBackgroundAsync()
+	{
+		logger.LogInformation("App has entered background.");
 
 		return Task.CompletedTask;
 	}

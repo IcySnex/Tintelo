@@ -50,7 +50,6 @@ public sealed class SimpleStorage(
 
 		if (value is null)
 		{
-			logger.LogInformation("Value is null, removing '{Key}'...", key);
 			RemoveValue(key);
 			return;
 		}
@@ -97,6 +96,8 @@ public sealed class SimpleStorage(
 			default:
 				throw new NotSupportedException($"Values of type {typeof(T).Name} are not supported.");
 		}
+
+		logger.LogInformation("Set '{Key}' to '{Value}'.", key, value);
 	}
 
 	public void RemoveValue(

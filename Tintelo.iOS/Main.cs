@@ -34,7 +34,6 @@ SkeleApplication.CreateBuilder()
 		services.AddSingleton<BackupHandler>();
 		services.AddSingleton<ActivityRepository>();
 		services.AddSingleton<EntryRepository>();
-		services.AddSingleton<SystemInfo>();
 		services.AddSingleton<MoodPaletteCatalog>();
 		services.AddSingleton<CalendarProvider>();
 		services.AddSingleton<CurrentDay>();

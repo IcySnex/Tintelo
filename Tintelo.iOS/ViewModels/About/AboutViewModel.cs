@@ -1,10 +1,9 @@
-using System.Reflection;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Logging;
-using Tintelo.iOS.Services;
+using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.ViewModels.About;
@@ -12,13 +11,11 @@ namespace Tintelo.iOS.ViewModels.About;
 public partial class AboutViewModel(
 	ILogger<AboutViewModel> logger,
 	INavigator navigator,
-	IMailer mailer,
-	SystemInfo systemInfo)
+	IMailer mailer)
 {
-	public const string ContactEmail = "lao43919@gmail.com";
+	public string ContactEmail = "lao43919@gmail.com";
 	
-	
-	public string Version { get; } = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0";
+	public string Version { get; } = SystemInfo.GetAppVersion();
 
 
 	[RelayCommand]
@@ -43,9 +40,9 @@ public partial class AboutViewModel(
 				Subject = Texts.About_Contact_Mail_Subject,
 				Body = Texts.About_Contact_Mail_Body.Format(
 					Version,
-					systemInfo.GetDeviceModel(),
-					systemInfo.GetOperatingSystem(),
-					systemInfo.GetBatteryLevel())
+					SystemInfo.GetDeviceModel(),
+					SystemInfo.GetOperatingSystem(),
+					SystemInfo.GetBatteryLevel())
 			};
 
 			if (LogFiles.GetLatestPath() is string logPath)

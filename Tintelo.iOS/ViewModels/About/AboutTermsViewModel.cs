@@ -5,11 +5,9 @@ using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.ViewModels.About;
 
-public class AboutTermsViewModel
+public class AboutTermsViewModel(
+	AboutViewModel aboutViewModel)
 {
-	static readonly DateTime EffectiveDate = new(2026, 9, 13);
-
-	
 	static Span Title(string content) =>
 		new(content + '\n')
 		{
@@ -45,7 +43,7 @@ public class AboutTermsViewModel
 	
 	public Span[] Text { get; } =
 	[
-		Footnote(Texts.About_Terms_0_Intoduction.Format(EffectiveDate.ToString(Texts.DateTime_Format_yMMMMd, CultureInfo.InvariantCulture))),
+		Footnote(Texts.About_Terms_0_Intoduction.Format(new DateTime(2026, 9, 13).ToString(Texts.DateTime_Format_yMMMMd, CultureInfo.InvariantCulture))),
 		NewLine(),
 		Title(Texts.About_Terms_1_Use),
 		NewLineSmol(),
@@ -87,6 +85,6 @@ public class AboutTermsViewModel
 		NewLineSmol(),
 		Body(Texts.About_Terms_10_Government_Content),
 		NewLine(),
-		Footnote(Texts.About_Terms_11_End.Format(AboutViewModel.ContactEmail))
+		Footnote(Texts.About_Terms_11_End.Format(aboutViewModel.ContactEmail))
 	];
 }

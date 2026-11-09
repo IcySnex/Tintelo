@@ -1,11 +1,10 @@
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
-using Microsoft.Extensions.Logging;
 
-namespace Tintelo.iOS.Services;
+namespace Tintelo.iOS.Utils;
 
-public partial class SystemInfo(
-	ILogger<SystemInfo> logger)
+public partial class SystemInfo
 {
 	// ReSharper disable once InconsistentNaming
 	[LibraryImport("libc", StringMarshalling = StringMarshalling.Utf8)]
@@ -17,10 +16,11 @@ public partial class SystemInfo(
 		uint newlen);
 
 
-	public string GetDeviceModel()
+	public static string GetAppVersion() =>
+		Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.0.0";
+
+	public static string GetDeviceModel()
 	{
-		logger.LogInformation("Getting device model...");
-		
 		byte[] modelIdentifierBytes = new byte[256];
 		int size = 256;
 
@@ -28,21 +28,15 @@ public partial class SystemInfo(
 		return $"{UIDevice.CurrentDevice.Model} ({identifier})";
 	}
 
-	public string GetOperatingSystem()
+	public static string GetOperatingSystem() =>
+		$"{UIDevice.CurrentDevice.SystemName} ({UIDevice.CurrentDevice.SystemVersion})";
+
+	public static int GetBatteryLevel()
 	{
-		logger.LogInformation("Getting operating system...");
-
-		return $"{UIDevice.CurrentDevice.SystemName} ({UIDevice.CurrentDevice.SystemVersion})";
-	}
-
-	public int GetBatteryLevel()
-	{
-		logger.LogInformation("Getting batter level...");
-
 		UIDevice.CurrentDevice.BatteryMonitoringEnabled = true;
 		float level = UIDevice.CurrentDevice.BatteryLevel;
 		UIDevice.CurrentDevice.BatteryMonitoringEnabled = false;
-		
+
 		return (int)(level * 100);
 	}
 }

@@ -1,0 +1,60 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using SkeleKit;
+using Tintelo.iOS.Models.Journal;
+using Tintelo.iOS.Utils.Extensions;
+
+namespace Tintelo.iOS.ViewModels.Settings;
+
+public partial class SettingsNewActivityViewModel(
+	INavigator navigator) : ObservableObject
+{
+	public static Color[] Presets { get; } =
+	[
+		Color.FromHex(0x2A9D8F),
+		Color.FromHex(0x8AB17D),
+		Color.FromHex(0xE9C46A),
+		Color.FromHex(0xF4A261),
+		Color.FromHex(0xE76F51),
+		Color.FromHex(0xD17A9E),
+		Color.FromHex(0x8A7AA5),
+		Color.FromHex(0x6C7BD9),
+		Color.FromHex(0x457B9D),
+		Color.FromHex(0x636366),
+		Color.FromHex(0xFFFFFF)
+	];
+
+	
+	[ObservableProperty]
+	public partial ActivityIcon? Icon { get; set; }
+
+	[ObservableProperty]
+	[NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+	public partial string Name { get; set; } = string.Empty;
+	
+
+	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(Color))]
+	public partial Color? SelectedPreset { get; set; } = Presets[0];
+
+	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(Color))]
+	public partial double Hue { get; set; } = 0.2052;
+
+	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(Color))]
+	public partial double Saturation { get; set; } = 0.4020;
+
+	public Color Color => SelectedPreset ?? Color.FromHsb(Hue, Saturation, 0.8);
+
+	
+	[RelayCommand(CanExecute = nameof(CanSave))]
+	Task SaveAsync()
+	{
+		return navigator.PopAsync();
+	}
+	
+	public bool CanSave() =>
+		!string.IsNullOrWhiteSpace(Name);
+	
+}

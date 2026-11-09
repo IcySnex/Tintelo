@@ -96,7 +96,7 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 	
 	[RelayCommand]
 	Task AddAsync() =>
-		navigator.PushAsync<SettingsAddActivityViewModel>();
+		navigator.PushAsync<SettingsNewActivityViewModel>();
 
 
 	[RelayCommand]

@@ -294,4 +294,13 @@
 	<data name="Settings_Entries_Activities_Delete_Description" xml:space="preserve">
 		<value>This deletes the activity from all past entries forever. OwO, scary!</value>
 	</data>
+	<data name="Settings_Entries_Activities_New" xml:space="preserve">
+		<value>New Activity</value>
+	</data>
+	<data name="Settings_Entries_Activities_Save" xml:space="preserve">
+		<value>Save</value>
+	</data>
+	<data name="Settings_Entries_Activities_Name" xml:space="preserve">
+		<value>Name</value>
+	</data>
 </root>

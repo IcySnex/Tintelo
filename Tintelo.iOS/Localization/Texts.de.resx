@@ -294,4 +294,13 @@
 	<data name="Settings_Entries_Activities_Delete_Description" xml:space="preserve">
 		<value>Das löscht das Element für immer aus allen alten Einträgen. OwO, gruselig!</value>
 	</data>
+	<data name="Settings_Entries_Activities_New" xml:space="preserve">
+		<value>Neue Aktivität</value>
+	</data>
+	<data name="Settings_Entries_Activities_Save" xml:space="preserve">
+		<value>Speichern</value>
+	</data>
+	<data name="Settings_Entries_Activities_Name" xml:space="preserve">
+		<value>Name</value>
+	</data>
 </root>

@@ -79,7 +79,7 @@ public class SettingsActivitiesView : ContentView<SettingsActivitiesViewModel>
 		Content = collectionView = new CollectionView<Activity, ActivitySection>
 		{
 			Layout = CollectionLayout.List(true),
-			SeparatorInsets = new(64, 0, 12, 0),
+			SeparatorInsets = new(56, 0, 16, 0),
 			SelectsOnlyWhileEditing = true,
 			ReordersOnlyWhileEditing = true,
 

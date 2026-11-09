@@ -149,14 +149,19 @@ public class ColorSlider : NativeView
 
 
 		void Grab(
-			bool grabbed) =>
+			bool grabbed)
+		{
+			if (!OperatingSystem.IsIOSVersionAtLeast(26))
+				return;
+
 			AnimateNotify(0.4, 0, 0.6f, 0, UIViewAnimationOptions.BeginFromCurrentState, () =>
 			{
+#pragma warning disable CA1416
 				thumb.Transform = grabbed ? CGAffineTransform.MakeScale(1.75f, 1.75f) : CGAffineTransform.MakeIdentity();
 				ring.Alpha = grabbed ? 0 : 1;
-
-				if (OperatingSystem.IsIOSVersionAtLeast(26))
-					thumb.Effect = grabbed ? UIGlassEffect.Create(UIGlassEffectStyle.Clear) : null;
+				thumb.Effect = grabbed ? UIGlassEffect.Create(UIGlassEffectStyle.Clear) : null;
+#pragma warning restore CA1416
 			}, null);
+		}
 	}
 }

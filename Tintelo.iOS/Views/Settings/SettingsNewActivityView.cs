@@ -52,11 +52,15 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 			Command = viewModel.SaveCommand,
 
 			Text = Texts.Settings_Entries_Activities_Save,
-			Icon = Bind(vm => vm.Color)
-				.ConvertTo(color => ImageSource.Symbol("checkmark", colors: color.ContrastingForeground())),
+			Icon = OperatingSystem.IsIOSVersionAtLeast(26)
+				? Bind(vm => vm.Color)
+					.ConvertTo(color => ImageSource.Symbol("checkmark", colors: color.ContrastingForeground()))
+				: ImageSource.Symbol("checkmark"),
 			
 			IsPrimary = true,
-			Tint = Bind<Color?>(vm => vm.Color)
+			Tint = OperatingSystem.IsIOSVersionAtLeast(26)
+				? Bind<Color?>(vm => vm.Color)
+				: (Color?)null
 		});
 		
 		Content = new ScrollView

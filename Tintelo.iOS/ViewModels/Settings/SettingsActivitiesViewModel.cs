@@ -85,8 +85,7 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 		!DeleteCommand.IsRunning
 		&& !DeleteSelectedCommand.IsRunning
 		&& !ToggleArchiveCommand.IsRunning
-		&& !ToggleArchiveSelectedCommand.IsRunning
-		&& !ReorderCommand.IsRunning;
+		&& !ToggleArchiveSelectedCommand.IsRunning;
 
 	bool CanToggleArchiveSelection() =>
 		SelectedActivities.Count > 0
@@ -99,7 +98,7 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 		navigator.PushAsync<SettingsNewActivityViewModel>();
 
 
-	[RelayCommand]
+	[RelayCommand(AllowConcurrentExecutions = true)]
 	async Task ReorderAsync(
 		ItemMove<Activity> move)
 	{
@@ -115,21 +114,30 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 			: null;
 
 		bool isArchived = destination is ActivityArchiveSection;
-		string sortOrder = await repository.MoveAsync(
-			move.Item.Id,
-			previousId,
-			nextId,
-			isArchived);
+		string sortOrder;
+		try
+		{
+			sortOrder = await repository.MoveAsync(
+				move.Item.Id,
+				previousId,
+				nextId,
+				isArchived);
+		}
+		catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
+		{
+			SelectedActivities.Clear();
+			await LoadAsync();
+			return;
+		}
 		
-		Activity updated = move.Item with { IsArchived = isArchived, SortOrder = sortOrder };
+		for (int i = 0; i < destination.Items.Count; i++)
+		{
+			if (destination.Items[i].Id != move.Item.Id)
+				continue;
 
-		int index = destination.Items.IndexOf(move.Item);
-		if (index >= 0)
-			destination.Items[index] = updated;
-
-		int selectedIndex = SelectedActivities.IndexOf(move.Item);
-		if (selectedIndex >= 0)
-			SelectedActivities[selectedIndex] = updated;
+			destination.Items[i] = destination.Items[i] with { IsArchived = isArchived, SortOrder = sortOrder };
+			return;
+		}
 	}
 
 

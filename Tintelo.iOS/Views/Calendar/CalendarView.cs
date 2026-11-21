@@ -56,4 +56,10 @@ public class CalendarView : ContentView<CalendarViewModel>
 			ItemCommand = viewModel.OpenDayCommand
 		};
 	}
+
+
+	protected override void OnAppeared()
+	{
+		_ = ViewModel.EnsureLoadedAsync();
+	}
 }

@@ -290,6 +290,7 @@ public partial class SettingsViewModel : ObservableObject
 			return true;
 		});
 		
-		await calendar.ReloadAsync();
+		if (!await calendar.ReloadAsync())
+			await navigator.AlertAsync(Texts.Error, Texts.Calendar_Load_Failed, Texts.Error_Confirm_Okay);
 	}
 }

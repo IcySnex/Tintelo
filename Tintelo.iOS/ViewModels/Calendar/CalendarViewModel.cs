@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
+using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Calendar;
 using Tintelo.iOS.Services;
 using Tintelo.iOS.ViewModels.AddEntry;
@@ -19,7 +20,14 @@ public partial class CalendarViewModel(
 {
 	public CalendarProvider Calendar { get; } = calendar;
 
-	
+
+	public async Task EnsureLoadedAsync()
+	{
+		if (!await Calendar.EnsureLoadedAsync())
+			await navigator.AlertAsync(Texts.Error, Texts.Calendar_Load_Failed, Texts.Error_Confirm_Okay);
+	}
+
+
 	[RelayCommand]
 	Task OpenSettingsAsync() =>
 		navigator.PresentAsync<SettingsViewModel>(ModalStyle.FormSheet);

@@ -7,6 +7,7 @@ using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Models.Settings;
 using Tintelo.iOS.Services;
 using Tintelo.iOS.Utils;
+using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
@@ -74,7 +75,9 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 
 	public async Task LoadAsync()
 	{
-		IReadOnlyList<Activity> activities = await repository.GetAsync(includeArchived: true);
+		if (await repository.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Load_Failed) is not IReadOnlyList<Activity> activities)
+			return;
+
 		ActiveSection.Items.ReplaceAll(activities.Where(activity => !activity.IsArchived));
 		ArchivedSection.Items.ReplaceAll(activities.Where(activity => activity.IsArchived));
 	}
@@ -114,19 +117,11 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 			: null;
 
 		bool isArchived = destination is ActivityArchiveSection;
-		string sortOrder;
-		try
-		{
-			sortOrder = await repository.MoveAsync(
-				move.Item.Id,
-				previousId,
-				nextId,
-				isArchived);
-		}
-		catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
+		if (await repository.MoveAsync(move.Item.Id, previousId, nextId, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Move_Failed) is not string sortOrder)
 		{
 			SelectedActivities.Clear();
 			await LoadAsync();
+			
 			return;
 		}
 		
@@ -156,7 +151,8 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 		Guid[] ids = selected
 			.Select(activity => activity.Id)
 			.ToArray();
-		await repository.DeleteAsync(ids);
+		if (await repository.DeleteAsync(ids).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Delete_Failed) is null)
+			return;
 
 		SelectedActivities.Clear();
 		foreach (Activity activity in selected)
@@ -167,8 +163,9 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 	async Task DeleteAsync(
 		Activity activity)
 	{
-		await repository.DeleteAsync(activity.Id);
-
+		if (await repository.DeleteAsync(activity.Id).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Delete_Failed) is null)
+			return;
+		
 		SelectedActivities.Clear();
 		Remove(activity);
 	}
@@ -186,7 +183,8 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 			.Select(activity => activity.Id)
 			.ToArray();
 
-		await repository.SetArchivedAsync(ids, isArchived);
+		if (await repository.SetArchivedAsync(ids, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Archive_Failed) is null)
+			return;
 
 		SelectedActivities.Clear();
 		foreach (Activity activity in selected)
@@ -198,7 +196,8 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 		Activity activity)
 	{
 		bool isArchived = !activity.IsArchived;
-		await repository.SetArchivedAsync(activity.Id, isArchived);
+		if (await repository.SetArchivedAsync(activity.Id, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Archive_Failed) is null)
+			return;
 
 		SelectedActivities.Clear();
 		Move(activity, isArchived);

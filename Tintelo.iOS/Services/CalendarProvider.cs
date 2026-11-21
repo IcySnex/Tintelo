@@ -88,6 +88,7 @@ public class CalendarProvider : ObservableObject
 
 	Task? initialLoad;
 	Task? fullLoad;
+	bool isLoaded;
 
 	public CalendarProvider(
 		ILogger<CalendarProvider> logger,
@@ -198,6 +199,7 @@ public class CalendarProvider : ObservableObject
 			}
 
 			resolved = null;
+			isLoaded = true;
 		}).ConfigureAwait(false);
 
 		watch.Stop();
@@ -222,7 +224,16 @@ public class CalendarProvider : ObservableObject
 	public Task LoadAsync() =>
 		initialLoad ??= LoadInitialAsync();
 
-	public async Task ReloadAsync()
+	public async Task<bool> EnsureLoadedAsync()
+	{
+		await LoadAsync();
+		if (fullLoad is { } pending)
+			await pending;
+
+		return isLoaded || await ReloadAsync();
+	}
+
+	public async Task<bool> ReloadAsync()
 	{
 		if (fullLoad is { } pending)
 			await pending.ConfigureAwait(false);
@@ -234,7 +245,10 @@ public class CalendarProvider : ObservableObject
 		catch (Exception exception)
 		{
 			logger.LogError(exception, "Reloading journal summaries failed.");
+			isLoaded = false;
 		}
+
+		return isLoaded;
 	}
 
 	public CalendarMonthSummary GetMonth(

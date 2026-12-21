@@ -2,6 +2,7 @@ using System.ComponentModel;
 using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.AddEntry;
+using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels.AddEntry;
 using Tintelo.iOS.Views.AddEntry.Cells;
 
@@ -10,7 +11,7 @@ namespace Tintelo.iOS.Views.AddEntry;
 [Page]
 public class AddMoodView : ContentView<AddMoodViewModel>
 {
-	readonly ToolbarButton closeButton;
+	readonly ToolbarGroup closeButton;
 	readonly ToolbarButton continueButton;
 	
 	public AddMoodView(AddMoodViewModel viewModel) : base(viewModel)
@@ -21,16 +22,7 @@ public class AddMoodView : ContentView<AddMoodViewModel>
 		
 		BackButtonStyle = BackButtonStyle.None;
 
-		ToolbarItems.Add(closeButton = new ToolbarButton
-		{
-			IsVisible = viewModel.SelectedMood.HasValue,
-			Side = ToolbarSide.Leading,
-			
-			Command = viewModel.CloseCommand,
-			
-			Icon = ImageSource.Symbol("xmark", weight: FontWeight.Semibold),
-			Text = Texts.AddEntry_Close,
-		});
+		ToolbarItems.Add(closeButton = ToolbarGroup.Leading(viewModel.CloseCommand));
 		ToolbarItems.Add(continueButton = new ToolbarButton
 		{
 			IsVisible = viewModel.SelectedMood.HasValue,
@@ -42,7 +34,7 @@ public class AddMoodView : ContentView<AddMoodViewModel>
 			IsPrimary = true
 		});
 
-		MinimumContentInsets = new Thickness(0, 0, 0, 36);
+		MinimumContentInsets = new Thickness(0, 0, 0, 34);
 		Content = new CollectionView<MoodOption>
 		{
 			MaxWidth = 500,
@@ -72,6 +64,8 @@ public class AddMoodView : ContentView<AddMoodViewModel>
 		switch (e.PropertyName)
 		{
 			case nameof(AddMoodViewModel.SelectedMood):
+				Haptics.Selection();
+				
 				if (ViewModel.SelectedMood.HasValue)
 				{
 					closeButton.IsVisible = true;

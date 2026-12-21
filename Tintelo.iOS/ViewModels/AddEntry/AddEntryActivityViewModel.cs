@@ -2,20 +2,19 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Services;
+using Tintelo.iOS.Utils;
 
 namespace Tintelo.iOS.ViewModels.AddEntry;
 
 public partial class AddActivityViewModel(
-	AddEntryFlow addEntry) : ObservableObject
+	AddEntryFlow addEntry,
+	IReadOnlyList<Activity> activities) : ObservableObject
 {
-	public IReadOnlyList<Activity> Activities { get; } =
-	[
-		new(Guid.Empty, "Family", ActivityIcon.Family, "#F4A261", false, "a0"),
-		new(Guid.Empty, "Work", ActivityIcon.Work, "#2A9D8F", false, "a1"),
-		new(Guid.Empty, "Health", ActivityIcon.Health, "#E76F51", false, "a2"),
-		new(Guid.Empty, "Friends", ActivityIcon.Friends, "#457B9D", false, "a3"),
-		new(Guid.Empty, "Hobbies", ActivityIcon.Hobbies, "#8A7AA5", false, "a4")
-	];
+	public ObservableRangeCollection<Activity> Activities { get; } = new(activities);
+
+	public bool IsSelected(
+		Activity activity) =>
+		addEntry.Draft!.ActivityIds.Contains(activity.Id);
 
 
 	[RelayCommand]
@@ -29,5 +28,23 @@ public partial class AddActivityViewModel(
 	[RelayCommand]
 	Task ContinueAsync() =>
 		Task.CompletedTask;
+
 	
+	[RelayCommand]
+	void Toggle(
+		Activity activity)
+	{
+		HashSet<Guid> selected = addEntry.Draft!.ActivityIds;
+
+		if (!selected.Remove(activity.Id))
+			selected.Add(activity.Id);
+	}
+	
+	[RelayCommand]
+	Task AddAsync() =>
+		addEntry.AddActivityAsync(activity =>
+		{
+			addEntry.Draft!.ActivityIds.Add(activity.Id);
+			Activities.Add(activity);
+		});
 }

@@ -45,6 +45,12 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 		Title = Texts.Settings_Entries_Activities_New;
 		Background = Colors.GroupedBackground;
 		
+		MinimumContentInsets = new Thickness(0, 0, 0, 34); // since also visible in add-entry flow sheet
+		Padding = new Thickness(0, 0, 0, 16);
+
+		if (viewModel.CanClose)
+			ToolbarItems.Add(ToolbarGroup.Leading(viewModel.PreviousCommand, viewModel.CloseCommand));
+		
 		ToolbarItems.Add(new ToolbarButton
 		{
 			IsEnabled = true,

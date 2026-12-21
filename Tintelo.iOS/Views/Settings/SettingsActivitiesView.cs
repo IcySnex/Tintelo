@@ -86,35 +86,11 @@ public class SettingsActivitiesView : ContentView<SettingsActivitiesViewModel>
 			IsEditing = Bind(vm => vm.IsEditing)
 				.TwoWay((vm, val) => vm.IsEditing = val),
 
-			EmptyView = new StackPanel
-			{
-				SystemInsetEdges = LayoutEdges.All,
-				VerticalAlignment = VerticalAlignment.Center,
-
-				Spacing = 12,
-
-				Children =
-				{
-					new Label
-					{
-						Text = Texts.Settings_Entries_Activities_Empty,
-						TextColor = Colors.SecondaryLabel,
-						TextAlignment = TextAlignment.Center,
-					},
-
-					new Button
-					{
-						HorizontalAlignment = HorizontalAlignment.Center,
-
-						Command = viewModel.AddCommand,
-
-						Text = Texts.Settings_Entries_Activities_Empty_CallToAction,
-						Icon = ImageSource.Symbol("plus"),
-						Kind = ButtonStyle.Tinted,
-						Size = ButtonSize.Small,
-					}
-				}
-			},
+			EmptyView = new CallToActionNotice(
+				text: Texts.Settings_Entries_Activities_Empty,
+				callToAction: Texts.Settings_Entries_Activities_Empty_CallToAction,
+				icon: ImageSource.Symbol("plus"),
+				command: viewModel.AddCommand),
 
 			ItemTemplate = static () => new ActivityCell(),
 			SectionHeaderTemplate = static () => new ActivitySectionHeaderCell(),

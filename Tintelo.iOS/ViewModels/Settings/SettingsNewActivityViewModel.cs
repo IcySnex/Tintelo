@@ -11,7 +11,8 @@ namespace Tintelo.iOS.ViewModels.Settings;
 public partial class SettingsNewActivityViewModel(
 	INavigator navigator,
 	ActivityRepository repository,
-	Action<Activity> created) : ObservableObject
+	Action<Activity> created,
+	Func<Task>? close = null) : ObservableObject
 {
 	public static Color[] Presets { get; } =
 	[
@@ -27,6 +28,9 @@ public partial class SettingsNewActivityViewModel(
 		Color.FromHex(0x636366),
 		Color.FromHex(0xFFFFFF)
 	];
+	
+	
+	public bool CanClose => close is not null;
 
 	
 	[ObservableProperty]
@@ -57,6 +61,14 @@ public partial class SettingsNewActivityViewModel(
 		navigator.PresentAsync(
 			new SettingsActivityIconViewModel(navigator, Icon, Color, icon => Icon = icon),
 			ModalStyle.Sheet(SheetGrabber.Visible));
+
+	[RelayCommand]
+	Task PreviousAsync() =>
+		navigator.PopAsync();
+
+	[RelayCommand]
+	Task CloseAsync() =>
+		close?.Invoke() ?? Task.CompletedTask;
 
 	[RelayCommand(CanExecute = nameof(CanSave))]
 	async Task SaveAsync()

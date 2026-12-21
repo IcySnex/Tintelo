@@ -286,7 +286,7 @@
 		<value>Okay</value>
 	</data>
 	<data name="Settings_Entries_Activities_Empty" xml:space="preserve">
-		<value>Oof, quite empty here :( It looks like you don't have any activities yet.</value>
+		<value>Oof, quite empty here :(&#xA;It looks like you don't have any activities yet.</value>
 	</data>
 	<data name="Settings_Entries_Activities_Empty_CallToAction" xml:space="preserve">
 		<value>Add Activity</value>

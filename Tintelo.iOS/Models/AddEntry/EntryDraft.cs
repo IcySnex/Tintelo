@@ -8,4 +8,6 @@ public class EntryDraft(
 	public DateOnly Date { get; } = date;
 
 	public Mood? Mood { get; set; }
+
+	public HashSet<Guid> ActivityIds { get; } = [];
 }

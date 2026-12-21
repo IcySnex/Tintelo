@@ -74,7 +74,7 @@ public partial class SettingsViewModel : ObservableObject
 			[
 				new SettingsNavigationEntry(
 					Texts.Settings_Theme_MoodPalette,
-					"swatchpalette",
+					"paintpalette",
 					typeof(SettingsMoodPaletteViewModel),
 					BindingFactory.Bind(config, config => config.Theme)
 						.Path(theme => theme.MoodPalette)

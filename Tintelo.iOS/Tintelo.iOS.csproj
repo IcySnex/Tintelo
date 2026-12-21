@@ -10,7 +10,8 @@
 		<EnableSGenConc>true</EnableSGenConc>
 
 		<NeutralLanguage>en</NeutralLanguage>
-		<SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion>15.5</SupportedOSPlatformVersion>
+		<WarningsAsErrors>$(WarningsAsErrors);CA1416</WarningsAsErrors>
 		
 		<AppIcon>AppIcon</AppIcon>
 		<ValidateXcodeVersion>false</ValidateXcodeVersion>

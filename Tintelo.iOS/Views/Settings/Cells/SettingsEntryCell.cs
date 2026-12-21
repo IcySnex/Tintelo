@@ -16,7 +16,7 @@ public abstract class SettingsEntryCell<TEntry> : ItemView<TEntry>
 
 		Content = ContainerView = new()
 		{
-			Margin = new(16, 0),
+			Margin = new(16, 4),
 			ColumnSpacing = 16,
 			Columns =
 			{
@@ -41,7 +41,7 @@ public abstract class SettingsEntryCell<TEntry> : ItemView<TEntry>
 					VerticalAlignment = VerticalAlignment.Center,
 					
 					Text = Bind(entry => entry.Title),
-					MaxLines = 1
+					MaxLines = 2
 				}).Column(1)
 			}
 		};

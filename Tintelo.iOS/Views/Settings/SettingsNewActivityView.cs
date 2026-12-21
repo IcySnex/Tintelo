@@ -105,7 +105,7 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 					},
 					new Border
 					{
-						CornerRadius = double.PositiveInfinity,
+						CornerRadius = OperatingSystem.IsIOSVersionAtLeast(26) ? double.PositiveInfinity : 10,
 						Background = Colors.SecondaryGroupedBackground,
 						
 						Child = nameField = new TextField

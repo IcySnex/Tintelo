@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Runtime.Versioning;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.Logging;
 using Tintelo.iOS.Localization;
@@ -52,6 +53,7 @@ public partial class CurrentDay : ObservableObject
 	}
 
 
+	[SupportedOSPlatform("ios26.0")]
 	UITab? CalendarTab
 	{
 		get
@@ -116,6 +118,7 @@ public partial class CurrentDay : ObservableObject
 		}
 	}
 	
+	[SupportedOSPlatform("ios26.0")]
 	void ApplyTabIcon()
 	{
 		if (appliedIconDay == Value ||

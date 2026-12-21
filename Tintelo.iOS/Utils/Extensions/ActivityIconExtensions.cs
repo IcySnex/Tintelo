@@ -13,7 +13,7 @@ public static class ActivityIconExtensions
 				ActivityIcon.Family => "person.3.fill",
 				ActivityIcon.Work => "briefcase.fill",
 				ActivityIcon.Health => "heart.fill",
-				ActivityIcon.Sport => "figure.run",
+				ActivityIcon.Sport => "figure.walk",
 				ActivityIcon.Friends => "person.2.fill",
 				ActivityIcon.Hobbies => "gamecontroller.fill",
 				ActivityIcon.Food => "fork.knife",

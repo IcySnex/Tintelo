@@ -11,7 +11,6 @@ public partial class SettingsNewActivityViewModel(
 {
 	public static Color[] Presets { get; } =
 	[
-		Color.FromHex(0x2A9D8F),
 		Color.FromHex(0x8AB17D),
 		Color.FromHex(0xE9C46A),
 		Color.FromHex(0xF4A261),
@@ -20,6 +19,7 @@ public partial class SettingsNewActivityViewModel(
 		Color.FromHex(0x8A7AA5),
 		Color.FromHex(0x6C7BD9),
 		Color.FromHex(0x457B9D),
+		Color.FromHex(0x2A9D8F),
 		Color.FromHex(0x636366),
 		Color.FromHex(0xFFFFFF)
 	];

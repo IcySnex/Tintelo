@@ -1,6 +1,7 @@
 using CoreAnimation;
 using CoreGraphics;
 using ObjCRuntime;
+using System.Runtime.Versioning;
 using SkeleKit;
 using Tintelo.iOS.Utils.Extensions;
 
@@ -63,7 +64,20 @@ public class ColorSlider : NativeView
 			thumb.ContentView.AddSubview(ring);
 			AddSubview(thumb);
 
-			RegisterForTraitChanges([typeof(UITraitUserInterfaceStyle)], (_, _) => SetNeedsLayout());
+			if (OperatingSystem.IsIOSVersionAtLeast(17))
+				RegisterForTraitChanges([typeof(UITraitUserInterfaceStyle)], (_, _) => SetNeedsLayout());
+		}
+
+		// trait registration only exists from iOS 17; earlier versions report appearance changes here
+		[ObsoletedOSPlatform("ios17.0")]
+		public override void TraitCollectionDidChange(
+			UITraitCollection? previousTraitCollection)
+		{
+			base.TraitCollectionDidChange(previousTraitCollection);
+
+			if (!OperatingSystem.IsIOSVersionAtLeast(17)
+				&& previousTraitCollection?.UserInterfaceStyle != TraitCollection.UserInterfaceStyle)
+				SetNeedsLayout();
 		}
 
 

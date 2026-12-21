@@ -48,6 +48,12 @@ public partial class SettingsNewActivityViewModel(
 	public Color Color => SelectedPreset ?? Color.FromHsb(Hue, Saturation, 0.8);
 
 	
+	[RelayCommand]
+	Task PickIconAsync() =>
+		navigator.PresentAsync(
+			new SettingsActivityIconViewModel(navigator, Icon, Color, icon => Icon = icon),
+			ModalStyle.Sheet(SheetGrabber.Visible));
+
 	[RelayCommand(CanExecute = nameof(CanSave))]
 	Task SaveAsync()
 	{

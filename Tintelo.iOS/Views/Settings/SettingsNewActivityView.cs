@@ -90,7 +90,9 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 						CornerRadius = double.PositiveInfinity,
 						Background = Bind(vm => vm.Color)
 							.ConvertTo(color => color.WithAlpha(0.2)),
-						
+
+						TapCommand = viewModel.PickIconCommand,
+
 						Child = icon = new Image
 						{
 							Width = 28,

@@ -312,6 +312,9 @@
 	<data name="Settings_Entries_Activities_Delete_Failed" xml:space="preserve">
 		<value>Es sieht so aus, als wäre das Löschen dieser Aktivität fehlgeschlagen. Bitte versuche es erneut.</value>
 	</data>
+	<data name="Settings_Entries_Activities_Create_Failed" xml:space="preserve">
+		<value>Es sieht so aus, als wäre das Speichern dieser Aktivität fehlgeschlagen. Bitte versuche es erneut.</value>
+	</data>
 	<data name="Settings_Entries_Activities_Archive_Failed" xml:space="preserve">
 		<value>Es sieht so aus, als wäre das (Ent)Archivieren dieser Aktivität fehlgeschlagen. Bitte versuche es erneut.</value>
 	</data>

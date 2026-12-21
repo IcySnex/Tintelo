@@ -34,6 +34,9 @@ public static class ColorExtensions
 
 	extension(Color color)
 	{
+		public string ToHex() =>
+			$"#{(int)Math.Round(color.Red * 255):X2}{(int)Math.Round(color.Green * 255):X2}{(int)Math.Round(color.Blue * 255):X2}";
+
 		public Color ContrastingForeground() =>
 			0.299 * color.Red + 0.587 * color.Green + 0.114 * color.Blue > 0.72 ? Colors.Black : Colors.White;
 

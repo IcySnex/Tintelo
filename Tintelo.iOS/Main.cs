@@ -49,7 +49,6 @@ SkeleApplication.CreateBuilder()
 		services.AddSingleton<SettingsViewModel>();
 		services.AddSingleton<SettingsMoodPaletteViewModel>();
 		services.AddSingleton<SettingsActivitiesViewModel>();
-		services.AddTransient<SettingsNewActivityViewModel>();
 		
 		services.AddSingleton<AboutViewModel>();
 		services.AddSingleton<AboutTermsViewModel>();

@@ -1,13 +1,17 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
+using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Journal;
+using Tintelo.iOS.Services;
 using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
 public partial class SettingsNewActivityViewModel(
-	INavigator navigator) : ObservableObject
+	INavigator navigator,
+	ActivityRepository repository,
+	Action<Activity> created) : ObservableObject
 {
 	public static Color[] Presets { get; } =
 	[
@@ -55,9 +59,13 @@ public partial class SettingsNewActivityViewModel(
 			ModalStyle.Sheet(SheetGrabber.Visible));
 
 	[RelayCommand(CanExecute = nameof(CanSave))]
-	Task SaveAsync()
+	async Task SaveAsync()
 	{
-		return navigator.PopAsync();
+		if (await repository.CreateAsync(Name, Icon, Color.ToHex()).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Create_Failed) is not Activity activity)
+			return;
+
+		created(activity);
+		await navigator.PopAsync();
 	}
 	
 	public bool CanSave() =>

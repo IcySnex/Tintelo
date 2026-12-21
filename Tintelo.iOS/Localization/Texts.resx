@@ -312,6 +312,9 @@
 	<data name="Settings_Entries_Activities_Delete_Failed" xml:space="preserve">
 		<value>It looks like deleting that activity failed. Please try again.</value>
 	</data>
+	<data name="Settings_Entries_Activities_Create_Failed" xml:space="preserve">
+		<value>It looks like saving that activity failed. Please try again.</value>
+	</data>
 	<data name="Settings_Entries_Activities_Archive_Failed" xml:space="preserve">
 		<value>It looks like (un)archiving that activity failed. Please try again.</value>
 	</data>

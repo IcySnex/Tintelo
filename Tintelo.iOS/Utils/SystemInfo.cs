@@ -9,11 +9,11 @@ public partial class SystemInfo
 	// ReSharper disable once InconsistentNaming
 	[LibraryImport("libc", StringMarshalling = StringMarshalling.Utf8)]
 	private static partial int sysctlbyname(
-		[MarshalAs(UnmanagedType.LPStr)] string name,
+		string name,
 		[Out] byte[] oldp,
-		ref int oldlen,
+		ref nuint oldlen,
 		IntPtr newp,
-		uint newlen);
+		nuint newlen);
 
 
 	public static string GetAppVersion() =>
@@ -22,9 +22,9 @@ public partial class SystemInfo
 	public static string GetDeviceModel()
 	{
 		byte[] modelIdentifierBytes = new byte[256];
-		int size = 256;
+		nuint size = (nuint)modelIdentifierBytes.Length;
 
-		string identifier = sysctlbyname("hw.machine", modelIdentifierBytes, ref size, IntPtr.Zero, 0) == 0 ? Encoding.ASCII.GetString(modelIdentifierBytes, 0, size).TrimEnd('\0') : "N/A";
+		string identifier = sysctlbyname("hw.machine", modelIdentifierBytes, ref size, IntPtr.Zero, 0) == 0 ? Encoding.ASCII.GetString(modelIdentifierBytes, 0, (int)size).TrimEnd('\0') : "N/A";
 		return $"{UIDevice.CurrentDevice.Model} ({identifier})";
 	}
 

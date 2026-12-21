@@ -118,6 +118,7 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 							FontWeight = FontWeight.Semibold,
 							Capitalization = Capitalization.Words,
 							ClearButton = ClearButton.WhileEditing,
+							MaxLength = 20,
 							Kind = TextFieldStyle.Plain,
 							
 							Text = Bind(vm => vm.Name)

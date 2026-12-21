@@ -15,8 +15,8 @@ public class SettingsActivityIconView : ContentView<SettingsActivityIconViewMode
 
 		Content = new CollectionView<ActivityIconOption>
 		{
-			Layout = CollectionLayout.Grid(
-				columns: 6,
+			Layout = CollectionLayout.AdaptiveGrid(
+				minimumItemWidth: 48,
 				spacing: 12,
 				itemAspectRatio: 1,
 				outerSpacing: new Thickness(16, 32, 16, 16)),

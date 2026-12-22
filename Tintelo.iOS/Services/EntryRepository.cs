@@ -33,7 +33,7 @@ public sealed class EntryRepository(
 		return new Entry(id, date, mood, note, ReadActivities(connection, transaction, id), createdUtc, updatedUtc);
 	}
 
-	static IReadOnlyList<Activity> ReadActivities(
+	static IReadOnlyList<(Activity Activity, int Count)> ReadActivities(
 		SqliteConnection connection,
 		SqliteTransaction transaction,
 		Guid entryId)
@@ -41,7 +41,7 @@ public sealed class EntryRepository(
 		using SqliteCommand command = connection.CreateCommand(
 			transaction,
 			"""
-			SELECT a.Id, a.Name, a.Icon, a.Color, a.IsArchived, a.SortOrder
+			SELECT a.Id, a.Name, a.Icon, a.Color, a.IsArchived, a.SortOrder, ea.Count
 			FROM EntryActivity ea
 			JOIN Activity a ON a.Id = ea.ActivityId
 			WHERE ea.EntryId = $entryId
@@ -51,9 +51,9 @@ public sealed class EntryRepository(
 
 		using SqliteDataReader reader = command.ExecuteReader();
 
-		List<Activity> activities = [];
+		List<(Activity Activity, int Count)> activities = [];
 		while (reader.Read())
-			activities.Add(ActivityRepository.ReadActivity(reader));
+			activities.Add((ActivityRepository.ReadActivity(reader), reader.GetInt32(6)));
 
 		return activities;
 	}
@@ -83,7 +83,7 @@ public sealed class EntryRepository(
 		SqliteConnection connection,
 		SqliteTransaction transaction,
 		Guid entryId,
-		IReadOnlyList<Guid> activityIds)
+		IReadOnlyDictionary<Guid, int> activityCounts)
 	{
 		using (SqliteCommand delete = connection.CreateCommand(
 			transaction,
@@ -95,14 +95,16 @@ public sealed class EntryRepository(
 
 		using SqliteCommand insert = connection.CreateCommand(
 			transaction,
-			"INSERT INTO EntryActivity (EntryId, ActivityId) VALUES ($entryId, $activityId);",
+			"INSERT INTO EntryActivity (EntryId, ActivityId, Count) VALUES ($entryId, $activityId, $count);",
 			("$entryId", entryId.ToString("D")));
 
 		SqliteParameter activityParameter = insert.Parameters.Add("$activityId", SqliteType.Text);
+		SqliteParameter countParameter = insert.Parameters.Add("$count", SqliteType.Integer);
 
-		foreach (Guid activityId in activityIds.Distinct())
+		foreach ((Guid activityId, int count) in activityCounts)
 		{
 			activityParameter.Value = activityId.ToString("D");
+			countParameter.Value = count;
 			insert.ExecuteNonQuery();
 		}
 	}
@@ -163,7 +165,7 @@ public sealed class EntryRepository(
 		DateOnly date,
 		Mood mood,
 		string? note,
-		IReadOnlyList<Guid> activityIds,
+		IReadOnlyDictionary<Guid, int> activityCounts,
 		CancellationToken cancellationToken = default)
 	{
 		Entry entry = await database.WriteAsync((connection, transaction) =>
@@ -185,7 +187,7 @@ public sealed class EntryRepository(
 				("$now", SqliteValues.ToUtcText(now)));
 
 			command.ExecuteNonQuery();
-			ReplaceActivities(connection, transaction, id, activityIds);
+			ReplaceActivities(connection, transaction, id, activityCounts);
 
 			return new Entry(id, date, mood, normalizedNote, ReadActivities(connection, transaction, id), now, now);
 		}, cancellationToken).ConfigureAwait(false);
@@ -199,7 +201,7 @@ public sealed class EntryRepository(
 		DateOnly date,
 		Mood mood,
 		string? note,
-		IReadOnlyList<Guid> activityIds,
+		IReadOnlyDictionary<Guid, int> activityCounts,
 		CancellationToken cancellationToken = default)
 	{
 		bool updated = await database.WriteAsync((connection, transaction) =>
@@ -220,7 +222,7 @@ public sealed class EntryRepository(
 			if (command.ExecuteNonQuery() != 1)
 				return false;
 
-			ReplaceActivities(connection, transaction, id, activityIds);
+			ReplaceActivities(connection, transaction, id, activityCounts);
 			return true;
 		}, cancellationToken).ConfigureAwait(false);
 

@@ -68,6 +68,7 @@ public sealed class Database(
 				CREATE TABLE EntryActivity (
 					EntryId TEXT NOT NULL REFERENCES Entry(Id) ON DELETE CASCADE,
 					ActivityId TEXT NOT NULL REFERENCES Activity(Id) ON DELETE CASCADE,
+					Count INTEGER NOT NULL CHECK (Count BETWEEN 1 AND 99),
 					PRIMARY KEY (EntryId, ActivityId)
 				) STRICT, WITHOUT ROWID;
 	

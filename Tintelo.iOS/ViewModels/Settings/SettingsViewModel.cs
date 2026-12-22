@@ -40,35 +40,22 @@ public partial class SettingsViewModel : ObservableObject
 				new SettingsNavigationEntry(
 					Texts.Settings_Entries_Activities,
 					"tag",
-					typeof(SettingsActivitiesViewModel))
-			]),
-			
-			new(Texts.Settings_Calendar,
-			[
+					typeof(SettingsActivitiesViewModel)),
+				
 				new SettingsPickerEntry(
-					Texts.Settings_Calendar_FirstDayOfWeek,
-					OperatingSystem.IsIOSVersionAtLeast(26) ? "1.calendar" : "calendar",
-					SettingsDisplays.FirstDayOfWeeks.Titles,
-					BindingFactory.Bind(config, config => config.Calendar)
-						.Path(calendar => calendar.FirstDayOfWeek)
-						.ConvertTo(SettingsDisplays.FirstDayOfWeeks.GetTitle)
-						.ConvertFrom(SettingsDisplays.FirstDayOfWeeks.GetValue)
-						.TwoWay((calendar, value) => calendar.FirstDayOfWeek = value),
-					Colors.SecondaryLabel),
-	
-				new SettingsTimeEntry(
-					Texts.Settings_Calendar_StartOfDay,
-					"moon.stars",
-					BindingFactory.Bind(config, config => config.Calendar)
-						.Path(calendar => calendar.StartOfDay)
-						.ConvertTo(value => value.HasValue
-							? TimePickerAnchor.Add(value.Value.ToTimeSpan())
-							: TimePickerAnchor)
-						.ConvertFrom(value => TimeOnly.FromDateTime(value))
-						.TwoWay((calendar, value) => calendar.StartOfDay = value),
-					TimePickerAnchor,
-					TimePickerAnchor.AddHours(6).AddMinutes(-1))
-			]),
+					Texts.Settings_Entries_ActivityCount,
+					"number",
+					SettingsDisplays.ActivityCountModes.Titles,
+					BindingFactory.Bind(config, config => config.Entries)
+						.Path(entries => entries.CountMode)
+						.ConvertTo(SettingsDisplays.ActivityCountModes.GetTitle)
+						.ConvertFrom(SettingsDisplays.ActivityCountModes.GetValue)
+						.TwoWay((entries, value) => entries.CountMode = value),
+					Colors.SecondaryLabel)
+			],
+			BindingFactory.Bind(config, config => config.Entries)
+				.Path(entries => entries.CountMode)
+				.ConvertTo(SettingsDisplays.ActivityCountModes.GetDescription)),
 			
 			new(Texts.Settings_Theme,
 			[
@@ -109,6 +96,33 @@ public partial class SettingsViewModel : ObservableObject
 						.TwoWay((theme, value) => theme.SoftScrollEdge = value)))
 			]),
 			
+			new(Texts.Settings_Calendar,
+			[
+				new SettingsPickerEntry(
+					Texts.Settings_Calendar_FirstDayOfWeek,
+					OperatingSystem.IsIOSVersionAtLeast(26) ? "1.calendar" : "calendar",
+					SettingsDisplays.FirstDayOfWeeks.Titles,
+					BindingFactory.Bind(config, config => config.Calendar)
+						.Path(calendar => calendar.FirstDayOfWeek)
+						.ConvertTo(SettingsDisplays.FirstDayOfWeeks.GetTitle)
+						.ConvertFrom(SettingsDisplays.FirstDayOfWeeks.GetValue)
+						.TwoWay((calendar, value) => calendar.FirstDayOfWeek = value),
+					Colors.SecondaryLabel),
+	
+				new SettingsTimeEntry(
+					Texts.Settings_Calendar_StartOfDay,
+					"moon.stars",
+					BindingFactory.Bind(config, config => config.Calendar)
+						.Path(calendar => calendar.StartOfDay)
+						.ConvertTo(value => value.HasValue
+							? TimePickerAnchor.Add(value.Value.ToTimeSpan())
+							: TimePickerAnchor)
+						.ConvertFrom(value => TimeOnly.FromDateTime(value))
+						.TwoWay((calendar, value) => calendar.StartOfDay = value),
+					TimePickerAnchor,
+					TimePickerAnchor.AddHours(6).AddMinutes(-1))
+			]),
+
 			new("Debug",
 			[
 				new SettingsActionEntry("Load Sample Data", "ladybug", LoadSampleDataCommand)

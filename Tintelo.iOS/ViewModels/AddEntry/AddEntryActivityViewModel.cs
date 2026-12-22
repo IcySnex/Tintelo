@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Tintelo.iOS.Models.Config;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Services;
 using Tintelo.iOS.Utils;
@@ -8,13 +9,27 @@ namespace Tintelo.iOS.ViewModels.AddEntry;
 
 public partial class AddActivityViewModel(
 	AddEntryFlow addEntry,
+	AppConfig config,
 	IReadOnlyList<Activity> activities) : ObservableObject
 {
+	public CountMode CountMode { get; } = config.Entries.CountMode;
+
 	public ObservableRangeCollection<Activity> Activities { get; } = new(activities);
 
-	public bool IsSelected(
+	
+	public int GetCount(
 		Activity activity) =>
-		addEntry.Draft!.ActivityIds.Contains(activity.Id);
+		addEntry.Draft!.ActivityCounts.GetValueOrDefault(activity.Id);
+
+	public void SetCount(
+		Activity activity,
+		int count)
+	{
+		if (count > 0)
+			addEntry.Draft!.ActivityCounts[activity.Id] = count;
+		else
+			addEntry.Draft!.ActivityCounts.Remove(activity.Id);
+	}
 
 
 	[RelayCommand]
@@ -29,22 +44,12 @@ public partial class AddActivityViewModel(
 	Task ContinueAsync() =>
 		addEntry.ContinueWithJournalAsync();
 
-	
-	[RelayCommand]
-	void Toggle(
-		Activity activity)
-	{
-		HashSet<Guid> selected = addEntry.Draft!.ActivityIds;
 
-		if (!selected.Remove(activity.Id))
-			selected.Add(activity.Id);
-	}
-	
 	[RelayCommand]
 	Task AddAsync() =>
 		addEntry.AddActivityAsync(activity =>
 		{
-			addEntry.Draft!.ActivityIds.Add(activity.Id);
+			SetCount(activity, 1);
 			Activities.Add(activity);
 		});
 }

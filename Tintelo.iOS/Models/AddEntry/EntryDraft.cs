@@ -9,7 +9,7 @@ public class EntryDraft(
 
 	public Mood? Mood { get; set; }
 
-	public HashSet<Guid> ActivityIds { get; } = [];
+	public Dictionary<Guid, int> ActivityCounts { get; } = [];
 
 	public string Journal { get; set; } = string.Empty;
 }

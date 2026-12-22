@@ -34,6 +34,7 @@ public class SettingsView : ContentView<SettingsViewModel>
 			},
 			
 			SectionHeaderTemplate = static () => new SettingsSectionHeaderCell(),
+			SectionFooterTemplate = static () => new SettingsSectionFooterCell(),
 			ItemTemplateSelector = new ItemTemplateSelector<SettingsEntry>()
 				.Add(static () => new SettingsActionEntryCell())
 				.Add(static () => new SettingsDisplayEntryCell())

@@ -330,4 +330,31 @@
 	<data name="Calendar_Load_Failed" xml:space="preserve">
 		<value>Your entries couldn't be loaded. Please try restarting the app or contact support.</value>
 	</data>
+	<data name="Settings_Entries_ActivityCount" xml:space="preserve">
+		<value>Activity Counting</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_Off" xml:space="preserve">
+		<value>Off</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_Off_Description" xml:space="preserve">
+		<value>Tap an activity to toggle it.</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_HoldToChoose" xml:space="preserve">
+		<value>Hold</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_HoldToChoose_Description" xml:space="preserve">
+		<value>Tap an activity to toggle it. Hold it to choose how many times you did it.</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_TapToCount" xml:space="preserve">
+		<value>Tap</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_TapToCount_Description" xml:space="preserve">
+		<value>Every tap counts an activity once more. Hold it to undo or remove.</value>
+	</data>
+	<data name="AddEntry_Activities_OneLess" xml:space="preserve">
+		<value>One Less</value>
+	</data>
+	<data name="AddEntry_Activities_Remove" xml:space="preserve">
+		<value>Remove</value>
+	</data>
 </root>

@@ -330,4 +330,31 @@
 	<data name="Calendar_Load_Failed" xml:space="preserve">
 		<value>Deine Einträge konnten nicht geladen werden. Bitte versuche die App neuzustarten oder kontaktiere Support.</value>
 	</data>
+	<data name="Settings_Entries_ActivityCount" xml:space="preserve">
+		<value>Aktivitäten Zählen</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_Off" xml:space="preserve">
+		<value>Aus</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_Off_Description" xml:space="preserve">
+		<value>Tippe auf eine Aktivität, um sie umzuschalten.</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_HoldToChoose" xml:space="preserve">
+		<value>Halten</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_HoldToChoose_Description" xml:space="preserve">
+		<value>Tippe auf eine Aktivität, um sie umzuschalten. Halte gedrückt, um zu wählen, wie oft du sie gemacht hast.</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_TapToCount" xml:space="preserve">
+		<value>Tippen</value>
+	</data>
+	<data name="Settings_Entries_ActivityCount_TapToCount_Description" xml:space="preserve">
+		<value>Jedes Tippen zählt eine Aktivität einmal mehr. Halte gedrückt, um sie zu verringern oder zu entfernen.</value>
+	</data>
+	<data name="AddEntry_Activities_OneLess" xml:space="preserve">
+		<value>Eins weniger</value>
+	</data>
+	<data name="AddEntry_Activities_Remove" xml:space="preserve">
+		<value>Entfernen</value>
+	</data>
 </root>

@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.AddEntry;
+using Tintelo.iOS.Models.Config;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels.AddEntry;
@@ -12,6 +13,7 @@ namespace Tintelo.iOS.Services;
 
 public partial class AddEntryFlow(
 	INavigator navigator,
+	AppConfig config,
 	CurrentDay currentDay,
 	ActivityRepository activities) : ObservableObject
 {
@@ -49,7 +51,7 @@ public partial class AddEntryFlow(
 		if (await activities.GetAsync().OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Load_Failed) is not IReadOnlyList<Activity> active)
 			return;
 
-		await navigator.PushAsync(new AddActivityViewModel(this, active));
+		await navigator.PushAsync(new AddActivityViewModel(this, config, active));
 	}
 
 	public Task AddActivityAsync(

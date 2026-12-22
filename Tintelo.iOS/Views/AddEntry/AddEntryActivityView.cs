@@ -1,5 +1,3 @@
-using CommunityToolkit.Mvvm.Input;
-using HomeKit;
 using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Journal;
@@ -52,7 +50,15 @@ public class AddActivityView : ContentView<AddActivityViewModel>
 				
 						Children =
 						{
-							ViewModel.Activities.Select(Pill),
+							ViewModel.Activities.Select(activity => new CountingPill
+							{
+								Text = activity.Name,
+								SymbolName = activity.Icon is null ? null : activity.Icon.ToSymbol(),
+								Color = activity.Color.ToColor(),
+								Mode = ViewModel.CountMode,
+								Count = ViewModel.GetCount(activity),
+								CountChanged = count => ViewModel.SetCount(activity, count)
+							}),
 							new Button
 							{
 								CornerRadius = double.PositiveInfinity,
@@ -90,7 +96,15 @@ public class AddActivityView : ContentView<AddActivityViewModel>
 				return;
 			
 			foreach (Activity activity in args.NewItems.Cast<Activity>())
-				wrapper.Children.Insert(wrapper.Children.Count - 1, Pill(activity));
+				wrapper.Children.Insert(wrapper.Children.Count - 1, new CountingPill
+				{
+					Text = activity.Name,
+					SymbolName = activity.Icon is null ? null : activity.Icon.ToSymbol(),
+					Color = activity.Color.ToColor(),
+					Mode = ViewModel.CountMode,
+					Count = ViewModel.GetCount(activity),
+					CountChanged = count => ViewModel.SetCount(activity, count)
+				});
 		};
 	}
 	
@@ -104,74 +118,5 @@ public class AddActivityView : ContentView<AddActivityViewModel>
 
 		if (responder is UINavigationController stack)
 			SwipeBackSupport.Attach(stack);
-	}
-
-	
-	Border Pill(
-		Activity activity)
-	{
-		Color activityColor = activity.Color.ToColor();
-		
-		Label nameLabel;
-		Image? iconImage = null;
-		
-		Border pill = new()
-		{
-			Padding = new(12, 6),
-			
-			CornerRadius = double.PositiveInfinity,
-			StrokeThickness = 1.5,
-			
-			Child = new StackPanel
-			{
-				HorizontalAlignment = HorizontalAlignment.Center,
-				
-				Orientation = Orientation.Horizontal,
-				Spacing = 6,
-				
-				Children =
-				{
-					activity.Icon is null ? [] : [iconImage = new Image
-					{
-						Width = 20,
-						Height = 20,
-						VerticalAlignment = VerticalAlignment.Center,
-						
-						Source = ImageSource.Symbol(activity.Icon.ToSymbol(), size: 16, weight: FontWeight.Bold)
-					}],
-					(nameLabel = new()
-					{
-						VerticalAlignment = VerticalAlignment.Center,
-
-						Text = activity.Name,
-						TextStyle = TextStyle.Body,
-
-						MaxLines = 1
-					})
-				}
-			}
-		};
-
-		void Apply()
-		{
-			bool selected = ViewModel.IsSelected(activity);
-
-			pill.Background = selected ? activityColor.WithAlpha(0.25) : Colors.Label.WithAlpha(0.05);
-			pill.Stroke = selected ? activityColor : Colors.Label.WithAlpha(0.15);
-			
-			nameLabel.TextColor = Colors.Label;
-			iconImage?.Tint = activityColor;
-		}
-		
-		pill.TapCommand = new RelayCommand(() =>
-		{
-			Haptics.Selection();
-			ViewModel.ToggleCommand.Execute(activity);
-
-			pill.Transition(TransitionStyle.CrossDissolve, 0.15, Apply);
-		});
-
-		Apply();
-		return pill;
 	}
 }

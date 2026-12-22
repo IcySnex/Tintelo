@@ -7,15 +7,22 @@ namespace Tintelo.iOS.Utils;
 
 internal static class SettingsDisplays
 {
-	public static readonly EnumDisplay<FirstDayOfWeek> FirstDayOfWeeks = new(
+	public static readonly EnumDisplay<CountMode> ActivityCountModes = new(
 		value => value switch
 		{
-			FirstDayOfWeek.Automatic => Texts.Settings_Calendar_FirstDayOfWeek_Automatic,
-			FirstDayOfWeek.Monday => Texts.Settings_Calendar_FirstDayOfWeek_Monday,
-			FirstDayOfWeek.Sunday => Texts.Settings_Calendar_FirstDayOfWeek_Sunday,
+			CountMode.Off => Texts.Settings_Entries_ActivityCount_Off,
+			CountMode.HoldToChoose => Texts.Settings_Entries_ActivityCount_HoldToChoose,
+			CountMode.TapToCount => Texts.Settings_Entries_ActivityCount_TapToCount,
+			_ => throw new ArgumentOutOfRangeException(nameof(value))
+		},
+		value => value switch
+		{
+			CountMode.Off => Texts.Settings_Entries_ActivityCount_Off_Description,
+			CountMode.HoldToChoose => Texts.Settings_Entries_ActivityCount_HoldToChoose_Description,
+			CountMode.TapToCount => Texts.Settings_Entries_ActivityCount_TapToCount_Description,
 			_ => throw new ArgumentOutOfRangeException(nameof(value))
 		});
-
+	
 	
 	public static readonly EnumDisplay<Appearance> Appearances = new(
 		value => value switch
@@ -58,6 +65,16 @@ internal static class SettingsDisplays
 			MoodPaletteId.RedGreenCvd => Texts.Settings_Theme_MoodPalette_RedGreenCvd_Description,
 			MoodPaletteId.BlueYellowCvd => Texts.Settings_Theme_MoodPalette_BlueYellowCvd_Description,
 			MoodPaletteId.Monochrome => Texts.Settings_Theme_MoodPalette_Monochrome_Description,
+			_ => throw new ArgumentOutOfRangeException(nameof(value))
+		});
+	
+	
+	public static readonly EnumDisplay<FirstDayOfWeek> FirstDayOfWeeks = new(
+		value => value switch
+		{
+			FirstDayOfWeek.Automatic => Texts.Settings_Calendar_FirstDayOfWeek_Automatic,
+			FirstDayOfWeek.Monday => Texts.Settings_Calendar_FirstDayOfWeek_Monday,
+			FirstDayOfWeek.Sunday => Texts.Settings_Calendar_FirstDayOfWeek_Sunday,
 			_ => throw new ArgumentOutOfRangeException(nameof(value))
 		});
 }

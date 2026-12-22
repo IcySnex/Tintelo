@@ -5,6 +5,6 @@ public sealed record Entry(
 	DateOnly Date,
 	Mood Mood,
 	string? Note,
-	IReadOnlyList<Activity> Activities,
+	IReadOnlyList<(Activity Activity, int Count)> Activities,
 	DateTime CreatedUtc,
 	DateTime UpdatedUtc);

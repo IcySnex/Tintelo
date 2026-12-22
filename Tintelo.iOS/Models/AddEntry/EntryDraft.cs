@@ -10,4 +10,6 @@ public class EntryDraft(
 	public Mood? Mood { get; set; }
 
 	public HashSet<Guid> ActivityIds { get; } = [];
+
+	public string Journal { get; set; } = string.Empty;
 }

@@ -2,6 +2,7 @@ using System.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
 using Tintelo.iOS.Localization;
+using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels.Settings;
 
@@ -251,6 +252,18 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 
 	protected override void OnAppeared()
 	{
+		base.OnAppeared();
+
+		if (ViewModel.CanClose)
+		{
+			UIResponder responder = Native;
+			while (responder is not UINavigationController)
+				responder = responder.NextResponder;
+
+			if (responder is UINavigationController stack)
+				SwipeBackSupport.Attach(stack);
+		}
+
 		nameField.Focus();
 	}
 

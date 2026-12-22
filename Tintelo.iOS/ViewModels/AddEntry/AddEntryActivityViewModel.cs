@@ -27,7 +27,7 @@ public partial class AddActivityViewModel(
 
 	[RelayCommand]
 	Task ContinueAsync() =>
-		Task.CompletedTask;
+		addEntry.ContinueWithJournalAsync();
 
 	
 	[RelayCommand]

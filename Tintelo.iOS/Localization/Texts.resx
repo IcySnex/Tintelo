@@ -246,6 +246,15 @@
 	<data name="AddEntry_Activities" xml:space="preserve">
 		<value>Activities</value>
 	</data>
+	<data name="AddEntry_Journal" xml:space="preserve">
+		<value>Journal</value>
+	</data>
+	<data name="AddEntry_Journal_Placeholder" xml:space="preserve">
+		<value>What's on your mind?</value>
+	</data>
+	<data name="AddEntry_Save" xml:space="preserve">
+		<value>Save</value>
+	</data>
 	<data name="Settings_Entries" xml:space="preserve">
 		<value>Entries</value>
 	</data>

@@ -46,21 +46,19 @@ public partial class AddEntryFlow(
 	
 	public async Task ContinueWithActivitiesAsync()
 	{
-		if (Draft is null)
-			throw new InvalidOperationException("Start the add flow before pushing its steps.");
-
 		if (await activities.GetAsync().OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Load_Failed) is not IReadOnlyList<Activity> active)
 			return;
 
-		AddActivityViewModel vm = new(this, active);
-		await navigator.PushAsync(vm);
+		await navigator.PushAsync(new AddActivityViewModel(this, active));
 	}
-
 
 	public Task AddActivityAsync(
 		Action<Activity> created) =>
 		navigator.PushAsync(new SettingsNewActivityViewModel(navigator, activities, created, () => CloseAsync(true)));
 
+	public Task ContinueWithJournalAsync() =>
+		navigator.PushAsync(new AddJournalViewModel(this));
+	
 
 	[RelayCommand]
 	Task ShowCurrentDayAsync() =>

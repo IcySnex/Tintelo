@@ -297,6 +297,7 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 		{
 			selectedColorPill.Margin = new(SelectedColorPillOffset(ViewModel.SelectedPreset), 0, 0, 0);
 			selectedColorPill.Background = preset?.ContrastingForeground() ?? Colors.Label;
+			LayoutNow();
 			
 			Animate(Animation.Spring(0.4, 0.6), () =>
 			{

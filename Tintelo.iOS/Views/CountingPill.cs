@@ -18,6 +18,8 @@ public class CountingPill : Border
 		CornerRadius = double.PositiveInfinity;
 		StrokeThickness = 1.5;
 
+		ContextMenu = new();
+
 		Child = new StackPanel
 		{
 			HorizontalAlignment = HorizontalAlignment.Center,
@@ -135,14 +137,14 @@ public class CountingPill : Border
 		countLabel.IsVisible = Count > 1;
 		countLabel.Opacity = Count > 1 ? 1 : 0;
 
-		ContextMenu.Clear();
+		ContextMenu!.Items.Clear();
 		switch (Mode)
 		{
 			case CountMode.HoldToChoose:
 				for (int option = 1; option <= 9; option++)
 				{
 					int value = option;
-					ContextMenu.Add(new MenuAction
+					ContextMenu.Items.Add(new MenuAction
 					{
 						Text = $"{value}×",
 						IsChecked = value == Count,
@@ -153,14 +155,14 @@ public class CountingPill : Border
 
 			case CountMode.TapToCount when selected:
 				if (Count > 1)
-					ContextMenu.Add(new MenuAction
+					ContextMenu.Items.Add(new MenuAction
 					{
 						Text = Texts.AddEntry_Activities_OneLess,
 						Icon = ImageSource.Symbol("minus"),
 						Command = new RelayCommand(() => ChangeCount(Count - 1))
 					});
 
-				ContextMenu.Add(new MenuAction
+				ContextMenu.Items.Add(new MenuAction
 				{
 					Text = Texts.AddEntry_Activities_Remove,
 					Icon = ImageSource.Symbol("xmark"),

@@ -14,7 +14,8 @@ public partial class AddActivityViewModel(
 {
 	public CountMode CountMode { get; } = config.Entries.CountMode;
 
-	public ObservableRangeCollection<Activity> Activities { get; } = new(activities);
+	public ObservableRangeCollection<Activity> Activities { get; } = [.. activities.Where(activity => !activity.IsArchived || addEntry.Draft!.ActivityCounts.ContainsKey(activity.Id))];
+	public IReadOnlyList<Activity> ArchivedActivities => [.. activities.Where(activity => activity.IsArchived && !Activities.Contains(activity))];
 
 	
 	public int GetCount(
@@ -26,9 +27,19 @@ public partial class AddActivityViewModel(
 		int count)
 	{
 		if (count > 0)
+		{
 			addEntry.Draft!.ActivityCounts[activity.Id] = count;
+
+			if (!Activities.Contains(activity))
+				Activities.Add(activity);
+		}
 		else
+		{
 			addEntry.Draft!.ActivityCounts.Remove(activity.Id);
+
+			if (activity.IsArchived)
+				Activities.Remove(activity);
+		}
 	}
 
 
@@ -47,9 +58,5 @@ public partial class AddActivityViewModel(
 
 	[RelayCommand]
 	Task AddAsync() =>
-		addEntry.AddActivityAsync(activity =>
-		{
-			SetCount(activity, 1);
-			Activities.Add(activity);
-		});
+		addEntry.AddActivityAsync(activity => SetCount(activity, 1));
 }

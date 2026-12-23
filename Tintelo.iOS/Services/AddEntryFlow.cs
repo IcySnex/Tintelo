@@ -60,10 +60,10 @@ public partial class AddEntryFlow(
 	
 	public async Task ContinueWithActivitiesAsync()
 	{
-		if (await activities.GetAsync().OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Load_Failed) is not IReadOnlyList<Activity> active)
+		if (await activities.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Load_Failed) is not IReadOnlyList<Activity> all)
 			return;
 
-		await navigator.PushAsync(new AddActivityViewModel(this, config, active));
+		await navigator.PushAsync(new AddActivityViewModel(this, config, all));
 	}
 	public Task AddActivityAsync(
 		Action<Activity> created) =>

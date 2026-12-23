@@ -339,6 +339,9 @@
 	<data name="Calendar_Load_Failed" xml:space="preserve">
 		<value>Deine Einträge konnten nicht geladen werden. Bitte versuche die App neuzustarten oder kontaktiere Support.</value>
 	</data>
+	<data name="Settings_Entries_ShowArchivedActivities" xml:space="preserve">
+		<value>Archivierte Aktivitäten anzeigen</value>
+	</data>
 	<data name="Settings_Entries_ActivityCount" xml:space="preserve">
 		<value>Aktivitäten Zählen</value>
 	</data>

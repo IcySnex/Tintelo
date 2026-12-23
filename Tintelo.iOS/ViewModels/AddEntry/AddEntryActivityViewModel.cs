@@ -14,8 +14,14 @@ public partial class AddActivityViewModel(
 {
 	public CountMode CountMode { get; } = config.Entries.CountMode;
 
-	public ObservableRangeCollection<Activity> Activities { get; } = [.. activities.Where(activity => !activity.IsArchived || addEntry.Draft!.ActivityCounts.ContainsKey(activity.Id))];
-	public IReadOnlyList<Activity> ArchivedActivities => [.. activities.Where(activity => activity.IsArchived && !Activities.Contains(activity))];
+	public ObservableRangeCollection<Activity> Activities { get; } = [.. activities.Where(activity =>
+		!activity.IsArchived
+		|| addEntry.Draft!.ActivityCounts.ContainsKey(activity.Id))]; // archived are shown when selected
+	
+	public IReadOnlyList<Activity> ArchivedActivities => [.. activities.Where(activity =>
+		activity.IsArchived
+		&& !Activities.Contains(activity)
+		&& (config.Entries.ShowArchivedActivities || addEntry.Draft!.Existing?.Activities.Any(item => item.Activity.Id == activity.Id) is true))];
 
 	
 	public int GetCount(

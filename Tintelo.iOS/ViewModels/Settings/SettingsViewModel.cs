@@ -42,6 +42,13 @@ public partial class SettingsViewModel : ObservableObject
 					"tag",
 					typeof(SettingsActivitiesViewModel)),
 				
+				new SettingsToggleEntry(
+					Texts.Settings_Entries_ShowArchivedActivities,
+					"archivebox",
+					BindingFactory.Bind(config, config => config.Entries)
+						.Path(entries => entries.ShowArchivedActivities)
+						.TwoWay((entries, value) => entries.ShowArchivedActivities = value)),
+				
 				new SettingsPickerEntry(
 					Texts.Settings_Entries_ActivityCount,
 					"number",

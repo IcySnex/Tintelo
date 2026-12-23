@@ -15,4 +15,8 @@ public partial class AppEntriesConfig : ObservableObject
 	[ObservableProperty]
 	[StoreAs("configuration.entries.activitycountmode", CountMode.HoldToChoose)]
 	public partial CountMode CountMode { get; set; }
+
+	[ObservableProperty]
+	[StoreAs("configuration.entries.showarchivedactivities", true)]
+	public partial bool ShowArchivedActivities { get; set; }
 }

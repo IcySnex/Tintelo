@@ -25,5 +25,5 @@ public partial class AddJournalViewModel(
 
 	[RelayCommand]
 	Task SaveAsync() =>
-		addEntry.CloseAsync(false);
+		addEntry.SaveAsync();
 }

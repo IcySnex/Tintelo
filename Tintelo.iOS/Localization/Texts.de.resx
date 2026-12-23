@@ -255,6 +255,9 @@
 	<data name="AddEntry_Save" xml:space="preserve">
 		<value>Speichern</value>
 	</data>
+	<data name="AddEntry_Save_Failed" xml:space="preserve">
+		<value>Es sieht so aus, als wäre das Speichern deines Eintrags fehlgeschlagen. Bitte versuche es erneut.</value>
+	</data>
 	<data name="Settings_Entries" xml:space="preserve">
 		<value>Einträge</value>
 	</data>

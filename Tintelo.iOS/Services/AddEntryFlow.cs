@@ -15,7 +15,9 @@ public partial class AddEntryFlow(
 	INavigator navigator,
 	AppConfig config,
 	CurrentDay currentDay,
-	ActivityRepository activities) : ObservableObject
+	CalendarProvider calendar,
+	ActivityRepository activities,
+	EntryRepository entries) : ObservableObject
 {
 	public EntryDraft? Draft { get; private set; }
 
@@ -60,6 +62,18 @@ public partial class AddEntryFlow(
 
 	public Task ContinueWithJournalAsync() =>
 		navigator.PushAsync(new AddJournalViewModel(this));
+
+	public async Task SaveAsync()
+	{
+		if (Draft is not EntryDraft draft || draft.Mood is null)
+			return;
+
+		if (await entries.CreateAsync(draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.AddEntry_Save_Failed) is not Entry entry)
+			return;
+
+		calendar.SetDay(entry.Date, entry.Mood, entry.Note is not null);
+		await CloseAsync(false);
+	}
 	
 
 	[RelayCommand]

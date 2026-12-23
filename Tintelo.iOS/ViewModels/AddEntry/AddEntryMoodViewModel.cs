@@ -18,21 +18,24 @@ public partial class AddMoodViewModel(
 
 	public ObservableRangeCollection<MoodOption> Moods { get; } = new()
 	{
-		new(Mood.ExtremelyBad, false),
-		new(Mood.VeryBad, false),
-		new(Mood.Bad, false),
-		new(Mood.Neutral, false),
-		new(Mood.Good, false),
-		new(Mood.VeryGood, false),
-		new(Mood.ExtremelyGood, false)
+		new(Mood.ExtremelyBad, addEntry.Draft!.Mood is Mood.ExtremelyBad),
+		new(Mood.VeryBad, addEntry.Draft!.Mood is Mood.VeryBad),
+		new(Mood.Bad, addEntry.Draft!.Mood is Mood.Bad),
+		new(Mood.Neutral, addEntry.Draft!.Mood is Mood.Neutral),
+		new(Mood.Good, addEntry.Draft!.Mood is Mood.Good),
+		new(Mood.VeryGood, addEntry.Draft!.Mood is Mood.VeryGood),
+		new(Mood.ExtremelyGood, addEntry.Draft!.Mood is Mood.ExtremelyGood)
 	};
 
 	public Mood? SelectedMood => Moods.FirstOrDefault(o => o.IsSelected)?.Mood;
 
 
+	public Task<bool> ConfirmCloseAsync() =>
+		addEntry.ConfirmCloseAsync();
+	
 	[RelayCommand]
 	Task CloseAsync() =>
-		addEntry.CloseAsync(SelectedMood.HasValue);
+		addEntry.CloseAsync();
 
 	[RelayCommand]
 	Task ContinueAsync() =>

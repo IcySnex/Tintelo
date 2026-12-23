@@ -76,6 +76,7 @@ public class AddJournalView : ContentView<AddJournalViewModel>
 		if (responder is UINavigationController stack)
 			SwipeBackSupport.Attach(stack);
 		
-		editor.Focus();
+		if (string.IsNullOrEmpty(ViewModel.Journal))
+			editor.Focus();
 	}
 }

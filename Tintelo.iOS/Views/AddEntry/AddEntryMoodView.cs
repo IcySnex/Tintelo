@@ -18,6 +18,9 @@ public class AddMoodView : ContentView<AddMoodViewModel>
 	{
 		viewModel.PropertyChanged += OnViewModelPropertyChanged;
 
+		if (viewModel.SelectedMood.HasValue)
+			ConfirmLeave = viewModel.ConfirmCloseAsync;
+
 		Title = Bind(vm => vm.Title);
 		
 		BackButtonStyle = BackButtonStyle.None;
@@ -70,12 +73,7 @@ public class AddMoodView : ContentView<AddMoodViewModel>
 				{
 					closeButton.IsVisible = true;
 					continueButton.IsVisible = true;
-					ConfirmLeave = () => Navigator.ConfirmAsync(
-						Texts.Question,
-						Texts.AddEntry_Close_Description,
-						Texts.Question_Confirm_Discard,
-						Texts.Question_Confirm_Stay,
-						true);
+					ConfirmLeave = ViewModel.ConfirmCloseAsync;
 				}
 				else
 				{

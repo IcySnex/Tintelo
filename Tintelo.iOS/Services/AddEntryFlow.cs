@@ -22,27 +22,37 @@ public partial class AddEntryFlow(
 	public EntryDraft? Draft { get; private set; }
 
 
-	public Task ShowAsync(
+	public async Task ShowAsync(
 		DateOnly date)
 	{
-		Draft = new(date);
+		Entry? existing;
+		try
+		{
+			existing = await entries.GetByDateAsync(date);
+		}
+		catch
+		{
+			await navigator.AlertAsync(Texts.Error, Texts.AddEntry_Load_Failed, Texts.Error_Confirm_Okay);
+			return;
+		}
+
+		Draft = new(date, existing);
 		
 		AddMoodViewModel vm = new(this);
-		return navigator.PresentAsync(vm, ModalStyle.Sheet(Detent.Content));
+		await navigator.PresentAsync(vm, ModalStyle.Sheet(Detent.Content));
 	}
 
-	public async Task CloseAsync(
-		bool showWarning)
-	{
-		if (showWarning && !await navigator.ConfirmAsync(
+	public async Task<bool> ConfirmCloseAsync() =>
+		!Draft!.HasChanges || await navigator.ConfirmAsync(
 			Texts.Question,
-			Texts.AddEntry_Close_Description,
+			Draft.Existing is null ? Texts.AddEntry_Close_Description : Texts.AddEntry_Close_Changes_Description,
 			Texts.Question_Confirm_Discard,
 			Texts.Question_Confirm_Stay,
-			true))
-			return;
-		
-		await navigator.DismissAsync();
+			true);
+	public async Task CloseAsync()
+	{
+		if (await ConfirmCloseAsync())
+			await navigator.DismissAsync();
 	}
 
 	public Task PreviousAsync() =>
@@ -55,10 +65,9 @@ public partial class AddEntryFlow(
 
 		await navigator.PushAsync(new AddActivityViewModel(this, config, active));
 	}
-
 	public Task AddActivityAsync(
 		Action<Activity> created) =>
-		navigator.PushAsync(new SettingsNewActivityViewModel(navigator, activities, created, () => CloseAsync(true)));
+		navigator.PushAsync(new SettingsNewActivityViewModel(navigator, activities, created, CloseAsync));
 
 	public Task ContinueWithJournalAsync() =>
 		navigator.PushAsync(new AddJournalViewModel(this));
@@ -68,11 +77,13 @@ public partial class AddEntryFlow(
 		if (Draft is not EntryDraft draft || draft.Mood is null)
 			return;
 
-		if (await entries.CreateAsync(draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.AddEntry_Save_Failed) is not Entry entry)
+		if (draft.Existing is Entry existing
+			? await entries.UpdateAsync(existing.Id, draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.AddEntry_Save_Failed) is null
+			: await entries.CreateAsync(draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.AddEntry_Save_Failed) is null)
 			return;
 
-		calendar.SetDay(entry.Date, entry.Mood, entry.Note is not null);
-		await CloseAsync(false);
+		calendar.SetDay(draft.Date, draft.Mood.Value, !string.IsNullOrWhiteSpace(draft.Journal));
+		await navigator.DismissAsync();
 	}
 	
 

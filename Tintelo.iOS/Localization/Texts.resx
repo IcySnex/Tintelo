@@ -234,6 +234,9 @@
 	<data name="AddEntry_Close_Description" xml:space="preserve">
 		<value>All entered data will be discarded. This action cannot be undone. Uh-oh- careful!</value>
 	</data>
+	<data name="AddEntry_Close_Changes_Description" xml:space="preserve">
+		<value>Your changes will be discarded. This action cannot be undone. Uh-oh- careful!</value>
+	</data>
 	<data name="Question_Confirm_Discard" xml:space="preserve">
 		<value>Discard</value>
 	</data>
@@ -257,6 +260,9 @@
 	</data>
 	<data name="AddEntry_Save_Failed" xml:space="preserve">
 		<value>It looks like saving your entry failed. Please try again.</value>
+	</data>
+	<data name="AddEntry_Load_Failed" xml:space="preserve">
+		<value>It looks like loading your entry failed. Please try again.</value>
 	</data>
 	<data name="Settings_Entries" xml:space="preserve">
 		<value>Entries</value>

@@ -34,7 +34,7 @@ public partial class AddActivityViewModel(
 
 	[RelayCommand]
 	Task CloseAsync() =>
-		addEntry.CloseAsync(true);
+		addEntry.CloseAsync();
 
 	[RelayCommand]
 	Task PreviousAsync() =>

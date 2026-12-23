@@ -234,6 +234,9 @@
 	<data name="AddEntry_Close_Description" xml:space="preserve">
 		<value>Alle eingetragenen Daten werden verworfen. Diese Aktion kann nicht rückgängig gemacht werden. Oho- Vorsicht!</value>
 	</data>
+	<data name="AddEntry_Close_Changes_Description" xml:space="preserve">
+		<value>Deine Änderungen werden verworfen. Diese Aktion kann nicht rückgängig gemacht werden. Oho- Vorsicht!</value>
+	</data>
 	<data name="Question_Confirm_Discard" xml:space="preserve">
 		<value>Verwerfen</value>
 	</data>
@@ -257,6 +260,9 @@
 	</data>
 	<data name="AddEntry_Save_Failed" xml:space="preserve">
 		<value>Es sieht so aus, als wäre das Speichern deines Eintrags fehlgeschlagen. Bitte versuche es erneut.</value>
+	</data>
+	<data name="AddEntry_Load_Failed" xml:space="preserve">
+		<value>Es sieht so aus, als wäre das Laden deines Eintrags fehlgeschlagen. Bitte versuche es erneut.</value>
 	</data>
 	<data name="Settings_Entries" xml:space="preserve">
 		<value>Einträge</value>

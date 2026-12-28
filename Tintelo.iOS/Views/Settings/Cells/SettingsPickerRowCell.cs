@@ -3,11 +3,11 @@ using Tintelo.iOS.Models.Settings;
 
 namespace Tintelo.iOS.Views.Settings.Cells;
 
-public sealed class SettingsPickerEntryCell : SettingsEntryCell<SettingsPickerEntry>
+public sealed class SettingsPickerRowCell : SettingsRowCell<SettingsPickerRow>
 {
 	readonly Picker<string> picker;
 	
-	public SettingsPickerEntryCell()
+	public SettingsPickerRowCell()
 	{
 		HighlightBackground = null;
 
@@ -26,7 +26,7 @@ public sealed class SettingsPickerEntryCell : SettingsEntryCell<SettingsPickerEn
 
 
 	protected override void OnItemChanged(
-		SettingsPickerEntry item)
+		SettingsPickerRow item)
 	{
 		picker.SelectedItem = item.SelectedOption;
 	}

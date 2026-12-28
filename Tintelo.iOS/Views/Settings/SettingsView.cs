@@ -17,7 +17,7 @@ public class SettingsView : ContentView<SettingsViewModel>
 		Title = Texts.Settings;
 		Background = Colors.GroupedBackground;
 		
-		Content = new CollectionView<SettingsEntry, SettingsSection>
+		Content = new CollectionView<SettingsRow, SettingsSection>
 		{
 			Layout = CollectionLayout.List(true),
 			SeparatorInsets = new(56, 0, 12, 0),
@@ -35,13 +35,13 @@ public class SettingsView : ContentView<SettingsViewModel>
 			
 			SectionHeaderTemplate = static () => new SettingsSectionHeaderCell(),
 			SectionFooterTemplate = static () => new SettingsSectionFooterCell(),
-			ItemTemplateSelector = new ItemTemplateSelector<SettingsEntry>()
-				.Add(static () => new SettingsActionEntryCell())
-				.Add(static () => new SettingsDisplayEntryCell())
-				.Add(static () => new SettingsNavigationEntryCell())
-				.Add(static () => new SettingsToggleEntryCell())
-				.Add(static () => new SettingsPickerEntryCell())
-				.Add(static () => new SettingsTimeEntryCell()),
+			ItemTemplateSelector = new ItemTemplateSelector<SettingsRow>()
+				.Add(static () => new SettingsActionRowCell())
+				.Add(static () => new SettingsDisplayRowCell())
+				.Add(static () => new SettingsNavigationRowCell())
+				.Add(static () => new SettingsToggleRowCell())
+				.Add(static () => new SettingsPickerRowCell())
+				.Add(static () => new SettingsTimeRowCell()),
 			
 			GroupedItemsSource = Bind(vm => vm.Sections),
 			ItemCommand = viewModel.ActivateCommand

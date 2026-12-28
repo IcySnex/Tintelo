@@ -3,11 +3,11 @@ using Tintelo.iOS.Models.Settings;
 
 namespace Tintelo.iOS.Views.Settings.Cells;
 
-public sealed class SettingsTimeEntryCell : SettingsEntryCell<SettingsTimeEntry>
+public sealed class SettingsTimeRowCell : SettingsRowCell<SettingsTimeRow>
 {
 	readonly DatePicker picker;
 
-	public SettingsTimeEntryCell()
+	public SettingsTimeRowCell()
 	{
 		HighlightBackground = null;
 
@@ -27,7 +27,7 @@ public sealed class SettingsTimeEntryCell : SettingsEntryCell<SettingsTimeEntry>
 
 
 	protected override void OnItemChanged(
-		SettingsTimeEntry item)
+		SettingsTimeRow item)
 	{
 		picker.Date = item.Date;
 	}

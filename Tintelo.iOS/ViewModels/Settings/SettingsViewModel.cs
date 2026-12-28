@@ -37,19 +37,19 @@ public partial class SettingsViewModel : ObservableObject
 		[
 			new(Texts.Settings_Entries,
 			[
-				new SettingsNavigationEntry(
+				new SettingsNavigationRow(
 					Texts.Settings_Entries_Activities,
 					"tag",
 					typeof(ActivitiesViewModel)),
 				
-				new SettingsToggleEntry(
+				new SettingsToggleRow(
 					Texts.Settings_Entries_ShowArchivedActivities,
 					"archivebox",
 					BindingFactory.Bind(config, config => config.Entries)
 						.Path(entries => entries.ShowArchivedActivities)
 						.TwoWay((entries, value) => entries.ShowArchivedActivities = value)),
 				
-				new SettingsPickerEntry(
+				new SettingsPickerRow(
 					Texts.Settings_Entries_ActivityCount,
 					"number",
 					SettingsDisplays.ActivityCountModes.Titles,
@@ -66,7 +66,7 @@ public partial class SettingsViewModel : ObservableObject
 			
 			new(Texts.Settings_Theme,
 			[
-				new SettingsNavigationEntry(
+				new SettingsNavigationRow(
 					Texts.Settings_Theme_MoodPalette,
 					"paintpalette",
 					typeof(MoodPalettePickerViewModel),
@@ -74,7 +74,7 @@ public partial class SettingsViewModel : ObservableObject
 						.Path(theme => theme.MoodPalette)
 						.ConvertTo(SettingsDisplays.MoodPalettes.GetTitle)),
 				
-				new SettingsPickerEntry(
+				new SettingsPickerRow(
 					Texts.Settings_Theme_Appearance,
 					"moon",
 					SettingsDisplays.Appearances.Titles,
@@ -85,7 +85,7 @@ public partial class SettingsViewModel : ObservableObject
 						.TwoWay((theme, value) => theme.Appearance = value),
 					Colors.SecondaryLabel),
 				
-				new SettingsPickerEntry(
+				new SettingsPickerRow(
 					Texts.Settings_Theme_Accent,
 					"paintbrush",
 					SettingsDisplays.Accents.Titles,
@@ -95,7 +95,7 @@ public partial class SettingsViewModel : ObservableObject
 						.ConvertFrom(SettingsDisplays.Accents.GetValue)
 						.TwoWay((theme, value) => theme.Accent = value)),
 		
-				..OnIOSVersionAtLeast(27, new SettingsToggleEntry(
+				..OnIOSVersionAtLeast(27, new SettingsToggleRow(
 					Texts.Settings_Theme_SoftScrollEdge,
 					"water.waves.and.arrow.trianglehead.down",
 					BindingFactory.Bind(config, config => config.Theme)
@@ -105,7 +105,7 @@ public partial class SettingsViewModel : ObservableObject
 			
 			new(Texts.Settings_Calendar,
 			[
-				new SettingsPickerEntry(
+				new SettingsPickerRow(
 					Texts.Settings_Calendar_FirstDayOfWeek,
 					OperatingSystem.IsIOSVersionAtLeast(26) ? "1.calendar" : "calendar",
 					SettingsDisplays.FirstDayOfWeeks.Titles,
@@ -116,7 +116,7 @@ public partial class SettingsViewModel : ObservableObject
 						.TwoWay((calendar, value) => calendar.FirstDayOfWeek = value),
 					Colors.SecondaryLabel),
 	
-				new SettingsTimeEntry(
+				new SettingsTimeRow(
 					Texts.Settings_Calendar_StartOfDay,
 					"moon.stars",
 					BindingFactory.Bind(config, config => config.Calendar)
@@ -132,19 +132,19 @@ public partial class SettingsViewModel : ObservableObject
 
 			new("Debug",
 			[
-				new SettingsActionEntry("Load Sample Data", "ladybug", LoadSampleDataCommand)
+				new SettingsActionRow("Load Sample Data", "ladybug", LoadSampleDataCommand)
 			])
 		];
 	}
 
 	static readonly DateTime TimePickerAnchor = new(2001, 1, 1);
 	
-	static SettingsEntry[] OnIOSVersionAtLeast(
+	static SettingsRow[] OnIOSVersionAtLeast(
 		int major,
-		SettingsEntry entry) =>
+		SettingsRow row) =>
 		OperatingSystem.IsIOSVersionAtLeast(major)
-			? [entry]
-			: Array.Empty<SettingsEntry>();
+			? [row]
+			: Array.Empty<SettingsRow>();
 	
 	
 	public IReadOnlyList<SettingsSection> Sections { get; }
@@ -152,15 +152,15 @@ public partial class SettingsViewModel : ObservableObject
 	
 	[RelayCommand]
 	async Task ActivateAsync(
-		SettingsEntry entry)
+		SettingsRow row)
 	{
-		switch (entry)
+		switch (row)
 		{
-			case SettingsActionEntry action when action.Command.CanExecute(null):
+			case SettingsActionRow action when action.Command.CanExecute(null):
 				await action.Command.ExecuteAsync(null);
 				break;
 
-			case SettingsNavigationEntry navigation:
+			case SettingsNavigationRow navigation:
 				await navigator.PushAsync(navigation.ViewModelType);
 				break;
 		}

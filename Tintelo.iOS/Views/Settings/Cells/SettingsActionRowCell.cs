@@ -5,12 +5,12 @@ using Tintelo.iOS.Models.Settings;
 
 namespace Tintelo.iOS.Views.Settings.Cells;
 
-public sealed class SettingsActionEntryCell : SettingsEntryCell<SettingsActionEntry>
+public sealed class SettingsActionRowCell : SettingsRowCell<SettingsActionRow>
 {
 	static readonly AppConfig Config = SkeleApplication.Current!.Services.GetRequiredService<AppConfig>();
 
 
-	public SettingsActionEntryCell()
+	public SettingsActionRowCell()
 	{
 		IsEnabled = Bind(item => item.Command)
 			.Path(command => command.IsRunning)

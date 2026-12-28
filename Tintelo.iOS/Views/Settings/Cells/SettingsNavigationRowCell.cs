@@ -3,21 +3,20 @@ using Tintelo.iOS.Models.Settings;
 
 namespace Tintelo.iOS.Views.Settings.Cells;
 
-public sealed class SettingsDisplayEntryCell : SettingsEntryCell<SettingsDisplayEntry>
+public sealed class SettingsNavigationRowCell : SettingsRowCell<SettingsNavigationRow>
 {
 	readonly LabelAccessory labelAccessory;
-	
-	public SettingsDisplayEntryCell()
+
+	public SettingsNavigationRowCell()
 	{
-		HighlightBackground = null;
-		
 		Accessories.Add(labelAccessory = new LabelAccessory());
+		Accessories.Add(new DisclosureAccessory());
 	}
-
-
+	
+	
 	protected override void OnItemChanged(
-		SettingsDisplayEntry item)
+		SettingsNavigationRow item)
 	{
-		labelAccessory.Text = item.Text;
+		labelAccessory.Text = item.Text ?? default;
 	}
 }

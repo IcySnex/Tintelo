@@ -3,12 +3,12 @@ using Tintelo.iOS.Models.Settings;
 
 namespace Tintelo.iOS.Views.Settings.Cells;
 
-public sealed class SettingsToggleEntryCell : SettingsEntryCell<SettingsToggleEntry>
+public sealed class SettingsToggleRowCell : SettingsRowCell<SettingsToggleRow>
 {
 	readonly Switch toggle;
 
 
-	public SettingsToggleEntryCell()
+	public SettingsToggleRowCell()
 	{
 		HighlightBackground = null;
 
@@ -21,8 +21,8 @@ public sealed class SettingsToggleEntryCell : SettingsEntryCell<SettingsToggleEn
 
 
 	protected override void OnItemChanged(
-		SettingsToggleEntry entry)
+		SettingsToggleRow row)
 	{
-		toggle.IsOn = entry.IsOn;
+		toggle.IsOn = row.IsOn;
 	}
 }

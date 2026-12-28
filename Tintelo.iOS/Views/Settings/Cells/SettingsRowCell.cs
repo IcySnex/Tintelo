@@ -3,14 +3,14 @@ using Tintelo.iOS.Models.Settings;
 
 namespace Tintelo.iOS.Views.Settings.Cells;
 
-public abstract class SettingsEntryCell<TEntry> : ItemView<TEntry>
-	where TEntry : SettingsEntry
+public abstract class SettingsRowCell<TRow> : ItemView<TRow>
+	where TRow : SettingsRow
 {
 	protected Grid ContainerView { get; }
 	protected Image IconView { get; }
 	protected Label TextView { get; }
 	
-	protected SettingsEntryCell()
+	protected SettingsRowCell()
 	{
 		Background = Colors.SecondaryGroupedBackground;
 
@@ -33,14 +33,14 @@ public abstract class SettingsEntryCell<TEntry> : ItemView<TEntry>
 					
 					Tint = Colors.Label,
 					
-					Source = Bind(entry => entry.Icon)
+					Source = Bind(row => row.Icon)
 						.ConvertTo(icon => ImageSource.Symbol(icon, scale: SymbolScale.Small))
 				}),
 				(TextView = new()
 				{
 					VerticalAlignment = VerticalAlignment.Center,
 					
-					Text = Bind(entry => entry.Title),
+					Text = Bind(row => row.Title),
 					MaxLines = 2
 				}).Column(1)
 			}

@@ -165,8 +165,6 @@ public class CalendarProvider : ObservableObject
 		{
 			logger.LogError(exception, "Loading recent journal summaries failed.");
 		}
-
-		fullLoad = LoadAllAsync();
 	}
 
 	async Task LoadAllAsync()
@@ -227,8 +225,7 @@ public class CalendarProvider : ObservableObject
 	public async Task<bool> EnsureLoadedAsync()
 	{
 		await LoadAsync();
-		if (fullLoad is { } pending)
-			await pending;
+		await (fullLoad ??= LoadAllAsync());
 
 		return isLoaded || await ReloadAsync();
 	}
@@ -254,6 +251,8 @@ public class CalendarProvider : ObservableObject
 	public CalendarMonthSummary GetMonth(
 		YearMonth month)
 	{
+		LoadAsync().GetAwaiter().GetResult();
+
 		if (months.TryGetValue(month, out CalendarMonthSummary? cached))
 		{
 			monthOrder.Remove(month);

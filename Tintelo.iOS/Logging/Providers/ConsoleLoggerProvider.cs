@@ -45,7 +45,7 @@ public sealed class ConsoleLoggerProvider : ILoggerProvider
 		Exception? exception)
 	{
 		lock (@lock)
-			LogEntryFormatter.Write(Console.Out, null, level, category, message, exception);
+			Console.WriteLine(LogEntryFormatter.Format(null, level, category, message, exception));
 	}
 
 

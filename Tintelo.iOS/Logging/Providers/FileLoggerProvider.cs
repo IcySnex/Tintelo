@@ -99,7 +99,7 @@ public sealed class FileLoggerProvider(
 				DateTimeOffset now = DateTimeOffset.Now;
 				EnsureWriter(DateOnly.FromDateTime(now.DateTime));
 
-				LogEntryFormatter.Write(writer!, now, level, category, message, exception);
+				writer!.WriteLine(LogEntryFormatter.Format(now, level, category, message, exception));
 			}
 			catch (Exception writeException)
 			{

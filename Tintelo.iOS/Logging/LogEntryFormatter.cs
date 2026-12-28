@@ -5,28 +5,19 @@ namespace Tintelo.iOS.Logging;
 
 internal static class LogEntryFormatter
 {
-	public static void Write(
-		TextWriter writer,
+	public static string Format(
 		DateTimeOffset? timestamp,
 		LogLevel level,
 		string category,
 		string message,
 		Exception? exception)
 	{
-		writer.Write('[');
-		if (timestamp is not null)
-		{
-			writer.Write(timestamp.Value.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
-			writer.Write(' ');
-		}
-		writer.Write(GetLevelName(level));
-		writer.Write('-');
-		writer.Write(GetClassName(category));
-		writer.Write("] ");
-		writer.WriteLine(message);
+		string time = timestamp?.ToString("yyyy-MM-dd HH:mm:ss ", CultureInfo.InvariantCulture) ?? "";
+		string entry = $"[{time}{GetLevelName(level)}-{GetClassName(category)}] {message}";
 
-		if (exception is not null)
-			writer.WriteLine(exception);
+		return exception is null
+			? entry
+			: $"{entry}{Environment.NewLine}{exception}";
 	}
 
 	static string GetClassName(

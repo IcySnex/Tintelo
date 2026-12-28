@@ -23,7 +23,7 @@
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
 		<CodesignKey>iPhone Developer</CodesignKey>
-		<TrimMode>full</TrimMode>
+		<PublishAot>true</PublishAot>
 	</PropertyGroup>
 
 	<ItemGroup>

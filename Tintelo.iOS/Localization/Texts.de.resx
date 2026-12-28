@@ -267,8 +267,8 @@
 	<data name="Settings_Entries" xml:space="preserve">
 		<value>Einträge</value>
 	</data>
-	<data name="Activities" xml:space="preserve">
-		<value>Aktivitäten</value>
+	<data name="Activities_Manage" xml:space="preserve">
+		<value>Verwalten</value>
 	</data>
 	<data name="Activities_Archive" xml:space="preserve">
 		<value>Archivieren</value>

@@ -17,7 +17,7 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 	
 	public ActivitiesView(ActivitiesViewModel viewModel) : base(viewModel)
 	{
-		Title = Texts.Activities;
+		Title = Texts.Activities_Manage;
 		Background = Colors.GroupedBackground;
 
 		ToolbarItems.Add(new ToolbarGroup

@@ -36,8 +36,6 @@ public class EntryDraft
 	public string Journal { get; set; }
 
 
-	public bool IsEmpty => !Enum.GetValues<EntryStep>().Any(HasValue);
-
 	public bool HasChanges => Mood != Existing?.Mood
 		|| Journal != (Existing?.Journal ?? string.Empty)
 		|| ActivityCounts.Count != (Existing?.Activities.Count ?? 0)
@@ -65,6 +63,5 @@ public class EntryDraft
 
 	public bool CanContinue(
 		EntryStep step) =>
-		(!IsRequired(step) || HasValue(step))
-		&& (GetNextStep(step) is not null || !IsEmpty);
+		!IsRequired(step) || HasValue(step);
 }

@@ -30,7 +30,7 @@ public partial class NewActivityViewModel(
 	];
 	
 	
-	public bool CanClose => close is not null;
+	public bool IsEmbeddedAsModal => close is not null;
 
 	
 	[ObservableProperty]

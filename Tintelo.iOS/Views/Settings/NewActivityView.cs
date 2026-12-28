@@ -50,8 +50,28 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 		MinimumContentInsets = new Thickness(0, 0, 0, 34); // since also visible in entry flow sheet
 		Padding = new Thickness(0, 0, 0, 16);
 
-		if (viewModel.CanClose)
-			ToolbarItems.Add(ToolbarGroup.Leading(viewModel.PreviousCommand, viewModel.CloseCommand));
+		if (viewModel.IsEmbeddedAsModal)
+			ToolbarItems.Add(new ToolbarGroup
+			{
+				Side = ToolbarSide.Leading,
+				Items =
+				{
+					new ToolbarButton
+					{
+						Command = viewModel.PreviousCommand,
+
+						Icon = ImageSource.Symbol("chevron.backward", weight: FontWeight.Semibold),
+						Text = Texts.Entry_Previous,
+					},
+					new ToolbarButton
+					{
+						Command = viewModel.CloseCommand,
+
+						Icon = ImageSource.Symbol("xmark", weight: FontWeight.Semibold),
+						Text = Texts.Entry_Close,
+					}
+				}
+			});
 		
 		ToolbarItems.Add(new ToolbarButton
 		{
@@ -255,7 +275,7 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 	{
 		base.OnAppeared();
 
-		if (ViewModel.CanClose)
+		if (ViewModel.IsEmbeddedAsModal)
 		{
 			UIResponder responder = Native;
 			while (responder is not UINavigationController)

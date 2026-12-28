@@ -1,32 +1,37 @@
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SkeleKit;
 using Tintelo.iOS.Models.Config;
+using Tintelo.iOS.Models.Entries;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Services;
 using Tintelo.iOS.Utils;
+using Tintelo.iOS.ViewModels.Settings;
 
 namespace Tintelo.iOS.ViewModels.Entries;
 
 public partial class EntryActivitiesViewModel(
+	INavigator navigator,
 	EntryFlow flow,
+	EntryDraft draft,
 	AppConfig config,
-	IReadOnlyList<Activity> activities) : ObservableObject
+	ActivityRepository activities,
+	IReadOnlyList<Activity> loaded) : EntryStepViewModel(navigator, flow, draft, EntryStep.Activities)
 {
-	public CountMode CountMode { get; } = config.Entries.CountMode;
+	public CountMode CountMode { get; } = config.Entries.ActivitiesCountMode;
 
-	public ObservableRangeCollection<Activity> Activities { get; } = [.. activities.Where(activity =>
+	public ObservableRangeCollection<Activity> Activities { get; } = [.. loaded.Where(activity =>
 		!activity.IsArchived
-		|| flow.Draft!.ActivityCounts.ContainsKey(activity.Id))]; // archived are shown when selected
+		|| draft.ActivityCounts.ContainsKey(activity.Id))]; // archived are shown when selected
 	
-	public IReadOnlyList<Activity> ArchivedActivities => [.. activities.Where(activity =>
+	public IReadOnlyList<Activity> ArchivedActivities => [.. loaded.Where(activity =>
 		activity.IsArchived
 		&& !Activities.Contains(activity)
-		&& (config.Entries.ShowArchivedActivities || flow.Draft!.Existing?.Activities.Any(item => item.Activity.Id == activity.Id) is true))];
+		&& (config.Entries.ActivitiesShowArchived || Draft.Existing?.Activities.Any(item => item.Activity.Id == activity.Id) is true))];
 
 	
 	public int GetCount(
 		Activity activity) =>
-		flow.Draft!.ActivityCounts.GetValueOrDefault(activity.Id);
+		Draft.ActivityCounts.GetValueOrDefault(activity.Id);
 
 	public void SetCount(
 		Activity activity,
@@ -34,35 +39,24 @@ public partial class EntryActivitiesViewModel(
 	{
 		if (count > 0)
 		{
-			flow.Draft!.ActivityCounts[activity.Id] = count;
+			Draft.ActivityCounts[activity.Id] = count;
 
 			if (!Activities.Contains(activity))
 				Activities.Add(activity);
 		}
 		else
 		{
-			flow.Draft!.ActivityCounts.Remove(activity.Id);
+			Draft.ActivityCounts.Remove(activity.Id);
 
 			if (activity.IsArchived)
 				Activities.Remove(activity);
 		}
+
+		OnDraftChanged();
 	}
 
 
 	[RelayCommand]
-	Task CloseAsync() =>
-		flow.CloseAsync();
-
-	[RelayCommand]
-	Task PreviousAsync() =>
-		flow.PreviousAsync();
-
-	[RelayCommand]
-	Task ContinueAsync() =>
-		flow.ContinueWithJournalAsync();
-
-
-	[RelayCommand]
 	Task AddAsync() =>
-		flow.AddActivityAsync(activity => SetCount(activity, 1));
+		Navigator.PushAsync(new NewActivityViewModel(Navigator, activities, activity => SetCount(activity, 1), CloseAsync));
 }

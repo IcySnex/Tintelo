@@ -1,29 +1,22 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+using SkeleKit;
+using Tintelo.iOS.Models.Entries;
 using Tintelo.iOS.Services;
 
 namespace Tintelo.iOS.ViewModels.Entries;
 
 public partial class EntryJournalViewModel(
-	EntryFlow flow) : ObservableObject
+	INavigator navigator,
+	EntryFlow flow,
+	EntryDraft draft) : EntryStepViewModel(navigator, flow, draft, EntryStep.Journal)
 {
-    [ObservableProperty]
-    public partial string Journal { get; set; } = flow.Draft!.Journal;
+	[ObservableProperty]
+	public partial string Journal { get; set; } = draft.Journal;
 
-    partial void OnJournalChanged(
-		string value) =>
-		flow.Draft!.Journal = value;
-
-
-	[RelayCommand]
-	Task CloseAsync() =>
-		flow.CloseAsync();
-
-	[RelayCommand]
-	Task PreviousAsync() =>
-		flow.PreviousAsync();
-
-	[RelayCommand]
-	Task SaveAsync() =>
-		flow.SaveAsync();
+	partial void OnJournalChanged(
+		string value)
+	{
+		Draft.Journal = value;
+		OnDraftChanged();
+	}
 }

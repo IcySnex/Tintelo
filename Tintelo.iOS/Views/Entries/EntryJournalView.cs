@@ -1,33 +1,18 @@
 using SkeleKit;
 using Tintelo.iOS.Localization;
-using Tintelo.iOS.Utils;
-using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels.Entries;
 
 namespace Tintelo.iOS.Views.Entries;
 
 [Page]
-public class EntryJournalView : ContentView<EntryJournalViewModel>
+public class EntryJournalView : EntryStepView<EntryJournalViewModel>
 {
 	readonly TextEditor editor;
 
 	public EntryJournalView(EntryJournalViewModel viewModel) : base(viewModel)
 	{
 		Title = Texts.Entry_Journal;
-		
-		BackButtonStyle = BackButtonStyle.None;
 
-		ToolbarItems.Add(ToolbarGroup.Leading(viewModel.PreviousCommand, viewModel.CloseCommand));
-		ToolbarItems.Add(new ToolbarButton
-		{
-			Command = viewModel.SaveCommand,
-
-			Icon = ImageSource.Symbol("checkmark", weight: FontWeight.Semibold),
-			Text = Texts.Entry_Save,
-			IsPrimary = true
-		});
-		
-		MinimumContentInsets = new Thickness(0, 0, 0, 34);
 		Padding = new Thickness(0, 0, 0, 16);
 		
 		Content = new ScrollView
@@ -69,13 +54,6 @@ public class EntryJournalView : ContentView<EntryJournalViewModel>
 	{
 		base.OnAppeared();
 
-		UIResponder responder = Native;
-		while (responder is not UINavigationController)
-			responder = responder.NextResponder;
-
-		if (responder is UINavigationController stack)
-			SwipeBackSupport.Attach(stack);
-		
 		if (string.IsNullOrEmpty(ViewModel.Journal))
 			editor.Focus();
 	}

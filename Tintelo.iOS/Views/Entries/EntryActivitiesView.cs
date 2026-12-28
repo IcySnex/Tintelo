@@ -4,14 +4,13 @@ using SkeleKit;
 using Tintelo.iOS.Elements;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Journal;
-using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels.Entries;
 
 namespace Tintelo.iOS.Views.Entries;
 
 [Page]
-public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
+public class EntryActivitiesView : EntryStepView<EntryActivitiesViewModel>
 {
 	readonly WrapPanel wrapperPanel;
 	readonly Button archivedButton;
@@ -19,20 +18,6 @@ public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 	public EntryActivitiesView(EntryActivitiesViewModel viewModel) : base(viewModel)
 	{
 		Title = Texts.Entry_Activities;
-		
-		BackButtonStyle = BackButtonStyle.None;
-
-		ToolbarItems.Add(ToolbarGroup.Leading(viewModel.PreviousCommand, viewModel.CloseCommand));
-		ToolbarItems.Add(new ToolbarButton
-		{
-			Command = viewModel.ContinueCommand,
-
-			Icon = ImageSource.Symbol("chevron.forward", weight: FontWeight.Semibold),
-			Text = Texts.Entry_Continue,
-			IsPrimary = true
-		});
-		
-		MinimumContentInsets = new Thickness(0, 0, 0, 34);
 
 		Content = new ScrollView
 		{
@@ -134,18 +119,6 @@ public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 		};
 
 		viewModel.Activities.CollectionChanged += OnViewModelActivitiesCollectionChanged;
-	}
-
-	protected override void OnAppeared()
-	{
-		base.OnAppeared();
-
-		UIResponder responder = Native;
-		while (responder is not UINavigationController)
-			responder = responder.NextResponder;
-
-		if (responder is UINavigationController stack)
-			SwipeBackSupport.Attach(stack);
 	}
 
 

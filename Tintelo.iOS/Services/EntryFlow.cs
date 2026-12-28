@@ -7,7 +7,6 @@ using Tintelo.iOS.Models.Entries;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels.Entries;
-using Tintelo.iOS.ViewModels.Settings;
 
 namespace Tintelo.iOS.Services;
 
@@ -19,7 +18,21 @@ public partial class EntryFlow(
 	ActivityRepository activities,
 	EntryRepository entries) : ObservableObject
 {
-	public EntryDraft? Draft { get; private set; }
+	async Task<EntryStepViewModel?> CreateStepAsync(
+		EntryDraft draft,
+		EntryStep step) =>
+		step switch
+		{
+			EntryStep.Mood => new EntryMoodViewModel(navigator, this, draft),
+			
+			EntryStep.Activities => await activities.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Load_Failed) is IReadOnlyList<Activity> all 
+				? new EntryActivitiesViewModel(navigator, this, draft, config, activities, all)
+				: null,
+			
+			EntryStep.Journal => new EntryJournalViewModel(navigator, this, draft),
+			
+			_ => throw new ArgumentOutOfRangeException(nameof(step))
+		};
 
 
 	public async Task ShowAsync(
@@ -36,56 +49,33 @@ public partial class EntryFlow(
 			return;
 		}
 
-		Draft = new(date, existing);
-		
-		EntryMoodViewModel vm = new(this);
-		await navigator.PresentAsync(vm, ModalStyle.Sheet(Detent.Content));
+		EntryDraft draft = new(date, existing, config.Entries);
+		if (await CreateStepAsync(draft, draft.FirstStep) is EntryStepViewModel first)
+			await navigator.PresentAsync(first, ModalStyle.Sheet(Detent.Content));
 	}
 
-	public async Task<bool> ConfirmCloseAsync() =>
-		!Draft!.HasChanges || await navigator.ConfirmAsync(
-			Texts.Question,
-			Draft.Existing is null ? Texts.Entry_Close_Description : Texts.Entry_Close_Changes_Description,
-			Texts.Question_Confirm_Discard,
-			Texts.Question_Confirm_Stay,
-			true);
-	public async Task CloseAsync()
+	public async Task ContinueAsync(
+		EntryDraft draft,
+		EntryStep step)
 	{
-		if (await ConfirmCloseAsync())
+		if (draft.GetNextStep(step) is not EntryStep next)
+		{
+			// save
+			if (draft.Existing is Entry existing
+				? await entries.UpdateAsync(existing.Id, draft.Date, draft.Mood, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null
+				: await entries.CreateAsync(draft.Date, draft.Mood, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null)
+				return;
+
+			calendar.SetDay(draft.Date, draft.Mood, draft.HasValue(EntryStep.Journal));
 			await navigator.DismissAsync();
+		}
+		else if (await CreateStepAsync(draft, next) is EntryStepViewModel viewModel)
+		{
+			// continue
+			await navigator.PushAsync(viewModel);
+		}
 	}
 
-	public Task PreviousAsync() =>
-		navigator.PopAsync();
-	
-	public async Task ContinueWithActivitiesAsync()
-	{
-		if (await activities.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Load_Failed) is not IReadOnlyList<Activity> all)
-			return;
-
-		await navigator.PushAsync(new EntryActivitiesViewModel(this, config, all));
-	}
-	public Task AddActivityAsync(
-		Action<Activity> created) =>
-		navigator.PushAsync(new NewActivityViewModel(navigator, activities, created, CloseAsync));
-
-	public Task ContinueWithJournalAsync() =>
-		navigator.PushAsync(new EntryJournalViewModel(this));
-
-	public async Task SaveAsync()
-	{
-		if (Draft is not EntryDraft draft || draft.Mood is null)
-			return;
-
-		if (draft.Existing is Entry existing
-			? await entries.UpdateAsync(existing.Id, draft.Date, draft.Mood, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null
-			: await entries.CreateAsync(draft.Date, draft.Mood, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null)
-			return;
-
-		calendar.SetDay(draft.Date, draft.Mood, !string.IsNullOrWhiteSpace(draft.Journal));
-		await navigator.DismissAsync();
-	}
-	
 
 	[RelayCommand]
 	Task ShowCurrentDayAsync() =>

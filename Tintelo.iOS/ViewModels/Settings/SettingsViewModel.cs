@@ -46,22 +46,22 @@ public partial class SettingsViewModel : ObservableObject
 					Texts.Settings_Entries_ShowArchivedActivities,
 					"archivebox",
 					BindingFactory.Bind(config, config => config.Entries)
-						.Path(entries => entries.ShowArchivedActivities)
-						.TwoWay((entries, value) => entries.ShowArchivedActivities = value)),
+						.Path(entries => entries.ActivitiesShowArchived)
+						.TwoWay((entries, value) => entries.ActivitiesShowArchived = value)),
 				
 				new SettingsPickerRow(
 					Texts.Settings_Entries_ActivityCount,
 					"number",
 					SettingsDisplays.ActivityCountModes.Titles,
 					BindingFactory.Bind(config, config => config.Entries)
-						.Path(entries => entries.CountMode)
+						.Path(entries => entries.ActivitiesCountMode)
 						.ConvertTo(SettingsDisplays.ActivityCountModes.GetTitle)
 						.ConvertFrom(SettingsDisplays.ActivityCountModes.GetValue)
-						.TwoWay((entries, value) => entries.CountMode = value),
+						.TwoWay((entries, value) => entries.ActivitiesCountMode = value),
 					Colors.SecondaryLabel)
 			],
 			BindingFactory.Bind(config, config => config.Entries)
-				.Path(entries => entries.CountMode)
+				.Path(entries => entries.ActivitiesCountMode)
 				.ConvertTo(SettingsDisplays.ActivityCountModes.GetDescription)),
 			
 			new(Texts.Settings_Theme,

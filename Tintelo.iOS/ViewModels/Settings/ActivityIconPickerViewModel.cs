@@ -6,7 +6,7 @@ using Tintelo.iOS.Utils;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
-public partial class SettingsActivityIconViewModel(
+public partial class ActivityIconPickerViewModel(
 	INavigator navigator,
 	ActivityIcon? selected,
 	Color color,

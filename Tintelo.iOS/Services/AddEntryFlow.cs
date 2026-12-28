@@ -67,7 +67,7 @@ public partial class AddEntryFlow(
 	}
 	public Task AddActivityAsync(
 		Action<Activity> created) =>
-		navigator.PushAsync(new SettingsNewActivityViewModel(navigator, activities, created, CloseAsync));
+		navigator.PushAsync(new NewActivityViewModel(navigator, activities, created, CloseAsync));
 
 	public Task ContinueWithJournalAsync() =>
 		navigator.PushAsync(new AddJournalViewModel(this));

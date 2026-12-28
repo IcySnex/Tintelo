@@ -6,9 +6,9 @@ using Tintelo.iOS.Views.Settings.Cells;
 namespace Tintelo.iOS.Views.Settings;
 
 [Page]
-public class SettingsActivityIconView : ContentView<SettingsActivityIconViewModel>
+public class ActivityIconPickerView : ContentView<ActivityIconPickerViewModel>
 {
-	public SettingsActivityIconView(SettingsActivityIconViewModel viewModel) : base(viewModel)
+	public ActivityIconPickerView(ActivityIconPickerViewModel viewModel) : base(viewModel)
 	{
 		Background = Colors.GroupedBackground;
 		HidesNavigationBar = true;

@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
+using Tintelo.iOS.Elements;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Models.Settings;
@@ -10,11 +11,11 @@ using Tintelo.iOS.Views.Settings.Cells;
 namespace Tintelo.iOS.Views.Settings;
 
 [Page]
-public class SettingsActivitiesView : ContentView<SettingsActivitiesViewModel>
+public class ActivitiesView : ContentView<ActivitiesViewModel>
 {
 	readonly CollectionView<Activity, ActivitySection> collectionView;
 	
-	public SettingsActivitiesView(SettingsActivitiesViewModel viewModel) : base(viewModel)
+	public ActivitiesView(ActivitiesViewModel viewModel) : base(viewModel)
 	{
 		Title = Texts.Settings_Entries_Activities;
 		Background = Colors.GroupedBackground;

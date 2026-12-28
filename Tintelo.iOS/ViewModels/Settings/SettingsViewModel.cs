@@ -40,7 +40,7 @@ public partial class SettingsViewModel : ObservableObject
 				new SettingsNavigationEntry(
 					Texts.Settings_Entries_Activities,
 					"tag",
-					typeof(SettingsActivitiesViewModel)),
+					typeof(ActivitiesViewModel)),
 				
 				new SettingsToggleEntry(
 					Texts.Settings_Entries_ShowArchivedActivities,
@@ -69,7 +69,7 @@ public partial class SettingsViewModel : ObservableObject
 				new SettingsNavigationEntry(
 					Texts.Settings_Theme_MoodPalette,
 					"paintpalette",
-					typeof(SettingsMoodPaletteViewModel),
+					typeof(MoodPalettePickerViewModel),
 					BindingFactory.Bind(config, config => config.Theme)
 						.Path(theme => theme.MoodPalette)
 						.ConvertTo(SettingsDisplays.MoodPalettes.GetTitle)),

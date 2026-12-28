@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
+using Tintelo.iOS.Elements;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
@@ -9,7 +10,7 @@ using Tintelo.iOS.ViewModels.Settings;
 namespace Tintelo.iOS.Views.Settings;
 
 [Page]
-public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
+public class NewActivityView : ContentView<NewActivityViewModel>
 {
 	static double SelectedColorPillOffset(
 		Color? preset)
@@ -20,7 +21,7 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 		const double spacing = 12;
 		
 		return preset.HasValue
-			? circle + spacing + divider + spacing + SettingsNewActivityViewModel.Presets.IndexOf(preset.Value) * (circle + spacing) + (circle - pill) / 2.0
+			? circle + spacing + divider + spacing + NewActivityViewModel.Presets.IndexOf(preset.Value) * (circle + spacing) + (circle - pill) / 2.0
 			: (circle - pill) / 2.0;
 	}
 
@@ -38,7 +39,7 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 	readonly ColorSlider hueSlider;
 	readonly ColorSlider saturationSlider;
 
-	public SettingsNewActivityView(SettingsNewActivityViewModel viewModel) : base(viewModel)
+	public NewActivityView(NewActivityViewModel viewModel) : base(viewModel)
 	{
 		RelayCommand<Color?> selectColorCommand = new(Select);
 		
@@ -185,7 +186,7 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 														Margin = new(0, 6),
 													},
 													
-													SettingsNewActivityViewModel.Presets.Select(preset => new Border
+													NewActivityViewModel.Presets.Select(preset => new Border
 													{
 														Height = 36,
 														Width = 36,
@@ -274,12 +275,12 @@ public class SettingsNewActivityView : ContentView<SettingsNewActivityViewModel>
 	{
 		switch (e.PropertyName)
 		{
-			case nameof(SettingsNewActivityViewModel.Hue):
+			case nameof(NewActivityViewModel.Hue):
 				hueSlider.Value = ViewModel.Hue;
 				saturationSlider.Gradient = SaturationColors(ViewModel.Hue);
 				break;
 
-			case nameof(SettingsNewActivityViewModel.Saturation):
+			case nameof(NewActivityViewModel.Saturation):
 				saturationSlider.Value = (ViewModel.Saturation - 0.2) / 0.45;
 				break;
 		}

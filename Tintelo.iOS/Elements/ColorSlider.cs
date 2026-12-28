@@ -1,11 +1,9 @@
-using CoreAnimation;
-using CoreGraphics;
-using ObjCRuntime;
 using System.Runtime.Versioning;
+using CoreAnimation;
+using ObjCRuntime;
 using SkeleKit;
-using Tintelo.iOS.Utils.Extensions;
 
-namespace Tintelo.iOS.Views;
+namespace Tintelo.iOS.Elements;
 
 public class ColorSlider : NativeView
 {

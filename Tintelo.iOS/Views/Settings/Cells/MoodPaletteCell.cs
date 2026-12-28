@@ -1,14 +1,15 @@
 using System.Runtime.CompilerServices;
 using SkeleKit;
+using Tintelo.iOS.Elements;
 using Tintelo.iOS.Utils;
 using Tintelo.iOS.ViewModels.Settings;
 
 namespace Tintelo.iOS.Views.Settings.Cells;
 
-public class SettingsMoodPaletteContainerCell : ItemView<SettingsMoodPaletteViewModel.MoodPaletteContainer>
+public class MoodPaletteCell : ItemView<MoodPalettePickerViewModel.MoodPaletteContainer>
 {
 	static Border Circle(
-		Func<SettingsMoodPaletteViewModel.MoodPaletteContainer, Color> read,
+		Func<MoodPalettePickerViewModel.MoodPaletteContainer, Color> read,
 		[CallerArgumentExpression(nameof(read))] string? path = null) =>
 		new()
 		{
@@ -18,7 +19,7 @@ public class SettingsMoodPaletteContainerCell : ItemView<SettingsMoodPaletteView
 		};
 	
 	
-	public SettingsMoodPaletteContainerCell()
+	public MoodPaletteCell()
 	{
 		Background = Colors.SecondaryGroupedBackground;
 

@@ -8,7 +8,7 @@ using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
-public partial class SettingsNewActivityViewModel(
+public partial class NewActivityViewModel(
 	INavigator navigator,
 	ActivityRepository repository,
 	Action<Activity> created,
@@ -59,7 +59,7 @@ public partial class SettingsNewActivityViewModel(
 	[RelayCommand]
 	Task PickIconAsync() =>
 		navigator.PresentAsync(
-			new SettingsActivityIconViewModel(navigator, Icon, Color, icon => Icon = icon),
+			new ActivityIconPickerViewModel(navigator, Icon, Color, icon => Icon = icon),
 			ModalStyle.Sheet(SheetGrabber.Visible));
 
 	[RelayCommand]

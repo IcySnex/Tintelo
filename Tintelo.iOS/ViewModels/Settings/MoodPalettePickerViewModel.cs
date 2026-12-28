@@ -6,7 +6,7 @@ using Tintelo.iOS.Services;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
-public partial class SettingsMoodPaletteViewModel : ObservableObject
+public partial class MoodPalettePickerViewModel : ObservableObject
 {
 	public record MoodPaletteContainer(
 		MoodPaletteId Id,
@@ -16,7 +16,7 @@ public partial class SettingsMoodPaletteViewModel : ObservableObject
 	readonly AppConfig config;
 	readonly INavigator navigator;
 
-	public SettingsMoodPaletteViewModel(
+	public MoodPalettePickerViewModel(
 		AppConfig config,
 		INavigator navigator,
 		MoodPaletteCatalog moodPaletteCatalog)

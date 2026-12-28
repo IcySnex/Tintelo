@@ -3,7 +3,7 @@ using ObjCRuntime;
 using SkeleKit;
 using Tintelo.iOS.Utils.Extensions;
 
-namespace Tintelo.iOS.Views;
+namespace Tintelo.iOS.Elements;
 
 public class ColorCircle() : NativeView(static () => new WheelView())
 {

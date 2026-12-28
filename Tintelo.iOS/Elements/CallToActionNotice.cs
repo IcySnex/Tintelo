@@ -1,7 +1,7 @@
 using System.Windows.Input;
 using SkeleKit;
 
-namespace Tintelo.iOS.Views;
+namespace Tintelo.iOS.Elements;
 
 public class CallToActionNotice : StackPanel
 {

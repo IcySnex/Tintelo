@@ -3,7 +3,7 @@ using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Config;
 
-namespace Tintelo.iOS.Views;
+namespace Tintelo.iOS.Elements;
 
 public class CountingPill : Border
 {

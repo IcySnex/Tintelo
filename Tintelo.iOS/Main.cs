@@ -47,8 +47,8 @@ SkeleApplication.CreateBuilder()
 		services.AddSingleton<AddEntryFlow>();
 		
 		services.AddSingleton<SettingsViewModel>();
-		services.AddSingleton<SettingsMoodPaletteViewModel>();
-		services.AddSingleton<SettingsActivitiesViewModel>();
+		services.AddSingleton<MoodPalettePickerViewModel>();
+		services.AddSingleton<ActivitiesViewModel>();
 		
 		services.AddSingleton<AboutViewModel>();
 		services.AddSingleton<AboutTermsViewModel>();

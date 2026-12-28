@@ -1,6 +1,6 @@
 using SkeleKit;
 
-namespace Tintelo.iOS.Views;
+namespace Tintelo.iOS.Elements;
 
 public class SquareRowPanel : Panel
 {

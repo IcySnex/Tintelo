@@ -11,12 +11,12 @@ using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
-public partial class SettingsActivitiesViewModel : ObservableObject
+public partial class ActivitiesViewModel : ObservableObject
 {
 	readonly INavigator navigator;
 	readonly ActivityRepository repository;
 
-	public SettingsActivitiesViewModel(
+	public ActivitiesViewModel(
 		INavigator navigator,
 		ActivityRepository repository)
 	{
@@ -98,7 +98,7 @@ public partial class SettingsActivitiesViewModel : ObservableObject
 	
 	[RelayCommand]
 	Task AddAsync() =>
-		navigator.PushAsync(new SettingsNewActivityViewModel(navigator, repository, ActiveSection.Items.Add));
+		navigator.PushAsync(new NewActivityViewModel(navigator, repository, ActiveSection.Items.Add));
 
 
 	[RelayCommand(AllowConcurrentExecutions = true)]

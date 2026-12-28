@@ -1,6 +1,7 @@
 using System.Collections.Specialized;
 using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
+using Tintelo.iOS.Elements;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Utils;

@@ -29,6 +29,11 @@ public sealed record SettingsToggleRow(
 	string Icon,
 	Bindable<bool> IsOn) : SettingsRow(Title, Icon);
 
+public sealed record SettingsForcedToggleRow(
+	string Title,
+	string Icon,
+	bool IsOn) : SettingsRow(Title, Icon);
+
 public sealed record SettingsPickerRow(
 	string Title,
 	string Icon,

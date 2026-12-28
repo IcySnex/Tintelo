@@ -1,9 +1,7 @@
 using System.ComponentModel;
 using SkeleKit;
 using Tintelo.iOS.Localization;
-using Tintelo.iOS.Models.Settings;
 using Tintelo.iOS.ViewModels.Settings;
-using Tintelo.iOS.Views.Settings.Cells;
 
 namespace Tintelo.iOS.Views.Settings;
 
@@ -17,12 +15,8 @@ public class SettingsView : ContentView<SettingsViewModel>
 		Title = Texts.Settings;
 		Background = Colors.GroupedBackground;
 		
-		Content = new CollectionView<SettingsRow, SettingsSection>
+		Content = new SettingsList
 		{
-			Layout = CollectionLayout.List(true),
-			SeparatorInsets = new(56, 0, 12, 0),
-			RetainsHighlight = false,
-			
 			Header = new AboutHeader()
 			{
 				Margin = new(0, 0, 0, 20),
@@ -32,16 +26,6 @@ public class SettingsView : ContentView<SettingsViewModel>
 					.Path(command => command.IsRunning)
 					.ConvertTo(isRunning => !isRunning)
 			},
-			
-			SectionHeaderTemplate = static () => new SettingsSectionHeaderCell(),
-			SectionFooterTemplate = static () => new SettingsSectionFooterCell(),
-			ItemTemplateSelector = new ItemTemplateSelector<SettingsRow>()
-				.Add(static () => new SettingsActionRowCell())
-				.Add(static () => new SettingsDisplayRowCell())
-				.Add(static () => new SettingsNavigationRowCell())
-				.Add(static () => new SettingsToggleRowCell())
-				.Add(static () => new SettingsPickerRowCell())
-				.Add(static () => new SettingsTimeRowCell()),
 			
 			GroupedItemsSource = Bind(vm => vm.Sections),
 			ItemCommand = viewModel.ActivateCommand

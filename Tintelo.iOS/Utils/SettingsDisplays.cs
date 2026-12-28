@@ -7,19 +7,19 @@ namespace Tintelo.iOS.Utils;
 
 internal static class SettingsDisplays
 {
-	public static readonly EnumDisplay<CountMode> ActivityCountModes = new(
+	public static readonly EnumDisplay<CountMode> ActivitiesCountModes = new(
 		value => value switch
 		{
-			CountMode.Off => Texts.Settings_Entries_ActivityCount_Off,
-			CountMode.HoldToChoose => Texts.Settings_Entries_ActivityCount_HoldToChoose,
-			CountMode.TapToCount => Texts.Settings_Entries_ActivityCount_TapToCount,
+			CountMode.Off => Texts.Settings_Entries_Activities_CountMode_Off,
+			CountMode.HoldToChoose => Texts.Settings_Entries_Activities_CountMode_HoldToChoose,
+			CountMode.TapToCount => Texts.Settings_Entries_Activities_CountMode_TapToCount,
 			_ => throw new ArgumentOutOfRangeException(nameof(value))
 		},
 		value => value switch
 		{
-			CountMode.Off => Texts.Settings_Entries_ActivityCount_Off_Description,
-			CountMode.HoldToChoose => Texts.Settings_Entries_ActivityCount_HoldToChoose_Description,
-			CountMode.TapToCount => Texts.Settings_Entries_ActivityCount_TapToCount_Description,
+			CountMode.Off => Texts.Settings_Entries_Activities_CountMode_Off_Description,
+			CountMode.HoldToChoose => Texts.Settings_Entries_Activities_CountMode_HoldToChoose_Description,
+			CountMode.TapToCount => Texts.Settings_Entries_Activities_CountMode_TapToCount_Description,
 			_ => throw new ArgumentOutOfRangeException(nameof(value))
 		});
 	

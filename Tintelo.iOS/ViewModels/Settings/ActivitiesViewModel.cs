@@ -72,6 +72,43 @@ public partial class ActivitiesViewModel : ObservableObject
 	[ObservableProperty]
 	public partial bool IsEditing { get; set; }
 	
+	
+	void Move(
+		Activity activity,
+		bool isArchived)
+	{
+		static int Compare(
+			Activity left,
+			Activity right)
+		{
+			int result = string.CompareOrdinal(left.SortOrder, right.SortOrder);
+			if (result != 0)
+				return result;
+
+			result = string.CompareOrdinal(left.Name, right.Name);
+			return result != 0 ? result : left.Id.CompareTo(right.Id);
+		}
+
+		
+		Remove(activity);
+
+		Activity updated = activity with { IsArchived = isArchived };
+		ActivitySection destination = isArchived ? ArchivedSection : ActiveSection;
+
+		int index = 0;
+		while (index < destination.Items.Count && Compare(destination.Items[index], updated) <= 0)
+			index++;
+
+		destination.Items.Insert(index, updated);
+	}
+
+	void Remove(
+		Activity activity)
+	{
+		ActiveSection.Items.Remove(activity);
+		ArchivedSection.Items.Remove(activity);
+	}
+
 
 	public async Task LoadAsync()
 	{
@@ -81,8 +118,8 @@ public partial class ActivitiesViewModel : ObservableObject
 		ActiveSection.Items.ReplaceAll(activities.Where(activity => !activity.IsArchived));
 		ArchivedSection.Items.ReplaceAll(activities.Where(activity => activity.IsArchived));
 	}
-
-
+	
+	
 	// Commands
 	bool CanRunActions() =>
 		!DeleteCommand.IsRunning
@@ -201,42 +238,5 @@ public partial class ActivitiesViewModel : ObservableObject
 
 		SelectedActivities.Clear();
 		Move(activity, isArchived);
-	}
-
-
-	void Move(
-		Activity activity,
-		bool isArchived)
-	{
-		static int Compare(
-			Activity left,
-			Activity right)
-		{
-			int result = string.CompareOrdinal(left.SortOrder, right.SortOrder);
-			if (result != 0)
-				return result;
-
-			result = string.CompareOrdinal(left.Name, right.Name);
-			return result != 0 ? result : left.Id.CompareTo(right.Id);
-		}
-
-		
-		Remove(activity);
-
-		Activity updated = activity with { IsArchived = isArchived };
-		ActivitySection destination = isArchived ? ArchivedSection : ActiveSection;
-
-		int index = 0;
-		while (index < destination.Items.Count && Compare(destination.Items[index], updated) <= 0)
-			index++;
-
-		destination.Items.Insert(index, updated);
-	}
-
-	void Remove(
-		Activity activity)
-	{
-		ActiveSection.Items.Remove(activity);
-		ArchivedSection.Items.Remove(activity);
 	}
 }

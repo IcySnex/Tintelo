@@ -13,6 +13,8 @@ public sealed class SettingsSectionHeaderCell : ItemView<SettingsSection>
 		{
 			Margin = new(16, 12, 16, 8),
 
+			IsVisible = Bind(section => section.Title)
+				.ConvertTo(title => title is not null),
 			Text = Bind(section => section.Title),
 			TextColor = Colors.SecondaryLabel,
 			FontWeight = FontWeight.Semibold,

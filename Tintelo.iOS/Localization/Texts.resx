@@ -339,28 +339,28 @@
 	<data name="Calendar_Load_Failed" xml:space="preserve">
 		<value>Your entries couldn't be loaded. Please try restarting the app or contact support.</value>
 	</data>
-	<data name="Settings_Entries_ShowArchivedActivities" xml:space="preserve">
-		<value>Show Archived Activities</value>
+	<data name="Settings_Entries_Activities_ShowArchived" xml:space="preserve">
+		<value>Show Archived</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount" xml:space="preserve">
-		<value>Activity Counting</value>
+	<data name="Settings_Entries_Activities_CountMode" xml:space="preserve">
+		<value>Counting Mode</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_Off" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_Off" xml:space="preserve">
 		<value>Off</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_Off_Description" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_Off_Description" xml:space="preserve">
 		<value>Tap an activity to toggle it.</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_HoldToChoose" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_HoldToChoose" xml:space="preserve">
 		<value>Hold</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_HoldToChoose_Description" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_HoldToChoose_Description" xml:space="preserve">
 		<value>Tap an activity to toggle it. Hold it to choose how many times you did it.</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_TapToCount" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_TapToCount" xml:space="preserve">
 		<value>Tap</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_TapToCount_Description" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_TapToCount_Description" xml:space="preserve">
 		<value>Every tap counts an activity once more. Hold it to undo or remove.</value>
 	</data>
 	<data name="Entry_Activities_OneLess" xml:space="preserve">
@@ -368,5 +368,32 @@
 	</data>
 	<data name="Entry_Activities_Remove" xml:space="preserve">
 		<value>Remove</value>
+	</data>
+	<data name="Entry_Mood" xml:space="preserve">
+		<value>Mood</value>
+	</data>
+	<data name="Settings_Entries_Enabled" xml:space="preserve">
+		<value>Enabled</value>
+	</data>
+	<data name="Settings_Entries_Required" xml:space="preserve">
+		<value>Required</value>
+	</data>
+	<data name="Settings_Entries_Off" xml:space="preserve">
+		<value>Off</value>
+	</data>
+	<data name="Settings_Entries_Off_Description" xml:space="preserve">
+		<value>This step won't show up when adding an entry.</value>
+	</data>
+	<data name="Settings_Entries_Optional" xml:space="preserve">
+		<value>Optional</value>
+	</data>
+	<data name="Settings_Entries_Optional_Description" xml:space="preserve">
+		<value>Not feeling it today? You can leave this step empty.</value>
+	</data>
+	<data name="Settings_Entries_Required_Description" xml:space="preserve">
+		<value>No skipping! This step needs at least one thing.</value>
+	</data>
+	<data name="Settings_Entries_Activities_Manage" xml:space="preserve">
+		<value>Manage Activities</value>
 	</data>
 </root>

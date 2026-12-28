@@ -31,6 +31,7 @@ public abstract class SettingsRowCell<TRow> : ItemView<TRow>
 					Height = 24,
 					Width = 24,
 					
+					Appearance = Appearance.Light,
 					Tint = Colors.Label,
 					
 					Source = Bind(row => row.Icon)

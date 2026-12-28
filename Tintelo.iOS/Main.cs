@@ -48,6 +48,9 @@ SkeleApplication.CreateBuilder()
 		
 		services.AddSingleton<SettingsViewModel>();
 		services.AddSingleton<MoodPalettePickerViewModel>();
+		services.AddSingleton<SettingsMoodViewModel>();
+		services.AddSingleton<SettingsActivitiesViewModel>();
+		services.AddSingleton<SettingsJournalViewModel>();
 		services.AddSingleton<ActivitiesViewModel>();
 		
 		services.AddSingleton<AboutViewModel>();

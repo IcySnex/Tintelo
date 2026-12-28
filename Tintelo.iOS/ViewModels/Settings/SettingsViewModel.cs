@@ -16,6 +16,16 @@ namespace Tintelo.iOS.ViewModels.Settings;
 
 public partial class SettingsViewModel : ObservableObject
 {
+	static readonly DateTime TimePickerAnchor = new(2001, 1, 1);
+	
+	static SettingsRow[] OnIOSVersionAtLeast(
+		int major,
+		SettingsRow row) =>
+		OperatingSystem.IsIOSVersionAtLeast(major)
+			? [row]
+			: Array.Empty<SettingsRow>();
+
+	
 	readonly ILogger<SettingsViewModel> logger;
 	readonly INavigator navigator;
 	readonly Database database;
@@ -26,7 +36,10 @@ public partial class SettingsViewModel : ObservableObject
 		AppConfig config,
 		INavigator navigator,
 		Database database,
-		CalendarProvider calendar)
+		CalendarProvider calendar,
+		SettingsMoodViewModel mood,
+		SettingsActivitiesViewModel activities,
+		SettingsJournalViewModel journal)
 	{
 		this.logger = logger;
 		this.navigator = navigator;
@@ -38,31 +51,23 @@ public partial class SettingsViewModel : ObservableObject
 			new(Texts.Settings_Entries,
 			[
 				new SettingsNavigationRow(
-					Texts.Activities,
+					Texts.Entry_Mood,
+					"face.smiling",
+					typeof(SettingsMoodViewModel),
+					BindingFactory.Bind(mood, mood => mood.Status)),
+				
+				new SettingsNavigationRow(
+					Texts.Entry_Activities,
 					"tag",
-					typeof(ActivitiesViewModel)),
+					typeof(SettingsActivitiesViewModel),
+					BindingFactory.Bind(activities, activities => activities.Status)),
 				
-				new SettingsToggleRow(
-					Texts.Settings_Entries_ShowArchivedActivities,
-					"archivebox",
-					BindingFactory.Bind(config, config => config.Entries)
-						.Path(entries => entries.ActivitiesShowArchived)
-						.TwoWay((entries, value) => entries.ActivitiesShowArchived = value)),
-				
-				new SettingsPickerRow(
-					Texts.Settings_Entries_ActivityCount,
-					"number",
-					SettingsDisplays.ActivityCountModes.Titles,
-					BindingFactory.Bind(config, config => config.Entries)
-						.Path(entries => entries.ActivitiesCountMode)
-						.ConvertTo(SettingsDisplays.ActivityCountModes.GetTitle)
-						.ConvertFrom(SettingsDisplays.ActivityCountModes.GetValue)
-						.TwoWay((entries, value) => entries.ActivitiesCountMode = value),
-					Colors.SecondaryLabel)
-			],
-			BindingFactory.Bind(config, config => config.Entries)
-				.Path(entries => entries.ActivitiesCountMode)
-				.ConvertTo(SettingsDisplays.ActivityCountModes.GetDescription)),
+				new SettingsNavigationRow(
+					Texts.Entry_Journal,
+					"book",
+					typeof(SettingsJournalViewModel),
+					BindingFactory.Bind(journal, journal => journal.Status))
+			]),
 			
 			new(Texts.Settings_Theme,
 			[
@@ -129,47 +134,39 @@ public partial class SettingsViewModel : ObservableObject
 					TimePickerAnchor,
 					TimePickerAnchor.AddHours(6).AddMinutes(-1))
 			]),
-
+			
+#if DEBUG
 			new("Debug",
 			[
 				new SettingsActionRow("Load Sample Data", "ladybug", LoadSampleDataCommand)
 			])
+#endif
 		];
 	}
-
-	static readonly DateTime TimePickerAnchor = new(2001, 1, 1);
-	
-	static SettingsRow[] OnIOSVersionAtLeast(
-		int major,
-		SettingsRow row) =>
-		OperatingSystem.IsIOSVersionAtLeast(major)
-			? [row]
-			: Array.Empty<SettingsRow>();
 	
 	
 	public IReadOnlyList<SettingsSection> Sections { get; }
 	
 	
 	[RelayCommand]
-	async Task ActivateAsync(
-		SettingsRow row)
-	{
-		switch (row)
-		{
-			case SettingsActionRow action when action.Command.CanExecute(null):
-				await action.Command.ExecuteAsync(null);
-				break;
-
-			case SettingsNavigationRow navigation:
-				await navigator.PushAsync(navigation.ViewModelType);
-				break;
-		}
-	}
-
-	[RelayCommand]
 	Task ShowAboutAsync() =>
 		navigator.PushAsync<AboutViewModel>();
 	
+	[RelayCommand]
+	Task ActivateAsync(
+		SettingsRow row) =>
+		row switch
+		{
+			SettingsActionRow action when action.Command.CanExecute(null) =>
+				action.Command.ExecuteAsync(null),
+			
+			SettingsNavigationRow navigation =>
+				navigator.PushAsync(navigation.ViewModelType),
+			
+			_ => Task.CompletedTask
+		};
+
+#if DEBUG
 	[RelayCommand]
 	async Task LoadSampleDataAsync()
 	{
@@ -315,4 +312,5 @@ public partial class SettingsViewModel : ObservableObject
 		if (!await calendar.ReloadAsync())
 			await navigator.AlertAsync(Texts.Error, Texts.Calendar_Load_Failed, Texts.Error_Confirm_Okay);
 	}
+#endif
 }

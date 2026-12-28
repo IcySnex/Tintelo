@@ -339,28 +339,28 @@
 	<data name="Calendar_Load_Failed" xml:space="preserve">
 		<value>Deine Einträge konnten nicht geladen werden. Bitte versuche die App neuzustarten oder kontaktiere Support.</value>
 	</data>
-	<data name="Settings_Entries_ShowArchivedActivities" xml:space="preserve">
-		<value>Archivierte Aktivitäten anzeigen</value>
+	<data name="Settings_Entries_Activities_ShowArchived" xml:space="preserve">
+		<value>Archivierte anzeigen</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount" xml:space="preserve">
-		<value>Aktivitäten Zählen</value>
+	<data name="Settings_Entries_Activities_CountMode" xml:space="preserve">
+		<value>Zählmodus</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_Off" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_Off" xml:space="preserve">
 		<value>Aus</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_Off_Description" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_Off_Description" xml:space="preserve">
 		<value>Tippe auf eine Aktivität, um sie umzuschalten.</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_HoldToChoose" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_HoldToChoose" xml:space="preserve">
 		<value>Halten</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_HoldToChoose_Description" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_HoldToChoose_Description" xml:space="preserve">
 		<value>Tippe auf eine Aktivität, um sie umzuschalten. Halte gedrückt, um zu wählen, wie oft du sie gemacht hast.</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_TapToCount" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_TapToCount" xml:space="preserve">
 		<value>Tippen</value>
 	</data>
-	<data name="Settings_Entries_ActivityCount_TapToCount_Description" xml:space="preserve">
+	<data name="Settings_Entries_Activities_CountMode_TapToCount_Description" xml:space="preserve">
 		<value>Jedes Tippen zählt eine Aktivität einmal mehr. Halte gedrückt, um sie zu verringern oder zu entfernen.</value>
 	</data>
 	<data name="Entry_Activities_OneLess" xml:space="preserve">
@@ -368,5 +368,32 @@
 	</data>
 	<data name="Entry_Activities_Remove" xml:space="preserve">
 		<value>Entfernen</value>
+	</data>
+	<data name="Entry_Mood" xml:space="preserve">
+		<value>Stimmung</value>
+	</data>
+	<data name="Settings_Entries_Enabled" xml:space="preserve">
+		<value>Aktiviert</value>
+	</data>
+	<data name="Settings_Entries_Required" xml:space="preserve">
+		<value>Erforderlich</value>
+	</data>
+	<data name="Settings_Entries_Off" xml:space="preserve">
+		<value>Aus</value>
+	</data>
+	<data name="Settings_Entries_Off_Description" xml:space="preserve">
+		<value>Dieser Schritt wird beim Hinzufügen eines Eintrags nicht angezeigt.</value>
+	</data>
+	<data name="Settings_Entries_Optional" xml:space="preserve">
+		<value>Optional</value>
+	</data>
+	<data name="Settings_Entries_Optional_Description" xml:space="preserve">
+		<value>Heute keine Lust? Du kannst diesen Schritt leer lassen.</value>
+	</data>
+	<data name="Settings_Entries_Required_Description" xml:space="preserve">
+		<value>Nicht schummeln! Hier muss mindestens eine Sache rein.</value>
+	</data>
+	<data name="Settings_Entries_Activities_Manage" xml:space="preserve">
+		<value>Aktivitäten verwalten</value>
 	</data>
 </root>

@@ -9,7 +9,8 @@ public interface ICalendarDaySummary
 
 public sealed record CalendarDaySummary(
 	DateOnly Key,
-	Mood? Mood,
-	bool HasNote) : ICalendarDaySummary;
+	bool HasEntry = false,
+	Mood? Mood = null,
+	bool HasJournal = false) : ICalendarDaySummary;
 
 public sealed record EmptyCalendarDaySummary : ICalendarDaySummary;

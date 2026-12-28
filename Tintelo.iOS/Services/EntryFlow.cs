@@ -78,11 +78,11 @@ public partial class EntryFlow(
 			return;
 
 		if (draft.Existing is Entry existing
-			? await entries.UpdateAsync(existing.Id, draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null
-			: await entries.CreateAsync(draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null)
+			? await entries.UpdateAsync(existing.Id, draft.Date, draft.Mood, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null
+			: await entries.CreateAsync(draft.Date, draft.Mood, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null)
 			return;
 
-		calendar.SetDay(draft.Date, draft.Mood.Value, !string.IsNullOrWhiteSpace(draft.Journal));
+		calendar.SetDay(draft.Date, draft.Mood, !string.IsNullOrWhiteSpace(draft.Journal));
 		await navigator.DismissAsync();
 	}
 	

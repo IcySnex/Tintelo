@@ -38,8 +38,8 @@ public sealed class Database(
 				CREATE TABLE Entry (
 					Id TEXT NOT NULL PRIMARY KEY,
 					Date TEXT NOT NULL CHECK (date(Date) IS Date),
-					Mood INTEGER NOT NULL CHECK (Mood BETWEEN -3 AND 3),
-					Note TEXT,
+					Mood INTEGER NULL CHECK (Mood BETWEEN -3 AND 3),
+					Journal TEXT NULL,
 					CreatedUtc TEXT NOT NULL,
 					UpdatedUtc TEXT NOT NULL
 				) STRICT;

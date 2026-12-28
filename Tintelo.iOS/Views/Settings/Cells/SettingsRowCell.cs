@@ -39,6 +39,7 @@ public abstract class SettingsRowCell<TRow> : ItemView<TRow>
 				(TextView = new()
 				{
 					VerticalAlignment = VerticalAlignment.Center,
+					Margin = new(0, 4),
 					
 					Text = Bind(row => row.Title),
 					MaxLines = 2

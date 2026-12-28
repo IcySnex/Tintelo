@@ -179,7 +179,8 @@ public partial class SettingsViewModel : ObservableObject
 		
 		const int years = 1000;
 		const int entryChance = 98;
-		const int noteChance = 38;
+		const int moodChance = 95;
+		const int journalChance = 38;
 
 		(string Name, ActivityIcon Icon, string Color)[] sampleActivities =
 		[
@@ -193,7 +194,7 @@ public partial class SettingsViewModel : ObservableObject
 			("Food", ActivityIcon.Food, "#EAB308")
 		];
 
-		string[] sampleNotes =
+		string[] sampleJournals =
 		[
 			"Long walk by the lake.",
 			"Coffee with Anna ☕",
@@ -253,19 +254,19 @@ public partial class SettingsViewModel : ObservableObject
 			using SqliteCommand insertEntry = connection.CreateCommand(
 				transaction,
 				"""
-				INSERT INTO Entry (Id, Date, Mood, Note, CreatedUtc, UpdatedUtc)
-				VALUES ($id, $date, $mood, $note, $created, $updated);
+				INSERT INTO Entry (Id, Date, Mood, Journal, CreatedUtc, UpdatedUtc)
+				VALUES ($id, $date, $mood, $journal, $created, $updated);
 				""");
 			SqliteParameter entryId = insertEntry.Parameters.Add("$id", SqliteType.Text);
 			SqliteParameter entryDate = insertEntry.Parameters.Add("$date", SqliteType.Text);
 			SqliteParameter entryMood = insertEntry.Parameters.Add("$mood", SqliteType.Integer);
-			SqliteParameter entryNote = insertEntry.Parameters.Add("$note", SqliteType.Text);
+			SqliteParameter entryJournal = insertEntry.Parameters.Add("$journal", SqliteType.Text);
 			SqliteParameter created = insertEntry.Parameters.Add("$created", SqliteType.Text);
 			SqliteParameter updated = insertEntry.Parameters.Add("$updated", SqliteType.Text);
 
 			using SqliteCommand insertLink = connection.CreateCommand(
 				transaction,
-				"INSERT INTO EntryActivity (EntryId, ActivityId) VALUES ($entryId, $activityId);");
+				"INSERT INTO EntryActivity (EntryId, ActivityId, Count) VALUES ($entryId, $activityId, 1);");
 			SqliteParameter linkEntry = insertLink.Parameters.Add("$entryId", SqliteType.Text);
 			SqliteParameter linkActivity = insertLink.Parameters.Add("$activityId", SqliteType.Text);
 
@@ -277,8 +278,8 @@ public partial class SettingsViewModel : ObservableObject
 					continue;
 
 				Guid id = Guid.CreateVersion7();
-				string? note = Random.Shared.Next(100) < noteChance
-					? sampleNotes[Random.Shared.Next(sampleNotes.Length)]
+				string? journal = Random.Shared.Next(100) < journalChance
+					? sampleJournals[Random.Shared.Next(sampleJournals.Length)]
 					: null;
 				DateTime timestamp = new DateTime(
 					date.Year, date.Month, date.Day,
@@ -288,8 +289,8 @@ public partial class SettingsViewModel : ObservableObject
 
 				entryId.Value = id.ToString("D");
 				entryDate.Value = SqliteValues.ToText(date);
-				entryMood.Value = Random.Shared.Next(-3, 4);
-				entryNote.Value = (object?)note ?? DBNull.Value;
+				entryMood.Value = Random.Shared.Next(100) < moodChance ? Random.Shared.Next(-3, 4) : DBNull.Value;
+				entryJournal.Value = (object?)journal ?? DBNull.Value;
 				created.Value = timestampText;
 				updated.Value = timestampText;
 				insertEntry.ExecuteNonQuery();

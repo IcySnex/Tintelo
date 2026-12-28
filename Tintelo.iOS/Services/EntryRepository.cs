@@ -23,14 +23,14 @@ public sealed class EntryRepository(
 
 		Guid id = reader.GetGuid(0);
 		DateOnly date = SqliteValues.ToDate(reader.GetString(1));
-		Mood mood = (Mood)reader.GetInt32(2);
-		string? note = reader.IsDBNull(3) ? null : reader.GetString(3);
+		Mood? mood = reader.IsDBNull(2) ? null : (Mood)reader.GetInt32(2);
+		string? journal = reader.IsDBNull(3) ? null : reader.GetString(3);
 		DateTime createdUtc = SqliteValues.ToUtc(reader.GetString(4));
 		DateTime updatedUtc = SqliteValues.ToUtc(reader.GetString(5));
 
 		reader.Close();
 
-		return new Entry(id, date, mood, note, ReadActivities(connection, transaction, id), createdUtc, updatedUtc);
+		return new Entry(id, date, mood, journal, ReadActivities(connection, transaction, id), createdUtc, updatedUtc);
 	}
 
 	static IReadOnlyList<(Activity Activity, int Count)> ReadActivities(
@@ -72,7 +72,7 @@ public sealed class EntryRepository(
 		{
 			summaries.Add(new EntrySummary(
 				SqliteValues.ToDate(reader.GetString(0)),
-				(Mood)reader.GetInt32(1),
+				reader.IsDBNull(1) ? null : (Mood)reader.GetInt32(1),
 				reader.GetBoolean(2)));
 		}
 
@@ -117,7 +117,7 @@ public sealed class EntryRepository(
 			ReadEntry(
 				connection,
 				transaction,
-				"SELECT Id, Date, Mood, Note, CreatedUtc, UpdatedUtc FROM Entry WHERE Id = $value;",
+				"SELECT Id, Date, Mood, Journal, CreatedUtc, UpdatedUtc FROM Entry WHERE Id = $value;",
 				id.ToString("D")),
 			cancellationToken);
 	public Task<Entry?> GetByDateAsync(
@@ -127,7 +127,7 @@ public sealed class EntryRepository(
 			ReadEntry(
 				connection,
 				transaction,
-				"SELECT Id, Date, Mood, Note, CreatedUtc, UpdatedUtc FROM Entry WHERE Date = $value;",
+				"SELECT Id, Date, Mood, Journal, CreatedUtc, UpdatedUtc FROM Entry WHERE Date = $value;",
 				SqliteValues.ToText(date)),
 			cancellationToken);
 
@@ -138,7 +138,7 @@ public sealed class EntryRepository(
 				connection,
 				transaction,
 				"""
-				SELECT Date, Mood, Note IS NOT NULL AS HasNote
+				SELECT Date, Mood, Journal IS NOT NULL AS HasJournal
 				FROM Entry
 				ORDER BY Date;
 				"""),
@@ -152,7 +152,7 @@ public sealed class EntryRepository(
 				connection,
 				transaction,
 				"""
-				SELECT Date, Mood, Note IS NOT NULL AS HasNote
+				SELECT Date, Mood, Journal IS NOT NULL AS HasJournal
 				FROM Entry
 				WHERE Date BETWEEN $from AND $to
 				ORDER BY Date;
@@ -163,33 +163,33 @@ public sealed class EntryRepository(
 
 	public async Task<Entry> CreateAsync(
 		DateOnly date,
-		Mood mood,
-		string? note,
+		Mood? mood,
+		string? journal,
 		IReadOnlyDictionary<Guid, int> activityCounts,
 		CancellationToken cancellationToken = default)
 	{
 		Entry entry = await database.WriteAsync((connection, transaction) =>
 		{
 			Guid id = Guid.CreateVersion7();
-			string? normalizedNote = string.IsNullOrWhiteSpace(note) ? null : note;
+			string? normalizedJournal = string.IsNullOrWhiteSpace(journal) ? null : journal;
 			DateTime now = DateTime.UtcNow;
 
 			using SqliteCommand command = connection.CreateCommand(
 				transaction,
 				"""
-				INSERT INTO Entry (Id, Date, Mood, Note, CreatedUtc, UpdatedUtc)
-				VALUES ($id, $date, $mood, $note, $now, $now);
+				INSERT INTO Entry (Id, Date, Mood, Journal, CreatedUtc, UpdatedUtc)
+				VALUES ($id, $date, $mood, $journal, $now, $now);
 				""",
 				("$id", id.ToString("D")),
 				("$date", SqliteValues.ToText(date)),
-				("$mood", (int)mood),
-				("$note", normalizedNote),
+				("$mood", (int?)mood),
+				("$journal", normalizedJournal),
 				("$now", SqliteValues.ToUtcText(now)));
 
 			command.ExecuteNonQuery();
 			ReplaceActivities(connection, transaction, id, activityCounts);
 
-			return new Entry(id, date, mood, normalizedNote, ReadActivities(connection, transaction, id), now, now);
+			return new Entry(id, date, mood, normalizedJournal, ReadActivities(connection, transaction, id), now, now);
 		}, cancellationToken).ConfigureAwait(false);
 
 		logger.LogInformation("Created entry {Id} for {Date}.", entry.Id, date);
@@ -199,8 +199,8 @@ public sealed class EntryRepository(
 	public async Task<bool> UpdateAsync(
 		Guid id,
 		DateOnly date,
-		Mood mood,
-		string? note,
+		Mood? mood,
+		string? journal,
 		IReadOnlyDictionary<Guid, int> activityCounts,
 		CancellationToken cancellationToken = default)
 	{
@@ -210,13 +210,13 @@ public sealed class EntryRepository(
 				transaction,
 				"""
 				UPDATE Entry
-				SET Date = $date, Mood = $mood, Note = $note, UpdatedUtc = $now
+				SET Date = $date, Mood = $mood, Journal = $journal, UpdatedUtc = $now
 				WHERE Id = $id;
 				""",
 				("$id", id.ToString("D")),
 				("$date", SqliteValues.ToText(date)),
-				("$mood", (int)mood),
-				("$note", string.IsNullOrWhiteSpace(note) ? null : note),
+				("$mood", (int?)mood),
+				("$journal", string.IsNullOrWhiteSpace(journal) ? null : journal),
 				("$now", SqliteValues.ToUtcText(DateTime.UtcNow)));
 
 			if (command.ExecuteNonQuery() != 1)

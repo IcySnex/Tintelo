@@ -38,7 +38,7 @@ public partial class CalendarViewModel(
 		if (summary.Key > currentDay.Value)
 			return Task.CompletedTask;
 
-		if (summary.Mood is null)
+		if (!summary.HasEntry)
 			return flow.ShowAsync(summary.Key);
 
 		details.Date = summary.Key;

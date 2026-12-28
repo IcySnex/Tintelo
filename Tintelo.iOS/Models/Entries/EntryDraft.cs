@@ -14,12 +14,12 @@ public class EntryDraft(
 
 	public Dictionary<Guid, int> ActivityCounts { get; } = existing?.Activities.ToDictionary(item => item.Activity.Id, item => item.Count) ?? [];
 
-	public string Journal { get; set; } = existing?.Note ?? string.Empty;
+	public string Journal { get; set; } = existing?.Journal ?? string.Empty;
 
 
 	public bool HasChanges =>
 		Mood != Existing?.Mood
-		|| Journal != (Existing?.Note ?? string.Empty)
+		|| Journal != (Existing?.Journal ?? string.Empty)
 		|| ActivityCounts.Count != (Existing?.Activities.Count ?? 0)
 		|| Existing?.Activities.Any(item => ActivityCounts.GetValueOrDefault(item.Activity.Id) != item.Count) is true;
 }

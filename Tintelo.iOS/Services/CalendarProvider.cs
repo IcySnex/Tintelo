@@ -129,8 +129,8 @@ public class CalendarProvider : ObservableObject
 		{
 			DateOnly date = new(month.Year, month.Month, day);
 			items[leadingCount + day - 1] = days.TryGetValue(date, out EntrySummary summary)
-				? new CalendarDaySummary(date, summary.Mood, summary.HasNote)
-				: new CalendarDaySummary(date, null, false);
+				? new CalendarDaySummary(date, true, summary.Mood, summary.HasJournal)
+				: new CalendarDaySummary(date);
 		}
 
 		return items;
@@ -278,16 +278,13 @@ public class CalendarProvider : ObservableObject
 	public void SetDay(
 		DateOnly date,
 		Mood? mood,
-		bool hasNote)
+		bool hasJournal)
 	{
-		if (mood is Mood value)
-			days[date] = new(date, value, hasNote);
-		else
-			days.Remove(date);
+		days[date] = new(date, mood, hasJournal);
 
 		if (!months.TryGetValue(YearMonth.From(date), out CalendarMonthSummary? month))
 			return;
 
-		month.SetItem(GetMonthLeadingItemCount(month.Key, FirstWeekday) + date.Day - 1, new CalendarDaySummary(date, mood, hasNote));
+		month.SetItem(GetMonthLeadingItemCount(month.Key, FirstWeekday) + date.Day - 1, new CalendarDaySummary(date, true, mood, hasJournal));
 	}
 }

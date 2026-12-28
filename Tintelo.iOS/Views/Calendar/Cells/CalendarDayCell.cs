@@ -87,7 +87,8 @@ public class CalendarDayCell: ItemView<CalendarDaySummary>
 		Item is not CalendarDaySummary day ? null
 		: day.Key > CurrentDay.Value ? Colors.Transparent
 		: day.Mood is Mood mood ? MoodPalette.Get(MoodPaletteCatalog.Current, mood).Background
-		: EmptyBackgroundColor;
+		: day.HasEntry ? EmptyBackgroundColor
+		: Colors.Transparent;
 	
 	Color? ResolveForeground() =>
 		Item is not CalendarDaySummary day ? null
@@ -147,15 +148,16 @@ public class CalendarDayCell: ItemView<CalendarDaySummary>
 		DateOnly today = CurrentDay.Value;
 		bool isFuture = day.Key > today;
 		bool isToday = day.Key == today;
-		bool isEmpty = !isFuture && day.Mood is null && !isToday;
+		bool isOutlined = !isFuture && day.Mood is null && !isToday;
+		bool isEmpty = isOutlined && !day.HasEntry;
 
-		contentBorder.Stroke = isToday ? Colors.Label.WithAlpha(0.72) : isEmpty ? EmptyStrokeColor : default;
-		contentBorder.StrokeThickness = isToday || isEmpty ? 2 : 0;
+		contentBorder.Stroke = isToday ? Colors.Label.WithAlpha(0.72) : isOutlined ? EmptyStrokeColor : default;
+		contentBorder.StrokeThickness = isToday || isOutlined ? 2 : 0;
 		contentBorder.StrokeDashPattern = isEmpty ? EmptyStrokeDashPattern : StrokeDashPattern;
 		
 		numberLabel.Text = DayNumbers[day.Key.Day];
 
-		dotBorder.IsVisible = day.HasNote;
+		dotBorder.IsVisible = day.HasJournal;
 	}
 
 	void BindColors()

@@ -44,7 +44,7 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 		RelayCommand<Color?> selectColorCommand = new(Select);
 		
 		
-		Title = Texts.Settings_Entries_Activities_New;
+		Title = Texts.Activities_New;
 		Background = Colors.GroupedBackground;
 		
 		MinimumContentInsets = new Thickness(0, 0, 0, 34); // since also visible in entry flow sheet
@@ -59,7 +59,7 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 			
 			Command = viewModel.SaveCommand,
 
-			Text = Texts.Settings_Entries_Activities_Save,
+			Text = Texts.Activities_Save,
 			Icon = OperatingSystem.IsIOSVersionAtLeast(26)
 				? Bind(vm => vm.Color)
 					.ConvertTo(color => ImageSource.Symbol("checkmark", colors: color.ContrastingForeground()))

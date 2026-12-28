@@ -33,7 +33,7 @@ public class EntryMoodView : ContentView<EntryMoodViewModel>
 			Command = viewModel.ContinueCommand,
 
 			Icon = ImageSource.Symbol("chevron.forward", weight: FontWeight.Semibold),
-			Text = Texts.AddEntry_Continue,
+			Text = Texts.Entry_Continue,
 			IsPrimary = true
 		});
 

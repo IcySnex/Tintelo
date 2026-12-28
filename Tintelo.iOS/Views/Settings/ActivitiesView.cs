@@ -17,7 +17,7 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 	
 	public ActivitiesView(ActivitiesViewModel viewModel) : base(viewModel)
 	{
-		Title = Texts.Settings_Entries_Activities;
+		Title = Texts.Activities;
 		Background = Colors.GroupedBackground;
 
 		ToolbarItems.Add(new ToolbarGroup
@@ -31,7 +31,7 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 
 					Command = viewModel.AddCommand,
 
-					Text = Texts.Settings_Entries_Activities_Add,
+					Text = Texts.Activities_Add,
 					Icon = ImageSource.Symbol("plus")
 				},
 				new ToolbarButton
@@ -40,8 +40,8 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 
 					Text = Bind(vm => vm.IsEditing)
 						.ConvertTo(isEditing => isEditing
-							? Texts.Settings_Entries_Activities_Done
-							: Texts.Settings_Entries_Activities_Edit),
+							? Texts.Activities_Done
+							: Texts.Activities_Edit),
 					Icon = Bind(vm => vm.IsEditing)
 						.ConvertTo(isEditing => ImageSource.Symbol(isEditing
 							? "checkmark"
@@ -61,8 +61,8 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 
 					Text = Bind(vm => vm.SelectionIsArchived)
 						.ConvertTo(isArchived => isArchived
-							? Texts.Settings_Entries_Activities_Unarchive
-							: Texts.Settings_Entries_Activities_Archive),
+							? Texts.Activities_Unarchive
+							: Texts.Activities_Archive),
 					Icon = ImageSource.Symbol("archivebox")
 				},
 				new ToolbarButton
@@ -71,7 +71,7 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 			
 					Command = viewModel.DeleteSelectedCommand,
 
-					Text = Texts.Settings_Entries_Activities_Delete,
+					Text = Texts.Activities_Delete,
 					Icon = ImageSource.Symbol("trash")
 				}
 			}
@@ -88,8 +88,8 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 				.TwoWay((vm, val) => vm.IsEditing = val),
 
 			EmptyView = new CallToActionNotice(
-				text: Texts.Settings_Entries_Activities_Empty,
-				callToAction: Texts.Settings_Entries_Activities_Empty_CallToAction,
+				text: Texts.Activities_Empty,
+				callToAction: Texts.Activities_Empty_CallToAction,
 				icon: ImageSource.Symbol("plus"),
 				command: viewModel.AddCommand),
 
@@ -111,7 +111,7 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 						
 						if (collectionView!.ItemViewFor(activity) is View anchor)
 							await Navigator.PresentViewAsync(new ConfirmView(
-								Texts.Settings_Entries_Activities_Delete_Description,
+								Texts.Activities_Delete_Description,
 								Texts.Question_Confirm_Delete,
 								true,
 								Command.FromAsync(async () =>
@@ -121,7 +121,7 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 								})), ModalStyle.Popover(anchor, PopoverArrow.Up | PopoverArrow.Down));
 						else if (!await Navigator.ConfirmAsync(
 							Texts.Question,
-							Texts.Settings_Entries_Activities_Delete_Description,
+							Texts.Activities_Delete_Description,
 							Texts.Question_Confirm_Delete,
 							Texts.Question_Confirm_Keep,
 							true))

@@ -157,14 +157,14 @@ public class CountingPill : Border
 				if (Count > 1)
 					ContextMenu.Items.Add(new MenuAction
 					{
-						Text = Texts.AddEntry_Activities_OneLess,
+						Text = Texts.Entry_Activities_OneLess,
 						Icon = ImageSource.Symbol("minus"),
 						Command = new RelayCommand(() => ChangeCount(Count - 1))
 					});
 
 				ContextMenu.Items.Add(new MenuAction
 				{
-					Text = Texts.AddEntry_Activities_Remove,
+					Text = Texts.Entry_Activities_Remove,
 					Icon = ImageSource.Symbol("xmark"),
 					Command = new RelayCommand(() => ChangeCount(0))
 				});

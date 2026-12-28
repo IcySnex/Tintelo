@@ -38,7 +38,7 @@ public partial class SettingsViewModel : ObservableObject
 			new(Texts.Settings_Entries,
 			[
 				new SettingsNavigationRow(
-					Texts.Settings_Entries_Activities,
+					Texts.Activities,
 					"tag",
 					typeof(ActivitiesViewModel)),
 				

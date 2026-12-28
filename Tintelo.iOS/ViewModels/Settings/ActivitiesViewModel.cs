@@ -75,7 +75,7 @@ public partial class ActivitiesViewModel : ObservableObject
 
 	public async Task LoadAsync()
 	{
-		if (await repository.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Load_Failed) is not IReadOnlyList<Activity> activities)
+		if (await repository.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Load_Failed) is not IReadOnlyList<Activity> activities)
 			return;
 
 		ActiveSection.Items.ReplaceAll(activities.Where(activity => !activity.IsArchived));
@@ -117,7 +117,7 @@ public partial class ActivitiesViewModel : ObservableObject
 			: null;
 
 		bool isArchived = destination is ActivityArchiveSection;
-		if (await repository.MoveAsync(move.Item.Id, previousId, nextId, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Move_Failed) is not string sortOrder)
+		if (await repository.MoveAsync(move.Item.Id, previousId, nextId, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Move_Failed) is not string sortOrder)
 		{
 			SelectedActivities.Clear();
 			await LoadAsync();
@@ -142,7 +142,7 @@ public partial class ActivitiesViewModel : ObservableObject
 		Activity[] selected = [.. SelectedActivities];
 		if (selected.Length == 0 || !await navigator.ConfirmAsync(
 			Texts.Question,
-			Texts.Settings_Entries_Activities_DeleteSelection_Description,
+			Texts.Activities_DeleteSelection_Description,
 			Texts.Question_Confirm_Delete,
 			Texts.Question_Confirm_Keep,
 			true))
@@ -151,7 +151,7 @@ public partial class ActivitiesViewModel : ObservableObject
 		Guid[] ids = selected
 			.Select(activity => activity.Id)
 			.ToArray();
-		if (await repository.DeleteAsync(ids).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Delete_Failed) is null)
+		if (await repository.DeleteAsync(ids).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Delete_Failed) is null)
 			return;
 
 		SelectedActivities.Clear();
@@ -163,7 +163,7 @@ public partial class ActivitiesViewModel : ObservableObject
 	async Task DeleteAsync(
 		Activity activity)
 	{
-		if (await repository.DeleteAsync(activity.Id).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Delete_Failed) is null)
+		if (await repository.DeleteAsync(activity.Id).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Delete_Failed) is null)
 			return;
 		
 		SelectedActivities.Clear();
@@ -183,7 +183,7 @@ public partial class ActivitiesViewModel : ObservableObject
 			.Select(activity => activity.Id)
 			.ToArray();
 
-		if (await repository.SetArchivedAsync(ids, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Archive_Failed) is null)
+		if (await repository.SetArchivedAsync(ids, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Archive_Failed) is null)
 			return;
 
 		SelectedActivities.Clear();
@@ -196,7 +196,7 @@ public partial class ActivitiesViewModel : ObservableObject
 		Activity activity)
 	{
 		bool isArchived = !activity.IsArchived;
-		if (await repository.SetArchivedAsync(activity.Id, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Archive_Failed) is null)
+		if (await repository.SetArchivedAsync(activity.Id, isArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Archive_Failed) is null)
 			return;
 
 		SelectedActivities.Clear();

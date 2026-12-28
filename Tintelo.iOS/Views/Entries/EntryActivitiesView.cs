@@ -18,7 +18,7 @@ public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 
 	public EntryActivitiesView(EntryActivitiesViewModel viewModel) : base(viewModel)
 	{
-		Title = Texts.AddEntry_Activities;
+		Title = Texts.Entry_Activities;
 		
 		BackButtonStyle = BackButtonStyle.None;
 
@@ -28,7 +28,7 @@ public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 			Command = viewModel.ContinueCommand,
 
 			Icon = ImageSource.Symbol("chevron.forward", weight: FontWeight.Semibold),
-			Text = Texts.AddEntry_Continue,
+			Text = Texts.Entry_Continue,
 			IsPrimary = true
 		});
 		
@@ -80,7 +80,7 @@ public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 
 										Command = ViewModel.AddCommand,
 
-										Text = Texts.Settings_Entries_Activities_Empty_CallToAction,
+										Text = Texts.Activities_Empty_CallToAction,
 										Icon = ImageSource.Symbol("plus"),
 										Kind = ButtonStyle.Tinted,
 										Size = ButtonSize.Medium,
@@ -91,7 +91,7 @@ public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 
 										CornerRadius = double.PositiveInfinity,
 
-										AccessibilityLabel = Texts.Settings_Entries_Activities_Archived,
+										AccessibilityLabel = Texts.Activities_Archived,
 
 										Icon = ImageSource.Symbol("ellipsis"),
 										Kind = ButtonStyle.Tinted,
@@ -99,7 +99,7 @@ public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 
 										Menu = new Menu
 										{
-											Title = Texts.Settings_Entries_Activities_Archived,
+											Title = Texts.Activities_Archived,
 											Items = [.. ViewModel.ArchivedActivities.Select(activity => new MenuAction
 											{
 												Text = activity.Name,
@@ -119,8 +119,8 @@ public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 					}),
 					
 					new CallToActionNotice(
-						text: Texts.Settings_Entries_Activities_Empty,
-						callToAction: Texts.Settings_Entries_Activities_Empty_CallToAction,
+						text: Texts.Activities_Empty,
+						callToAction: Texts.Activities_Empty_CallToAction,
 						icon: ImageSource.Symbol("plus"),
 						command: ViewModel.AddCommand)
 					{

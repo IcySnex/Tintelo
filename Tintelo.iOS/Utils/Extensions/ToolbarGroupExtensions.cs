@@ -20,7 +20,7 @@ public static class ToolbarGroupExtensions
 						Command = close,
 
 						Icon = ImageSource.Symbol("xmark", weight: FontWeight.Semibold),
-						Text = Texts.AddEntry_Close,
+						Text = Texts.Entry_Close,
 					}
 				}
 			};
@@ -38,14 +38,14 @@ public static class ToolbarGroupExtensions
 						Command = previous,
 
 						Icon = ImageSource.Symbol("chevron.backward", weight: FontWeight.Semibold),
-						Text = Texts.AddEntry_Previous,
+						Text = Texts.Entry_Previous,
 					},
 					new ToolbarButton
 					{
 						Command = close,
 
 						Icon = ImageSource.Symbol("xmark", weight: FontWeight.Semibold),
-						Text = Texts.AddEntry_Close,
+						Text = Texts.Entry_Close,
 					}
 				}
 			};

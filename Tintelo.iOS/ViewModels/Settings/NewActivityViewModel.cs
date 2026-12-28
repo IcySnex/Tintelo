@@ -73,7 +73,7 @@ public partial class NewActivityViewModel(
 	[RelayCommand(CanExecute = nameof(CanSave))]
 	async Task SaveAsync()
 	{
-		if (await repository.CreateAsync(Name, Icon, Color.ToHex()).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Create_Failed) is not Activity activity)
+		if (await repository.CreateAsync(Name, Icon, Color.ToHex()).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Create_Failed) is not Activity activity)
 			return;
 
 		created(activity);

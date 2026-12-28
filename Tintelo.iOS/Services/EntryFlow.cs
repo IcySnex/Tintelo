@@ -32,7 +32,7 @@ public partial class EntryFlow(
 		}
 		catch
 		{
-			await navigator.AlertAsync(Texts.Error, Texts.AddEntry_Load_Failed, Texts.Error_Confirm_Okay);
+			await navigator.AlertAsync(Texts.Error, Texts.Entry_Load_Failed, Texts.Error_Confirm_Okay);
 			return;
 		}
 
@@ -45,7 +45,7 @@ public partial class EntryFlow(
 	public async Task<bool> ConfirmCloseAsync() =>
 		!Draft!.HasChanges || await navigator.ConfirmAsync(
 			Texts.Question,
-			Draft.Existing is null ? Texts.AddEntry_Close_Description : Texts.AddEntry_Close_Changes_Description,
+			Draft.Existing is null ? Texts.Entry_Close_Description : Texts.Entry_Close_Changes_Description,
 			Texts.Question_Confirm_Discard,
 			Texts.Question_Confirm_Stay,
 			true);
@@ -60,7 +60,7 @@ public partial class EntryFlow(
 	
 	public async Task ContinueWithActivitiesAsync()
 	{
-		if (await activities.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Load_Failed) is not IReadOnlyList<Activity> all)
+		if (await activities.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Load_Failed) is not IReadOnlyList<Activity> all)
 			return;
 
 		await navigator.PushAsync(new EntryActivitiesViewModel(this, config, all));
@@ -78,8 +78,8 @@ public partial class EntryFlow(
 			return;
 
 		if (draft.Existing is Entry existing
-			? await entries.UpdateAsync(existing.Id, draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.AddEntry_Save_Failed) is null
-			: await entries.CreateAsync(draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.AddEntry_Save_Failed) is null)
+			? await entries.UpdateAsync(existing.Id, draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null
+			: await entries.CreateAsync(draft.Date, draft.Mood.Value, draft.Journal, draft.ActivityCounts).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Save_Failed) is null)
 			return;
 
 		calendar.SetDay(draft.Date, draft.Mood.Value, !string.IsNullOrWhiteSpace(draft.Journal));

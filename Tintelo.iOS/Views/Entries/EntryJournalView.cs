@@ -13,7 +13,7 @@ public class EntryJournalView : ContentView<EntryJournalViewModel>
 
 	public EntryJournalView(EntryJournalViewModel viewModel) : base(viewModel)
 	{
-		Title = Texts.AddEntry_Journal;
+		Title = Texts.Entry_Journal;
 		
 		BackButtonStyle = BackButtonStyle.None;
 
@@ -23,7 +23,7 @@ public class EntryJournalView : ContentView<EntryJournalViewModel>
 			Command = viewModel.SaveCommand,
 
 			Icon = ImageSource.Symbol("checkmark", weight: FontWeight.Semibold),
-			Text = Texts.AddEntry_Save,
+			Text = Texts.Entry_Save,
 			IsPrimary = true
 		});
 		
@@ -46,7 +46,7 @@ public class EntryJournalView : ContentView<EntryJournalViewModel>
 						IsVisible = Bind(vm => vm.Journal)
 							.ConvertTo(string.IsNullOrEmpty),
 						
-						Text = Texts.AddEntry_Journal_Placeholder,
+						Text = Texts.Entry_Journal_Placeholder,
 						TextStyle = TextStyle.Body,
 						TextColor = Colors.PlaceholderText
 					},

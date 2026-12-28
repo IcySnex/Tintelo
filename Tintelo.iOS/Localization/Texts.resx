@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-	<data name="AddEntry">
+	<data name="Entry_Add">
 		<value>Add Entry</value>
 	</data>
 	<data name="Analytics">
@@ -222,19 +222,19 @@
 	<data name="Settings_Calendar" xml:space="preserve">
 		<value>Calendar</value>
 	</data>
-	<data name="AddEntry_Continue" xml:space="preserve">
+	<data name="Entry_Continue" xml:space="preserve">
 		<value>Continue</value>
 	</data>
-	<data name="AddEntry_Previous" xml:space="preserve">
+	<data name="Entry_Previous" xml:space="preserve">
 		<value>Previous</value>
 	</data>
 	<data name="Question" xml:space="preserve">
 		<value>Are you sure?</value>
 	</data>
-	<data name="AddEntry_Close_Description" xml:space="preserve">
+	<data name="Entry_Close_Description" xml:space="preserve">
 		<value>All entered data will be discarded. This action cannot be undone. Uh-oh- careful!</value>
 	</data>
-	<data name="AddEntry_Close_Changes_Description" xml:space="preserve">
+	<data name="Entry_Close_Changes_Description" xml:space="preserve">
 		<value>Your changes will be discarded. This action cannot be undone. Uh-oh- careful!</value>
 	</data>
 	<data name="Question_Confirm_Discard" xml:space="preserve">
@@ -243,52 +243,52 @@
 	<data name="Question_Confirm_Stay" xml:space="preserve">
 		<value>Stay</value>
 	</data>
-	<data name="AddEntry_Close" xml:space="preserve">
+	<data name="Entry_Close" xml:space="preserve">
 		<value>Close</value>
 	</data>
-	<data name="AddEntry_Activities" xml:space="preserve">
+	<data name="Entry_Activities" xml:space="preserve">
 		<value>Activities</value>
 	</data>
-	<data name="AddEntry_Journal" xml:space="preserve">
+	<data name="Entry_Journal" xml:space="preserve">
 		<value>Journal</value>
 	</data>
-	<data name="AddEntry_Journal_Placeholder" xml:space="preserve">
+	<data name="Entry_Journal_Placeholder" xml:space="preserve">
 		<value>What's on your mind?</value>
 	</data>
-	<data name="AddEntry_Save" xml:space="preserve">
+	<data name="Entry_Save" xml:space="preserve">
 		<value>Save</value>
 	</data>
-	<data name="AddEntry_Save_Failed" xml:space="preserve">
+	<data name="Entry_Save_Failed" xml:space="preserve">
 		<value>It looks like saving your entry failed. Please try again.</value>
 	</data>
-	<data name="AddEntry_Load_Failed" xml:space="preserve">
+	<data name="Entry_Load_Failed" xml:space="preserve">
 		<value>It looks like loading your entry failed. Please try again.</value>
 	</data>
 	<data name="Settings_Entries" xml:space="preserve">
 		<value>Entries</value>
 	</data>
-	<data name="Settings_Entries_Activities" xml:space="preserve">
+	<data name="Activities" xml:space="preserve">
 		<value>Activities</value>
 	</data>
-	<data name="Settings_Entries_Activities_Archive" xml:space="preserve">
+	<data name="Activities_Archive" xml:space="preserve">
 		<value>Archive</value>
 	</data>
-	<data name="Settings_Entries_Activities_Archived" xml:space="preserve">
+	<data name="Activities_Archived" xml:space="preserve">
 		<value>Archived</value>
 	</data>
-	<data name="Settings_Entries_Activities_Unarchive" xml:space="preserve">
+	<data name="Activities_Unarchive" xml:space="preserve">
 		<value>Unarchive</value>
 	</data>
-	<data name="Settings_Entries_Activities_Add" xml:space="preserve">
+	<data name="Activities_Add" xml:space="preserve">
 		<value>Add</value>
 	</data>
-	<data name="Settings_Entries_Activities_Edit" xml:space="preserve">
+	<data name="Activities_Edit" xml:space="preserve">
 		<value>Edit</value>
 	</data>
-	<data name="Settings_Entries_Activities_Done" xml:space="preserve">
+	<data name="Activities_Done" xml:space="preserve">
 		<value>Done</value>
 	</data>
-	<data name="Settings_Entries_Activities_Delete" xml:space="preserve">
+	<data name="Activities_Delete" xml:space="preserve">
 		<value>Delete</value>
 	</data>
 	<data name="Question_Confirm_Delete" xml:space="preserve">
@@ -297,43 +297,43 @@
 	<data name="Question_Confirm_Keep" xml:space="preserve">
 		<value>Keep</value>
 	</data>
-	<data name="Settings_Entries_Activities_DeleteSelection_Description" xml:space="preserve">
+	<data name="Activities_DeleteSelection_Description" xml:space="preserve">
 		<value>All selected activities will be deleted, including retroactively from all existing entries. This action cannot be undone. OwO, scary!</value>
 	</data>
 	<data name="Error_Confirm_Okay" xml:space="preserve">
 		<value>Okay</value>
 	</data>
-	<data name="Settings_Entries_Activities_Empty" xml:space="preserve">
+	<data name="Activities_Empty" xml:space="preserve">
 		<value>Oof, quite empty here :(&#xA;It looks like you don't have any activities yet.</value>
 	</data>
-	<data name="Settings_Entries_Activities_Empty_CallToAction" xml:space="preserve">
+	<data name="Activities_Empty_CallToAction" xml:space="preserve">
 		<value>Add Activity</value>
 	</data>
-	<data name="Settings_Entries_Activities_Delete_Description" xml:space="preserve">
+	<data name="Activities_Delete_Description" xml:space="preserve">
 		<value>This deletes the activity from all past entries forever. OwO, scary!</value>
 	</data>
-	<data name="Settings_Entries_Activities_New" xml:space="preserve">
+	<data name="Activities_New" xml:space="preserve">
 		<value>New Activity</value>
 	</data>
-	<data name="Settings_Entries_Activities_Save" xml:space="preserve">
+	<data name="Activities_Save" xml:space="preserve">
 		<value>Save</value>
 	</data>
-	<data name="Settings_Entries_Activities_Name" xml:space="preserve">
+	<data name="Activities_Name" xml:space="preserve">
 		<value>Name</value>
 	</data>
-	<data name="Settings_Entries_Activities_Load_Failed" xml:space="preserve">
+	<data name="Activities_Load_Failed" xml:space="preserve">
 		<value>It looks like your loading your activities failed. Please try again or contact support.</value>
 	</data>
-	<data name="Settings_Entries_Activities_Move_Failed" xml:space="preserve">
+	<data name="Activities_Move_Failed" xml:space="preserve">
 		<value>It looks like moving that activity failed. Please try again.</value>
 	</data>
-	<data name="Settings_Entries_Activities_Delete_Failed" xml:space="preserve">
+	<data name="Activities_Delete_Failed" xml:space="preserve">
 		<value>It looks like deleting that activity failed. Please try again.</value>
 	</data>
-	<data name="Settings_Entries_Activities_Create_Failed" xml:space="preserve">
+	<data name="Activities_Create_Failed" xml:space="preserve">
 		<value>It looks like saving that activity failed. Please try again.</value>
 	</data>
-	<data name="Settings_Entries_Activities_Archive_Failed" xml:space="preserve">
+	<data name="Activities_Archive_Failed" xml:space="preserve">
 		<value>It looks like (un)archiving that activity failed. Please try again.</value>
 	</data>
 	<data name="Calendar_Load_Failed" xml:space="preserve">
@@ -363,10 +363,10 @@
 	<data name="Settings_Entries_ActivityCount_TapToCount_Description" xml:space="preserve">
 		<value>Every tap counts an activity once more. Hold it to undo or remove.</value>
 	</data>
-	<data name="AddEntry_Activities_OneLess" xml:space="preserve">
+	<data name="Entry_Activities_OneLess" xml:space="preserve">
 		<value>One Less</value>
 	</data>
-	<data name="AddEntry_Activities_Remove" xml:space="preserve">
+	<data name="Entry_Activities_Remove" xml:space="preserve">
 		<value>Remove</value>
 	</data>
 </root>

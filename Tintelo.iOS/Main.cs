@@ -69,6 +69,6 @@ SkeleApplication.CreateBuilder()
 				.CollapseBelow(720)
 				.NavigationColumn(SplitViewColumn.Secondary))
 		.Tab<AnalyticsView>(Texts.Analytics, ImageSource.Symbol("chart.bar.xaxis"))
-		.Bubble<EntryFlow>(Texts.AddEntry, ImageSource.Symbol("plus"), vm => vm.ShowCurrentDayCommand))
+		.Bubble<EntryFlow>(Texts.Entry_Add, ImageSource.Symbol("plus"), vm => vm.ShowCurrentDayCommand))
 	.Build()
 	.Run(args);

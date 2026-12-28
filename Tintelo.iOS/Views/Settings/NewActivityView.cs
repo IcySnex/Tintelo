@@ -47,7 +47,7 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 		Title = Texts.Settings_Entries_Activities_New;
 		Background = Colors.GroupedBackground;
 		
-		MinimumContentInsets = new Thickness(0, 0, 0, 34); // since also visible in add-entry flow sheet
+		MinimumContentInsets = new Thickness(0, 0, 0, 34); // since also visible in entry flow sheet
 		Padding = new Thickness(0, 0, 0, 16);
 
 		if (viewModel.CanClose)

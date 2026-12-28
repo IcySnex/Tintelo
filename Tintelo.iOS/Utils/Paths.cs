@@ -1,3 +1,5 @@
+using Tintelo.iOS.Services;
+
 namespace Tintelo.iOS.Utils;
 
 public static class Paths

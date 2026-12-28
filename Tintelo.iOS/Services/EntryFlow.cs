@@ -2,16 +2,16 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
 using Tintelo.iOS.Localization;
-using Tintelo.iOS.Models.AddEntry;
 using Tintelo.iOS.Models.Config;
+using Tintelo.iOS.Models.Entries;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Utils.Extensions;
-using Tintelo.iOS.ViewModels.AddEntry;
+using Tintelo.iOS.ViewModels.Entries;
 using Tintelo.iOS.ViewModels.Settings;
 
 namespace Tintelo.iOS.Services;
 
-public partial class AddEntryFlow(
+public partial class EntryFlow(
 	INavigator navigator,
 	AppConfig config,
 	CurrentDay currentDay,
@@ -38,7 +38,7 @@ public partial class AddEntryFlow(
 
 		Draft = new(date, existing);
 		
-		AddMoodViewModel vm = new(this);
+		EntryMoodViewModel vm = new(this);
 		await navigator.PresentAsync(vm, ModalStyle.Sheet(Detent.Content));
 	}
 
@@ -63,14 +63,14 @@ public partial class AddEntryFlow(
 		if (await activities.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Settings_Entries_Activities_Load_Failed) is not IReadOnlyList<Activity> all)
 			return;
 
-		await navigator.PushAsync(new AddActivityViewModel(this, config, all));
+		await navigator.PushAsync(new EntryActivitiesViewModel(this, config, all));
 	}
 	public Task AddActivityAsync(
 		Action<Activity> created) =>
 		navigator.PushAsync(new NewActivityViewModel(navigator, activities, created, CloseAsync));
 
 	public Task ContinueWithJournalAsync() =>
-		navigator.PushAsync(new AddJournalViewModel(this));
+		navigator.PushAsync(new EntryJournalViewModel(this));
 
 	public async Task SaveAsync()
 	{

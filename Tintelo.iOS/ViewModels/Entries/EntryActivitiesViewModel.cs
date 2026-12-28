@@ -5,10 +5,10 @@ using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Services;
 using Tintelo.iOS.Utils;
 
-namespace Tintelo.iOS.ViewModels.AddEntry;
+namespace Tintelo.iOS.ViewModels.Entries;
 
-public partial class AddActivityViewModel(
-	AddEntryFlow addEntry,
+public partial class EntryActivitiesViewModel(
+	EntryFlow flow,
 	AppConfig config,
 	IReadOnlyList<Activity> activities) : ObservableObject
 {
@@ -16,17 +16,17 @@ public partial class AddActivityViewModel(
 
 	public ObservableRangeCollection<Activity> Activities { get; } = [.. activities.Where(activity =>
 		!activity.IsArchived
-		|| addEntry.Draft!.ActivityCounts.ContainsKey(activity.Id))]; // archived are shown when selected
+		|| flow.Draft!.ActivityCounts.ContainsKey(activity.Id))]; // archived are shown when selected
 	
 	public IReadOnlyList<Activity> ArchivedActivities => [.. activities.Where(activity =>
 		activity.IsArchived
 		&& !Activities.Contains(activity)
-		&& (config.Entries.ShowArchivedActivities || addEntry.Draft!.Existing?.Activities.Any(item => item.Activity.Id == activity.Id) is true))];
+		&& (config.Entries.ShowArchivedActivities || flow.Draft!.Existing?.Activities.Any(item => item.Activity.Id == activity.Id) is true))];
 
 	
 	public int GetCount(
 		Activity activity) =>
-		addEntry.Draft!.ActivityCounts.GetValueOrDefault(activity.Id);
+		flow.Draft!.ActivityCounts.GetValueOrDefault(activity.Id);
 
 	public void SetCount(
 		Activity activity,
@@ -34,14 +34,14 @@ public partial class AddActivityViewModel(
 	{
 		if (count > 0)
 		{
-			addEntry.Draft!.ActivityCounts[activity.Id] = count;
+			flow.Draft!.ActivityCounts[activity.Id] = count;
 
 			if (!Activities.Contains(activity))
 				Activities.Add(activity);
 		}
 		else
 		{
-			addEntry.Draft!.ActivityCounts.Remove(activity.Id);
+			flow.Draft!.ActivityCounts.Remove(activity.Id);
 
 			if (activity.IsArchived)
 				Activities.Remove(activity);
@@ -51,18 +51,18 @@ public partial class AddActivityViewModel(
 
 	[RelayCommand]
 	Task CloseAsync() =>
-		addEntry.CloseAsync();
+		flow.CloseAsync();
 
 	[RelayCommand]
 	Task PreviousAsync() =>
-		addEntry.PreviousAsync();
+		flow.PreviousAsync();
 
 	[RelayCommand]
 	Task ContinueAsync() =>
-		addEntry.ContinueWithJournalAsync();
+		flow.ContinueWithJournalAsync();
 
 
 	[RelayCommand]
 	Task AddAsync() =>
-		addEntry.AddActivityAsync(activity => SetCount(activity, 1));
+		flow.AddActivityAsync(activity => SetCount(activity, 1));
 }

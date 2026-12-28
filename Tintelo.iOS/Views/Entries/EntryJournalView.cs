@@ -2,16 +2,16 @@ using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
-using Tintelo.iOS.ViewModels.AddEntry;
+using Tintelo.iOS.ViewModels.Entries;
 
-namespace Tintelo.iOS.Views.AddEntry;
+namespace Tintelo.iOS.Views.Entries;
 
 [Page]
-public class AddJournalView : ContentView<AddJournalViewModel>
+public class EntryJournalView : ContentView<EntryJournalViewModel>
 {
 	readonly TextEditor editor;
 
-	public AddJournalView(AddJournalViewModel viewModel) : base(viewModel)
+	public EntryJournalView(EntryJournalViewModel viewModel) : base(viewModel)
 	{
 		Title = Texts.AddEntry_Journal;
 		

@@ -1,11 +1,11 @@
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.DependencyInjection;
 using SkeleKit;
-using Tintelo.iOS.Models.AddEntry;
+using Tintelo.iOS.Models.Entries;
 using Tintelo.iOS.Models.Palette;
 using Tintelo.iOS.Services;
 
-namespace Tintelo.iOS.Views.AddEntry.Cells;
+namespace Tintelo.iOS.Views.Entries.Cells;
 
 public class MoodOptionCell : ItemView<MoodOption>
 {

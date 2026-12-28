@@ -4,9 +4,7 @@ using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Calendar;
 using Tintelo.iOS.Services;
-using Tintelo.iOS.ViewModels.AddEntry;
 using Tintelo.iOS.ViewModels.Settings;
-using AddEntryFlow = Tintelo.iOS.Services.AddEntryFlow;
 
 namespace Tintelo.iOS.ViewModels.Calendar;
 
@@ -16,7 +14,7 @@ public partial class CalendarViewModel(
 	CurrentDay currentDay,
 	CalendarProvider calendar,
 	CalendarDetailsViewModel details,
-	AddEntryFlow addEntry) : ObservableObject
+	EntryFlow flow) : ObservableObject
 {
 	public CalendarProvider Calendar { get; } = calendar;
 
@@ -41,7 +39,7 @@ public partial class CalendarViewModel(
 			return Task.CompletedTask;
 
 		if (summary.Mood is null)
-			return addEntry.ShowAsync(summary.Key);
+			return flow.ShowAsync(summary.Key);
 
 		details.Date = summary.Key;
 		

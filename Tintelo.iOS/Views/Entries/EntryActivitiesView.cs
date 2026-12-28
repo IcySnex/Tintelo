@@ -6,17 +6,17 @@ using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
-using Tintelo.iOS.ViewModels.AddEntry;
+using Tintelo.iOS.ViewModels.Entries;
 
-namespace Tintelo.iOS.Views.AddEntry;
+namespace Tintelo.iOS.Views.Entries;
 
 [Page]
-public class AddActivityView : ContentView<AddActivityViewModel>
+public class EntryActivitiesView : ContentView<EntryActivitiesViewModel>
 {
 	readonly WrapPanel wrapperPanel;
 	readonly Button archivedButton;
 
-	public AddActivityView(AddActivityViewModel viewModel) : base(viewModel)
+	public EntryActivitiesView(EntryActivitiesViewModel viewModel) : base(viewModel)
 	{
 		Title = Texts.AddEntry_Activities;
 		

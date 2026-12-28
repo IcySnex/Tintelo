@@ -1,20 +1,20 @@
 using System.ComponentModel;
 using SkeleKit;
 using Tintelo.iOS.Localization;
-using Tintelo.iOS.Models.AddEntry;
+using Tintelo.iOS.Models.Entries;
 using Tintelo.iOS.Utils.Extensions;
-using Tintelo.iOS.ViewModels.AddEntry;
-using Tintelo.iOS.Views.AddEntry.Cells;
+using Tintelo.iOS.ViewModels.Entries;
+using Tintelo.iOS.Views.Entries.Cells;
 
-namespace Tintelo.iOS.Views.AddEntry;
+namespace Tintelo.iOS.Views.Entries;
 
 [Page]
-public class AddMoodView : ContentView<AddMoodViewModel>
+public class EntryMoodView : ContentView<EntryMoodViewModel>
 {
 	readonly ToolbarGroup closeButton;
 	readonly ToolbarButton continueButton;
 	
-	public AddMoodView(AddMoodViewModel viewModel) : base(viewModel)
+	public EntryMoodView(EntryMoodViewModel viewModel) : base(viewModel)
 	{
 		viewModel.PropertyChanged += OnViewModelPropertyChanged;
 
@@ -66,7 +66,7 @@ public class AddMoodView : ContentView<AddMoodViewModel>
 	{
 		switch (e.PropertyName)
 		{
-			case nameof(AddMoodViewModel.SelectedMood):
+			case nameof(EntryMoodViewModel.SelectedMood):
 				Haptics.Selection();
 				
 				if (ViewModel.SelectedMood.HasValue)

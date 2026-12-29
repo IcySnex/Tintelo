@@ -63,8 +63,8 @@ SkeleApplication.CreateBuilder()
 			Texts.Calendar,
 			ImageSource.Symbol(OperatingSystem.IsIOSVersionAtLeast(26) ? $"{DateTime.Now.Day}.calendar" : "calendar"),
 			split => split
-				.Primary<CalendarDetailsView>(weight: 1)
-				.Secondary<CalendarView>(weight: 2)
+				.Primary<CalendarDetailsView>(weight: 2)
+				.Secondary<CalendarView>(weight: 3)
 				.Compact<CalendarView>()
 				.PrimaryEdge(SplitViewEdge.Trailing)
 				.Behavior(SplitViewBehavior.SideBySide)

@@ -3,6 +3,12 @@
 	<data name="Entry_Add">
 		<value>Add Entry</value>
 	</data>
+	<data name="Entry_Edit" xml:space="preserve">
+		<value>Edit</value>
+	</data>
+	<data name="Entry_Delete" xml:space="preserve">
+		<value>Delete</value>
+	</data>
 	<data name="Analytics">
 		<value>Analytics</value>
 	</data>
@@ -11,6 +17,9 @@
 	</data>
 	<data name="Calendar_Details">
 		<value>Details</value>
+	</data>
+	<data name="Calendar_Details_Empty" xml:space="preserve">
+		<value>Suspiciously quiet around here o.O&#xD;You left this day empty.</value>
 	</data>
 	<data name="Settings" xml:space="preserve">
 		<value>Settings</value>
@@ -152,6 +161,15 @@
 	</data>
 	<data name="About_Terms_11_End" xml:space="preserve">
 		<value>For questions, concerns, or support requests, please contact {0}.&#xD;&#xD;Thank you for using Tintelo - enjoy a little color, every day!</value>
+	</data>
+	<data name="DateTime_Format_d" xml:space="preserve">
+		<value>dddd</value>
+	</data>
+	<data name="DateTime_Format_y" xml:space="preserve">
+		<value>yyyy</value>
+	</data>
+	<data name="DateTime_Format_MMMMd" xml:space="preserve">
+		<value>MMMM d</value>
 	</data>
 	<data name="DateTime_Format_yMMMMd" xml:space="preserve">
 		<value>MMMM d, yyyy</value>

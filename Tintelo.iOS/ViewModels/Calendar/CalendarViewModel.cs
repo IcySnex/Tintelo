@@ -3,7 +3,9 @@ using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Calendar;
+using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Services;
+using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels.Settings;
 
 namespace Tintelo.iOS.ViewModels.Calendar;
@@ -13,6 +15,7 @@ public partial class CalendarViewModel(
 	ISplitView split,
 	CurrentDay currentDay,
 	CalendarProvider calendar,
+	EntryRepository entries,
 	CalendarDetailsViewModel details,
 	EntryFlow flow) : ObservableObject
 {
@@ -32,21 +35,26 @@ public partial class CalendarViewModel(
 
 
 	[RelayCommand]
-	Task OpenDayAsync(
+	async Task OpenDayAsync(
 		CalendarDaySummary summary)
 	{
 		if (summary.Key > currentDay.Value)
-			return Task.CompletedTask;
+			return;
 
 		if (!summary.HasEntry)
-			return flow.ShowAsync(summary.Key);
+		{
+			await flow.ShowAsync(summary.Key);
+			return;
+		}
 
-		details.Date = summary.Key;
-		
+		if (await entries.GetByDateAsync(summary.Key).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Load_Failed) is not Entry entry)
+			return;
+
+		details.Entry = entry;
+
 		if (split.IsCollapsed)
-			return navigator.PresentAsync<CalendarDetailsViewModel>(ModalStyle.Sheet(Detent.Content));
-
-		split.Show(SplitViewColumn.Primary);
-		return Task.CompletedTask;
+			await navigator.PresentAsync<CalendarDetailsViewModel>(ModalStyle.Sheet(Detent.Content));
+		else
+			split.Show(SplitViewColumn.Primary);
 	}
 }

@@ -1,15 +1,21 @@
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Tintelo.iOS.Localization;
+using CommunityToolkit.Mvvm.Input;
+using Tintelo.iOS.Models.Journal;
 
 namespace Tintelo.iOS.ViewModels.Calendar;
 
 public partial class CalendarDetailsViewModel : ObservableObject
 {
+	// null until a day is picked, a split view shows the page before that
 	[ObservableProperty]
-	[NotifyPropertyChangedFor(nameof(Title))]
-	public partial DateOnly? Date { get; set; }
+	public partial Entry? Entry { get; set; }
+	
 
+	[RelayCommand]
+	void Edit()
+	{ }
 
-	public string Title => Date?.ToString(Texts.DateTime_Format_yMMMMd, CultureInfo.CurrentCulture) ?? Texts.Calendar_Details;
+	[RelayCommand]
+	void Delete()
+	{ }
 }

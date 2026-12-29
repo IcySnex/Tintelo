@@ -21,6 +21,9 @@
 	<data name="Calendar_Details_Empty" xml:space="preserve">
 		<value>Suspiciously quiet around here o.O&#xD;You left this day empty.</value>
 	</data>
+	<data name="Calendar_Details_Unfilled" xml:space="preserve">
+		<value>Nothing here yet.</value>
+	</data>
 	<data name="Settings" xml:space="preserve">
 		<value>Settings</value>
 	</data>

@@ -60,8 +60,8 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 
 	public CalendarDetailsView(CalendarDetailsViewModel viewModel) : base(viewModel)
 	{
-		Title = Bind(vm => vm.Entry)
-			.ConvertTo(entry => entry?.Date.ToString(Texts.DateTime_Format_MMMMd, CultureInfo.CurrentCulture) ?? Texts.Calendar_Details);
+		Title = Bind(vm => vm.Date)
+			.ConvertTo(date => date.ToString(Texts.DateTime_Format_MMMMd, CultureInfo.CurrentCulture));
 		TitleView = new StackPanel
 		{
 			HorizontalAlignment = HorizontalAlignment.Start,
@@ -77,8 +77,8 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 					{
 						new Label
 						{
-							Text = Bind(vm => vm.Entry)
-								.ConvertTo(entry => entry?.Date.ToString(Texts.DateTime_Format_MMMMd, CultureInfo.CurrentCulture) ?? Texts.Calendar_Details),
+							Text = Bind(vm => vm.Date)
+								.ConvertTo(date => date.ToString(Texts.DateTime_Format_MMMMd, CultureInfo.CurrentCulture)),
 							TextStyle = TextStyle.Headline,
 							MaxLines = 1
 						},
@@ -86,8 +86,8 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 						{
 							VerticalAlignment = VerticalAlignment.End,
 
-							Text = Bind(vm => vm.Entry)
-								.ConvertTo(entry => entry?.Date.ToString(Texts.DateTime_Format_y, CultureInfo.CurrentCulture)),
+							Text = Bind(vm => vm.Date)
+								.ConvertTo(date => date.ToString(Texts.DateTime_Format_y, CultureInfo.CurrentCulture)),
 							TextStyle = TextStyle.Footnote,
 							FontWeight = FontWeight.Semibold,
 							TextColor = Colors.Label.WithAlpha(0.7),
@@ -98,8 +98,8 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 				
 				new Label
 				{
-					Text = Bind(vm => vm.Entry)
-						.ConvertTo(entry => entry?.Date.ToString(Texts.DateTime_Format_d, CultureInfo.CurrentCulture)),
+					Text = Bind(vm => vm.Date)
+						.ConvertTo(date => date.ToString(Texts.DateTime_Format_d, CultureInfo.CurrentCulture)),
 					TextStyle = TextStyle.Caption1,
 					TextColor = Colors.Label.WithAlpha(0.7),
 					MaxLines = 1
@@ -180,6 +180,16 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 						Text = Texts.Calendar_Details_Empty,
 						TextColor = Colors.SecondaryLabel,
 						TextAlignment = TextAlignment.Center
+					},
+
+					new CallToActionNotice(
+						text: Texts.Calendar_Details_Unfilled,
+						callToAction: Texts.Entry_Add,
+						icon: ImageSource.Symbol("plus"),
+						command: viewModel.AddCommand)
+					{
+						IsVisible = Bind(vm => vm.IsUnfilled),
+						Padding = new(0, 10, 0, 0)
 					}
 				}
 			}
@@ -188,6 +198,13 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 		OnViewModelPropertyChanged(this, new(nameof(CalendarDetailsViewModel.Entry)));
 	}
 	
+	protected override void OnAppeared()
+	{
+		// a split view shows the page before a day is picked
+		if (ViewModel.Entry is null)
+			_ = ViewModel.LoadAsync(ViewModel.Date);
+	}
+
 	protected override void OnLoaded() =>
 		ViewModel.PropertyChanged += OnViewModelPropertyChanged;
 
@@ -205,14 +222,16 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 						{
 							Units = GradientUnits.Points,
 							Start = new(0, 0),
-							End = new(0, 240),
+							End = new(0, 130),
 
 							Underlay = OperatingSystem.IsIOSVersionAtLeast(26)
 								? Color.Dynamic(Colors.Background.WithAlpha(0.5), Colors.Background.WithAlpha(0))
 								: Colors.Background,
 							Stops =
 							[
-								new(MoodPalette.Get(current, mood).Background.WithAlpha(0.3), 0),
+								new(Color.Dynamic(
+									MoodPalette.Get(current, mood).Background.WithAlpha(0.2),
+									MoodPalette.Get(current, mood).Background.WithAlpha(0.3)), 0),
 								new(MoodPalette.Get(current, mood).Background.WithAlpha(0), 1)
 							]
 						})

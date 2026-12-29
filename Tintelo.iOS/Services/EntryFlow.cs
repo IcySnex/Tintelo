@@ -35,6 +35,9 @@ public partial class EntryFlow(
 		};
 
 
+	public event Action<DateOnly>? Saved;
+
+
 	public async Task ShowAsync(
 		DateOnly date)
 	{
@@ -67,6 +70,8 @@ public partial class EntryFlow(
 				return;
 
 			calendar.SetDay(draft.Date, draft.Mood, draft.HasValue(EntryStep.Journal));
+			Saved?.Invoke(draft.Date);
+
 			await navigator.DismissAsync();
 		}
 		else if (await CreateStepAsync(draft, next) is EntryStepViewModel viewModel)

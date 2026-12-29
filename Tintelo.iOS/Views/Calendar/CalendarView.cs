@@ -37,8 +37,8 @@ public class CalendarView : ContentView<CalendarViewModel>
 		Content = new CollectionView<ICalendarDaySummary, CalendarMonthSummary>
 		{
 			DefaultScrollPosition = ScrollPosition.Bottom,
-
-			Padding = new(10, 0, 10, 0),
+			
+			Padding = new(10, 0, 10, 16),
 			
 			Layout = CollectionLayout.FixedGrid(
 				columns: 7,

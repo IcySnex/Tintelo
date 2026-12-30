@@ -136,6 +136,13 @@ public class CalendarProvider : ObservableObject
 		return items;
 	}
 
+	void UpdateItem(
+		CalendarDaySummary day)
+	{
+		if (months.TryGetValue(YearMonth.From(day.Key), out CalendarMonthSummary? month))
+			month.SetItem(GetMonthLeadingItemCount(month.Key, FirstWeekday) + day.Key.Day - 1, day);
+	}
+
 	CalendarMonthSummary CreateMonth(
 		YearMonth month) =>
 		new(month, new ObservableRangeCollection<ICalendarDaySummary>(CreateItems(month)));
@@ -280,10 +287,13 @@ public class CalendarProvider : ObservableObject
 		bool hasJournal)
 	{
 		days[date] = new(date, mood, hasJournal);
+		UpdateItem(new(date, true, mood, hasJournal));
+	}
 
-		if (!months.TryGetValue(YearMonth.From(date), out CalendarMonthSummary? month))
-			return;
-
-		month.SetItem(GetMonthLeadingItemCount(month.Key, FirstWeekday) + date.Day - 1, new CalendarDaySummary(date, true, mood, hasJournal));
+	public void RemoveDay(
+		DateOnly date)
+	{
+		days.Remove(date);
+		UpdateItem(new(date));
 	}
 }

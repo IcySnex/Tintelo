@@ -22,7 +22,7 @@
 		<value>Verdächtig ruhig hier o.O&#xD;Du hast diesen Tag leer gelassen.</value>
 	</data>
 	<data name="Calendar_Details_Unfilled" xml:space="preserve">
-		<value>Noch nichts eingetragen.</value>
+		<value>Plot twist: es gibt noch keinen Plot :p&#xD;Du hast diesen Tag noch nicht ausgefüllt.</value>
 	</data>
 	<data name="Settings" xml:space="preserve">
 		<value>Einstellungen</value>
@@ -280,10 +280,16 @@
 		<value>Speichern</value>
 	</data>
 	<data name="Entry_Save_Failed" xml:space="preserve">
-		<value>Es sieht so aus, als wäre das Speichern deines Eintrags fehlgeschlagen. Bitte versuche es erneut.</value>
+		<value>Es sieht so aus, als wäre das Speichern dieses Eintrags fehlgeschlagen. Bitte versuche es erneut.</value>
 	</data>
 	<data name="Entry_Load_Failed" xml:space="preserve">
-		<value>Es sieht so aus, als wäre das Laden deines Eintrags fehlgeschlagen. Bitte versuche es erneut.</value>
+		<value>Es sieht so aus, als wäre das Laden dieses Eintrags fehlgeschlagen. Bitte versuche es erneut.</value>
+	</data>
+	<data name="Entry_Delete_Description" xml:space="preserve">
+		<value>Das löscht den Eintrag für diesen Tag für immer. OwO, gruselig!</value>
+	</data>
+	<data name="Entry_Delete_Failed" xml:space="preserve">
+		<value>Es sieht so aus, als wäre das Löschen dieses Eintrags fehlgeschlagen. Bitte versuche es erneut.</value>
 	</data>
 	<data name="Settings_Entries" xml:space="preserve">
 		<value>Einträge</value>
@@ -343,7 +349,7 @@
 		<value>Name</value>
 	</data>
 	<data name="Activities_Load_Failed" xml:space="preserve">
-		<value>Es sieht so aus, als könnten deine Aktivitäten nicht geladen werden. Bitte versuche es erneut oder kontaktiere Support.</value>
+		<value>Es sieht so aus, als wäre das Laden der Aktivitäten fehlgeschlagen. Bitte versuche es erneut oder kontaktiere den Support.</value>
 	</data>
 	<data name="Activities_Move_Failed" xml:space="preserve">
 		<value>Es sieht so aus, als wäre das Verschieben dieser Aktivität fehlgeschlagen. Bitte versuche es erneut.</value>
@@ -358,7 +364,7 @@
 		<value>Es sieht so aus, als wäre das (Ent)Archivieren dieser Aktivität fehlgeschlagen. Bitte versuche es erneut.</value>
 	</data>
 	<data name="Calendar_Load_Failed" xml:space="preserve">
-		<value>Deine Einträge konnten nicht geladen werden. Bitte versuche die App neuzustarten oder kontaktiere Support.</value>
+		<value>Es sieht so aus, als wäre das Laden des Kalenders fehlgeschlagen. Bitte versuche die App neuzustarten oder kontaktiere den Support.</value>
 	</data>
 	<data name="Settings_Entries_Activities_ShowArchived" xml:space="preserve">
 		<value>Archivierte anzeigen</value>

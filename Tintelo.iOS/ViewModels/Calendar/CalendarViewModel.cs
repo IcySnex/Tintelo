@@ -21,7 +21,7 @@ public partial class CalendarViewModel(
 
 	public async Task EnsureLoadedAsync()
 	{
-		if (!await Calendar.EnsureLoadedAsync())
+		if (!await Calendar.EnsureLoadedAsync() || !await details.EnsureLoadedAsync(details.Date))
 			await navigator.AlertAsync(Texts.Error, Texts.Calendar_Load_Failed, Texts.Error_Confirm_Okay);
 	}
 
@@ -38,14 +38,17 @@ public partial class CalendarViewModel(
 		if (summary.Key > currentDay.Value)
 			return;
 
-		if (!summary.HasEntry)
+		if (!summary.HasEntry && split.IsCollapsed)
 		{
 			await flow.ShowAsync(summary.Key);
 			return;
 		}
 
-		if (!await details.LoadAsync(summary.Key))
+		if (!await details.EnsureLoadedAsync(summary.Key))
+		{
+			await navigator.AlertAsync(Texts.Error, Texts.Entry_Load_Failed, Texts.Error_Confirm_Okay);
 			return;
+		}
 
 		if (split.IsCollapsed)
 			await navigator.PresentAsync<CalendarDetailsViewModel>(ModalStyle.Sheet(Detent.Content));

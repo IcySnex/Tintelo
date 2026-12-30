@@ -1,25 +1,35 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.Logging;
 using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Services;
+using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.ViewModels.Calendar;
 
 public partial class CalendarDetailsViewModel : ObservableObject
 {
+	readonly ILogger<CalendarDetailsViewModel> logger;
 	readonly INavigator navigator;
+	readonly CalendarProvider calendar;
 	readonly EntryRepository entries;
 	readonly EntryFlow flow;
 
+	bool isLoaded;
+
 	public CalendarDetailsViewModel(
+		ILogger<CalendarDetailsViewModel> logger,
 		INavigator navigator,
 		CurrentDay currentDay,
+		CalendarProvider calendar,
 		EntryRepository entries,
 		EntryFlow flow)
 	{
+		this.logger = logger;
 		this.navigator = navigator;
+		this.calendar = calendar;
 		this.entries = entries;
 		this.flow = flow;
 
@@ -30,47 +40,42 @@ public partial class CalendarDetailsViewModel : ObservableObject
 			if (date == Date)
 				_ = LoadAsync(date);
 		};
-
-		currentDay.PropertyChanged += (_, _) =>
-		{
-			// without an entry nothing was picked, so keep showing today
-			if (Entry is null)
-				_ = LoadAsync(currentDay.Value);
-		};
 	}
 
 
 	[ObservableProperty]
 	public partial DateOnly Date { get; private set; }
-
-	// null until loaded or when the day has none
+	
 	[ObservableProperty]
-	public partial Entry? Entry { get; private set; }
-
-	// only true once loaded, so the notice doesn't flash before
-	[ObservableProperty]
-	public partial bool IsUnfilled { get; private set; }
+	public partial Entry? Entry { get; private set; } // null when the day has none
 
 
-	public async Task<bool> LoadAsync(
+	public async Task LoadAsync(
 		DateOnly date)
 	{
-		Entry? entry;
 		try
 		{
-			entry = await entries.GetByDateAsync(date);
+			Entry? entry = await entries.GetByDateAsync(date);
+
+			Date = date;
+			Entry = entry;
+
+			isLoaded = true;
 		}
-		catch
+		catch (Exception ex)
 		{
-			await navigator.AlertAsync(Texts.Error, Texts.Entry_Load_Failed, Texts.Error_Confirm_Okay);
-			return false;
+			logger.LogError(ex, "Loading entry failed for day: {date}", date);
+			isLoaded = false;
 		}
+	}
 
-		Date = date;
-		Entry = entry;
-		IsUnfilled = entry is null;
+	public async Task<bool> EnsureLoadedAsync(
+		DateOnly date)
+	{
+		if (!isLoaded || Date != date)
+			await LoadAsync(date);
 
-		return true;
+		return isLoaded;
 	}
 
 
@@ -79,10 +84,27 @@ public partial class CalendarDetailsViewModel : ObservableObject
 		flow.ShowAsync(Date);
 
 	[RelayCommand]
-	void Edit()
-	{ }
+	Task EditAsync() =>
+		flow.ShowAsync(Date);
 
 	[RelayCommand]
-	void Delete()
-	{ }
+	async Task DeleteAsync()
+	{
+		if (Entry is not Entry entry || !await navigator.ConfirmAsync(
+			Texts.Question,
+			Texts.Entry_Delete_Description,
+			Texts.Question_Confirm_Delete,
+			Texts.Question_Confirm_Keep,
+			true))
+			return;
+
+		if (await entries.DeleteAsync(entry.Id).OrShowAlertWhenFailsAsync(navigator, Texts.Entry_Delete_Failed) is null)
+			return;
+
+		calendar.RemoveDay(entry.Date);
+
+		await navigator.TryDismissAsync(this);
+		if (Date == entry.Date)
+			Entry = null;
+	}
 }

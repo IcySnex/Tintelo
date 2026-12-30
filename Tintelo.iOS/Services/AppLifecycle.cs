@@ -17,10 +17,10 @@ internal sealed class AppLifecycle(
 {
 	public Task StartAsync()
 	{
-		_ = calendar.LoadAsync();
-
-		AppDomain.CurrentDomain.UnhandledException += (_, e) => logger.LogCritical(e.ExceptionObject as Exception, "Unhandled exception; terminating: {IsTerminating}.", e.IsTerminating);
-		TaskScheduler.UnobservedTaskException += (_, e) => logger.LogError(e.Exception, "Unobserved task exception.");
+		AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+			logger.LogCritical(e.ExceptionObject as Exception, "Unhandled exception; terminating: {IsTerminating}.", e.IsTerminating);
+		TaskScheduler.UnobservedTaskException += (_, e) =>
+			logger.LogError(e.Exception, "Unobserved task exception.");
 
 		logger.LogInformation(
 			"App has started; version: {Version}, device: {Device}, OS: {OperatingSystem}.",
@@ -41,6 +41,9 @@ internal sealed class AppLifecycle(
 			if (!collapsed)
 				_ = DockDetailsAsync();
 		};
+
+		_ = details.LoadAsync(currentDay.Value);
+		_ = calendar.LoadAsync();
 
 		return Task.CompletedTask;
 	}

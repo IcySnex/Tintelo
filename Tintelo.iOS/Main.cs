@@ -63,13 +63,13 @@ SkeleApplication.CreateBuilder()
 			Texts.Calendar,
 			ImageSource.Symbol(OperatingSystem.IsIOSVersionAtLeast(26) ? $"{DateTime.Now.Day}.calendar" : "calendar"),
 			split => split
-				.Primary<CalendarDetailsView>(weight: 2)
+				.Primary<CalendarDetailsView>(weight: 2, minWidth: 324)
 				.Secondary<CalendarView>(weight: 3)
 				.Compact<CalendarView>()
 				.PrimaryEdge(SplitViewEdge.Trailing)
 				.Behavior(SplitViewBehavior.SideBySide)
 				.Display(SplitViewDisplay.TwoColumns)
-				.CollapseBelow(720)
+				.CollapseBelow(810)
 				.NavigationColumn(SplitViewColumn.Secondary))
 		.Tab<AnalyticsView>(Texts.Analytics, ImageSource.Symbol("chart.bar.xaxis"))
 		.Bubble<EntryFlow>(Texts.Entry_Add, ImageSource.Symbol("plus"), vm => vm.ShowCurrentDayCommand))

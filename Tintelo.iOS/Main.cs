@@ -70,8 +70,9 @@ SkeleApplication.CreateBuilder()
 				.Behavior(SplitViewBehavior.SideBySide)
 				.Display(SplitViewDisplay.TwoColumns)
 				.CollapseBelow(810)
-				.NavigationColumn(SplitViewColumn.Secondary))
-		.Tab<AnalyticsView>(Texts.Analytics, ImageSource.Symbol("chart.bar.xaxis"))
+				.NavigationColumn(SplitViewColumn.Secondary),
+			TabPlacement.Fixed)
+		.Tab<AnalyticsView>(Texts.Analytics, ImageSource.Symbol("chart.bar.xaxis"), TabPlacement.Fixed)
 		.Bubble<CalendarViewModel>(Texts.Entry_Add, ImageSource.Symbol("plus"), vm => vm.OpenCurrentDayCommand))
 	.Build()
 	.Run(args);

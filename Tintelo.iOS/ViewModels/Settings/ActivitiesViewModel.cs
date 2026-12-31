@@ -8,6 +8,7 @@ using Tintelo.iOS.Models.Settings;
 using Tintelo.iOS.Services;
 using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
+using Tintelo.iOS.ViewModels.Calendar;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
@@ -15,13 +16,16 @@ public partial class ActivitiesViewModel : ObservableObject
 {
 	readonly INavigator navigator;
 	readonly ActivityRepository repository;
+	readonly CalendarDetailsViewModel details;
 
 	public ActivitiesViewModel(
 		INavigator navigator,
-		ActivityRepository repository)
+		ActivityRepository repository,
+		CalendarDetailsViewModel details)
 	{
 		this.navigator = navigator;
 		this.repository = repository;
+		this.details = details;
 
 		ActiveSection = new([]);
 		ArchivedSection = new([]);
@@ -161,6 +165,8 @@ public partial class ActivitiesViewModel : ObservableObject
 			
 			return;
 		}
+
+		_ = details.LoadAsync(details.Date);
 		
 		for (int i = 0; i < destination.Items.Count; i++)
 		{
@@ -194,6 +200,8 @@ public partial class ActivitiesViewModel : ObservableObject
 		SelectedActivities.Clear();
 		foreach (Activity activity in selected)
 			Remove(activity);
+
+		await details.LoadAsync(details.Date);
 	}
 
 	[RelayCommand(CanExecute = nameof(CanRunActions))]
@@ -205,6 +213,8 @@ public partial class ActivitiesViewModel : ObservableObject
 		
 		SelectedActivities.Clear();
 		Remove(activity);
+
+		await details.LoadAsync(details.Date);
 	}
 
 

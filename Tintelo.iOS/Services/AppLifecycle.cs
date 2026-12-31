@@ -8,7 +8,6 @@ namespace Tintelo.iOS.Services;
 
 internal sealed class AppLifecycle(
 	ILogger<AppLifecycle> logger,
-	INavigator navigator,
 	ISplitView split,
 	AppConfig config,
 	CalendarDetailsViewModel details,
@@ -30,17 +29,7 @@ internal sealed class AppLifecycle(
 
 		config.Theme.Apply();
 
-		split.CollapsedChanged += collapsed =>
-		{
-			async Task DockDetailsAsync()
-			{
-				if (await navigator.TryDismissAsync(details))
-					split.Show(SplitViewColumn.Primary);
-			}
-
-			if (!collapsed)
-				_ = DockDetailsAsync();
-		};
+		split.CollapsedChanged += _ => details.DockAsync();
 
 		_ = details.LoadAsync(currentDay.Value);
 		_ = calendar.LoadAsync();

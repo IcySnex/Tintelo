@@ -11,6 +11,7 @@ using Tintelo.iOS.Services;
 using Tintelo.iOS.Utils;
 using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels.About;
+using Tintelo.iOS.ViewModels.Calendar;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
@@ -30,6 +31,7 @@ public partial class SettingsViewModel : ObservableObject
 	readonly INavigator navigator;
 	readonly Database database;
 	readonly CalendarProvider calendar;
+	readonly CalendarDetailsViewModel details;
 
 	public SettingsViewModel(
 		ILogger<SettingsViewModel> logger,
@@ -37,6 +39,7 @@ public partial class SettingsViewModel : ObservableObject
 		INavigator navigator,
 		Database database,
 		CalendarProvider calendar,
+		CalendarDetailsViewModel details,
 		SettingsMoodViewModel mood,
 		SettingsActivitiesViewModel activities,
 		SettingsJournalViewModel journal)
@@ -45,6 +48,7 @@ public partial class SettingsViewModel : ObservableObject
 		this.navigator = navigator;
 		this.database = database;
 		this.calendar = calendar;
+		this.details = details;
 		
 		Sections  =
 		[
@@ -311,6 +315,8 @@ public partial class SettingsViewModel : ObservableObject
 		
 		if (!await calendar.ReloadAsync())
 			await navigator.AlertAsync(Texts.Error, Texts.Calendar_Load_Failed, Texts.Error_Confirm_Okay);
+
+		await details.LoadAsync(details.Date);
 	}
 #endif
 }

@@ -235,6 +235,10 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 	}
 
 
+	protected override void OnAppeared() =>
+		_ = ViewModel.DockAsync();
+
+
 	void Apply()
 	{
 		// Background fade

@@ -77,6 +77,15 @@ public partial class CalendarDetailsViewModel : ObservableObject
 		return isLoaded;
 	}
 
+	public async Task DockAsync()
+	{
+		if (split.IsCollapsed || !await navigator.TryDismissAsync(this))
+			return;
+
+		await navigator.SelectTabAsync(Texts.Calendar);
+		split.Show(SplitViewColumn.Primary);
+	}
+
 
 	[RelayCommand]
 	Task AddAsync() =>

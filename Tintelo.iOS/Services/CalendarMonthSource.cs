@@ -1,15 +1,39 @@
 using System.Collections;
+using System.Collections.Specialized;
 using SkeleKit;
 using Tintelo.iOS.Models.Calendar;
 
 namespace Tintelo.iOS.Services;
 
-public sealed class CalendarMonthSource(
-	CalendarProvider calendar) : IVirtualizedSectionList<ICalendarDaySummary, CalendarMonthSummary>
+public sealed class CalendarMonthSource : IVirtualizedSectionList<ICalendarDaySummary, CalendarMonthSummary>, INotifyCollectionChanged
 {
-	readonly YearMonth lastMonth = YearMonth.Current;
+	readonly CalendarProvider calendar;
 
-	
+	YearMonth lastMonth;
+
+	public CalendarMonthSource(
+		CalendarProvider calendar,
+		CurrentDay currentDay)
+	{
+		this.calendar = calendar;
+
+		lastMonth = YearMonth.From(currentDay.Value);
+
+		currentDay.PropertyChanged += (_, _) =>
+		{
+			YearMonth month = YearMonth.From(currentDay.Value);
+			if (month == lastMonth)
+				return;
+
+			lastMonth = month;
+			CollectionChanged?.Invoke(this, new(NotifyCollectionChangedAction.Reset));
+		};
+	}
+
+
+	public event NotifyCollectionChangedEventHandler? CollectionChanged;
+
+
 	public int Count => checked((lastMonth.Year - 1) * 12 + lastMonth.Month);
 
 	public CalendarMonthSummary this[int index] => calendar.GetMonth(MonthAt(index));

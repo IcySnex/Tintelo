@@ -93,13 +93,14 @@ public class CalendarProvider : ObservableObject
 	public CalendarProvider(
 		ILogger<CalendarProvider> logger,
 		AppConfig config,
+		CurrentDay currentDay,
 		EntryRepository entries)
 	{
 		this.logger = logger;
 		this.config = config;
 		this.entries = entries;
 
-		Months = new CalendarMonthSource(this);
+		Months = new CalendarMonthSource(this, currentDay);
 
 		config.Calendar.PropertyChanged += (_, e) =>
 		{

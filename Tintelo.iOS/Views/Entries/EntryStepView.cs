@@ -54,7 +54,8 @@ public abstract class EntryStepView<TViewModel> : ContentView<TViewModel> where 
 
 			Icon = ImageSource.Symbol(viewModel.IsLast ? "checkmark" : "chevron.forward", weight: FontWeight.Semibold),
 			Text = viewModel.IsLast ? Texts.Entry_Save : Texts.Entry_Continue,
-			IsPrimary = true
+			IsPrimary = true,
+			VisibilityPriority = ToolbarVisibilityPriority.High
 		});
 
 		MinimumContentInsets = new Thickness(0, 0, 0, 34);

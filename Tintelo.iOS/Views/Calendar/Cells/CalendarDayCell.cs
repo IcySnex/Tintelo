@@ -2,10 +2,12 @@ using System.ComponentModel;
 using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using SkeleKit;
+using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Calendar;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Models.Palette;
 using Tintelo.iOS.Services;
+using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.Views.Calendar.Cells;
 
@@ -35,6 +37,8 @@ public class CalendarDayCell: ItemView<CalendarDaySummary>
 		MaxHeight = CalendarView.CellWideRowHeight;
 		MaxWidth = CalendarView.CellWideRowHeight;
 		HighlightBackground = null;
+
+		AccessibilityTraits = AccessibilityTrait.Button;
 
 		Content = contentBorder = new Border
 		{
@@ -158,6 +162,17 @@ public class CalendarDayCell: ItemView<CalendarDaySummary>
 		numberLabel.Text = DayNumbers[day.Key.Day];
 
 		dotBorder.IsVisible = day.HasJournal;
+
+		bool isVoiceOver = UIAccessibility.IsVoiceOverRunning;
+		IsAccessibilityElement = isVoiceOver ? true : null;
+		AccessibilityLabel = isVoiceOver
+			? string.Join(", ", new[]
+			{
+				day.Key.ToString(Texts.DateTime_Format_yMMMMd, CultureInfo.CurrentCulture),
+				day.Mood?.ToAccessibilityLabel(),
+				day.HasJournal ? Texts.Entry_Journal : null
+			}.OfType<string>())
+			: null;
 	}
 
 	void BindColors()

@@ -49,7 +49,7 @@
 		<value>Matcha</value>
 	</data>
 	<data name="Settings_Theme_Accent_Blue" xml:space="preserve">
-		<value> Blaubeere</value>
+		<value>Blaubeere</value>
 	</data>
 	<data name="Settings_Theme_Accent_Purple" xml:space="preserve">
 		<value>Aubergine</value>
@@ -184,7 +184,7 @@
 		<value>Etwas ist schiefgelaufen!</value>
 	</data>
 	<data name="About_Contact_MailUnavailable" xml:space="preserve">
-		<value>Es sieht so aus, als wären E-Mail-Dienste auf diesem Gerät nicht verfügbar sind.</value>
+		<value>Es sieht so aus, als wären E-Mail-Dienste auf diesem Gerät nicht verfügbar.</value>
 	</data>
 	<data name="About_Contact_Mail_Subject" xml:space="preserve">
 		<value>Tintelo: Kontaktanfrage</value>
@@ -347,6 +347,12 @@
 	</data>
 	<data name="Activities_Name" xml:space="preserve">
 		<value>Name</value>
+	</data>
+	<data name="Activities_Icon" xml:space="preserve">
+		<value>Symbol</value>
+	</data>
+	<data name="Activities_Color" xml:space="preserve">
+		<value>Farbe</value>
 	</data>
 	<data name="Activities_Load_Failed" xml:space="preserve">
 		<value>Es sieht so aus, als wäre das Laden der Aktivitäten fehlgeschlagen. Bitte versuche es erneut oder kontaktiere den Support.</value>

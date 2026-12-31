@@ -25,6 +25,10 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 			: (circle - pill) / 2.0;
 	}
 
+	static AccessibilityTrait ColorTraits(
+		bool isSelected) =>
+		isSelected ? AccessibilityTrait.Button | AccessibilityTrait.Selected : AccessibilityTrait.Button;
+
 	static Color[] SaturationColors(
 		double hue)
 	{
@@ -123,6 +127,10 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 
 						TapCommand = viewModel.PickIconCommand,
 
+						IsAccessibilityElement = true,
+						AccessibilityLabel = Texts.Activities_Icon,
+						AccessibilityTraits = AccessibilityTrait.Button,
+
 						Child = icon = new Image
 						{
 							Width = 28,
@@ -153,7 +161,7 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 							
 							Text = Bind(vm => vm.Name)
 								.TwoWay((vm, val) => vm.Name = val),
-							Placeholder = "Name...",
+							Placeholder = $"{Texts.Activities_Name}...",
 
 							ReturnKey = ReturnKeyType.Done,
 							SubmitCommand = viewModel.SaveCommand,
@@ -198,6 +206,11 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 														Width = 36,
 														
 														LineWidth = 7,
+
+														IsAccessibilityElement = true,
+														AccessibilityLabel = Texts.Activities_Color,
+														AccessibilityTraits = Bind(vm => vm.SelectedPreset)
+															.ConvertTo(selected => ColorTraits(selected is null)),
 					
 														TapCommand = selectColorCommand
 													},
@@ -208,13 +221,18 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 														Margin = new(0, 6),
 													},
 													
-													NewActivityViewModel.Presets.Select(preset => new Border
+													NewActivityViewModel.Presets.Select((preset, index) => new Border
 													{
 														Height = 36,
 														Width = 36,
 														CornerRadius = double.PositiveInfinity,
 				
 														Background = preset,
+
+														IsAccessibilityElement = true,
+														AccessibilityLabel = $"{Texts.Activities_Color} {index + 1}",
+														AccessibilityTraits = Bind(vm => vm.SelectedPreset)
+															.ConvertTo(selected => ColorTraits(selected == preset)),
 				
 														TapCommand = selectColorCommand,
 														TapCommandParameter = preset

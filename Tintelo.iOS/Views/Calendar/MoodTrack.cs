@@ -3,6 +3,7 @@ using SkeleKit;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Models.Palette;
 using Tintelo.iOS.Services;
+using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.Views.Calendar;
 
@@ -66,6 +67,8 @@ public class MoodTrack : Overlay
 
 		Height = 32;
 
+		IsAccessibilityElement = true;
+
 		Children.Add(new Border
 		{
 			Height = 12,
@@ -86,6 +89,8 @@ public class MoodTrack : Overlay
 		set
 		{
 			field = value;
+
+			AccessibilityLabel = value?.ToAccessibilityLabel();
 
 			for (int index = 0; index < Moods.Length; index++)
 				knobs.Children[index].IsVisible = Moods[index] == value;

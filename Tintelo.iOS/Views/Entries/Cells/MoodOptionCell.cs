@@ -4,6 +4,7 @@ using SkeleKit;
 using Tintelo.iOS.Models.Entries;
 using Tintelo.iOS.Models.Palette;
 using Tintelo.iOS.Services;
+using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.Views.Entries.Cells;
 
@@ -41,6 +42,8 @@ public class MoodOptionCell : ItemView<MoodOption>
 
 		CornerRadius = double.PositiveInfinity;
 
+		IsAccessibilityElement = true;
+
 		Content = checkmark = new Image
 		{
 			Source = ImageSource.Symbol("checkmark", size: 22, weight: FontWeight.Bold),
@@ -56,6 +59,11 @@ public class MoodOptionCell : ItemView<MoodOption>
 	
 
 	protected override void OnItemChanged(
-		MoodOption item) =>
+		MoodOption item)
+	{
 		checkmark.IsVisible = item.IsSelected;
+
+		AccessibilityLabel = item.Mood.ToAccessibilityLabel();
+		AccessibilityTraits = item.IsSelected ? AccessibilityTrait.Button | AccessibilityTrait.Selected : AccessibilityTrait.Button;
+	}
 }

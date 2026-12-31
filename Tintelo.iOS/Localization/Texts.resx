@@ -348,6 +348,12 @@
 	<data name="Activities_Name" xml:space="preserve">
 		<value>Name</value>
 	</data>
+	<data name="Activities_Icon" xml:space="preserve">
+		<value>Icon</value>
+	</data>
+	<data name="Activities_Color" xml:space="preserve">
+		<value>Color</value>
+	</data>
 	<data name="Activities_Load_Failed" xml:space="preserve">
 		<value>It looks like loading the activities failed. Please try again or contact support.</value>
 	</data>

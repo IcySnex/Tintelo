@@ -171,7 +171,7 @@ public sealed class EntryRepository(
 		Entry entry = await database.WriteAsync((connection, transaction) =>
 		{
 			Guid id = Guid.CreateVersion7();
-			string? normalizedJournal = string.IsNullOrWhiteSpace(journal) ? null : journal;
+			string? normalizedJournal = string.IsNullOrWhiteSpace(journal) ? null : journal.Trim();
 			DateTime now = DateTime.UtcNow;
 
 			using SqliteCommand command = connection.CreateCommand(
@@ -216,7 +216,7 @@ public sealed class EntryRepository(
 				("$id", id.ToString("D")),
 				("$date", SqliteValues.ToText(date)),
 				("$mood", (int?)mood),
-				("$journal", string.IsNullOrWhiteSpace(journal) ? null : journal),
+				("$journal", string.IsNullOrWhiteSpace(journal) ? null : journal.Trim()),
 				("$now", SqliteValues.ToUtcText(DateTime.UtcNow)));
 
 			if (command.ExecuteNonQuery() != 1)

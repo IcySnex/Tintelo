@@ -35,11 +35,12 @@ public partial class EntryFlow(
 		};
 
 
-	public event Action<DateOnly>? Saved;
+	public event Func<DateOnly, Task>? Saved;
 
 
 	public async Task ShowAsync(
-		DateOnly date)
+		DateOnly date,
+		bool push = false)
 	{
 		Entry? existing;
 		try
@@ -52,10 +53,19 @@ public partial class EntryFlow(
 			return;
 		}
 
-		EntryDraft draft = new(date, existing, config.Entries);
-		if (await CreateStepAsync(draft, draft.FirstStep) is EntryStepViewModel first)
+		EntryDraft draft = new(date, existing, config.Entries, push);
+		if (await CreateStepAsync(draft, draft.FirstStep) is not EntryStepViewModel first)
+			return;
+
+		if (push)
+			await navigator.PushAsync(first);
+		else
 			await navigator.PresentAsync(first, ModalStyle.Sheet(Detent.Content));
 	}
+
+	public Task CloseAsync(
+		EntryDraft draft) =>
+		draft.IsEmbeddedAsPush ? navigator.PopToRootAsync() : navigator.DismissAsync();
 
 	public async Task ContinueAsync(
 		EntryDraft draft,
@@ -70,9 +80,11 @@ public partial class EntryFlow(
 				return;
 
 			calendar.SetDay(draft.Date, draft.Mood, draft.HasValue(EntryStep.Journal));
-			Saved?.Invoke(draft.Date);
 
-			await navigator.DismissAsync();
+			if (Saved is not null)
+				await Saved(draft.Date);
+
+			await CloseAsync(draft);
 		}
 		else if (await CreateStepAsync(draft, next) is EntryStepViewModel viewModel)
 		{

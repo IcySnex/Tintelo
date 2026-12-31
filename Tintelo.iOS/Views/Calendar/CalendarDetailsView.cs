@@ -111,6 +111,8 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 			}
 		};
 
+		BackButtonStyle = BackButtonStyle.None;
+
 		MinimumContentInsets = new Thickness(0, 0, 0, 34);
 
 		ToolbarItems.Add(new ToolbarGroup
@@ -143,6 +145,8 @@ public class CalendarDetailsView : ContentView<CalendarDetailsViewModel>
 			{
 				new ScrollView
 				{
+					IgnoresSafeArea = SafeAreaEdges.Top | SafeAreaEdges.Bottom,
+
 					IsVisible = Bind(vm => vm.Entry)
 						.ConvertTo(entry =>  entry is not null && (entry.Mood is not null || entry.Activities.Count != 0 || !string.IsNullOrEmpty(entry.Journal))),
 

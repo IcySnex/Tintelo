@@ -58,5 +58,5 @@ public partial class EntryActivitiesViewModel(
 
 	[RelayCommand]
 	Task AddAsync() =>
-		Navigator.PushAsync(new NewActivityViewModel(Navigator, activities, activity => SetCount(activity, 1), CloseAsync));
+		Navigator.PushAsync(new NewActivityViewModel(Navigator, activities, activity => SetCount(activity, 1), true, Draft.IsEmbeddedAsPush ? null : CloseAsync));
 }

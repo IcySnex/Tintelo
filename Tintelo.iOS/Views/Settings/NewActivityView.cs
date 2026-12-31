@@ -65,6 +65,8 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 					},
 					new ToolbarButton
 					{
+						IsVisible = viewModel.CanClose,
+
 						Command = viewModel.CloseCommand,
 
 						Icon = ImageSource.Symbol("xmark", weight: FontWeight.Semibold),

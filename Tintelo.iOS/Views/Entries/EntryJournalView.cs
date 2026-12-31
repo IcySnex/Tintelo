@@ -13,10 +13,9 @@ public class EntryJournalView : EntryStepView<EntryJournalViewModel>
 	{
 		Title = Texts.Entry_Journal;
 
-		Padding = new Thickness(0, 0, 0, 16);
-		
 		Content = new ScrollView
 		{
+			Padding = new Thickness(0, 0, 0, 16),
 			SystemInsetEdges = LayoutEdges.All,
 			
 			Content = new Overlay
@@ -54,7 +53,7 @@ public class EntryJournalView : EntryStepView<EntryJournalViewModel>
 	{
 		base.OnAppeared();
 
-		if (string.IsNullOrEmpty(ViewModel.Journal))
+		if (ViewModel.Draft.Existing is null && string.IsNullOrEmpty(ViewModel.Journal))
 			editor.Focus();
 	}
 }

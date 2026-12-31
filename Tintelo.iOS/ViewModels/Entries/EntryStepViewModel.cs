@@ -15,10 +15,10 @@ public abstract partial class EntryStepViewModel(
 {
 	protected INavigator Navigator => navigator;
 
-	protected EntryDraft Draft => draft;
-
 	protected bool IsRequired => draft.IsRequired(step);
 
+
+	public EntryDraft Draft => draft;
 
 	public bool IsFirst => draft.FirstStep == step;
 
@@ -26,13 +26,16 @@ public abstract partial class EntryStepViewModel(
 
 	public bool CanContinue => draft.CanContinue(step);
 
-
-	protected void OnDraftChanged() =>
+	
+	protected void OnDraftChanged()
+	{
+		draft.OnChanged();
 		OnPropertyChanged(nameof(CanContinue));
+	}
 
 
 	public async Task<bool> ConfirmCloseAsync() =>
-		!draft.HasChanges || await navigator.ConfirmAsync(
+		!draft.HasChanges() || await navigator.ConfirmAsync(
 			Texts.Question,
 			draft.Existing is null ? Texts.Entry_Close_Description : Texts.Entry_Close_Changes_Description,
 			Texts.Question_Confirm_Discard,
@@ -43,12 +46,15 @@ public abstract partial class EntryStepViewModel(
 	protected async Task CloseAsync()
 	{
 		if (await ConfirmCloseAsync())
-			await navigator.DismissAsync();
+			await flow.CloseAsync(draft);
 	}
 
 	[RelayCommand]
-	Task PreviousAsync() =>
-		navigator.PopAsync();
+	async Task PreviousAsync()
+	{
+		if (!IsFirst || await ConfirmCloseAsync())
+			await navigator.PopAsync();
+	}
 
 	[RelayCommand]
 	Task ContinueAsync() =>

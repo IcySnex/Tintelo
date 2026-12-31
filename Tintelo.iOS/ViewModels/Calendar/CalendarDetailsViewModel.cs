@@ -13,6 +13,7 @@ public partial class CalendarDetailsViewModel : ObservableObject
 {
 	readonly ILogger<CalendarDetailsViewModel> logger;
 	readonly INavigator navigator;
+	readonly ISplitView split;
 	readonly CalendarProvider calendar;
 	readonly EntryRepository entries;
 	readonly EntryFlow flow;
@@ -22,6 +23,7 @@ public partial class CalendarDetailsViewModel : ObservableObject
 	public CalendarDetailsViewModel(
 		ILogger<CalendarDetailsViewModel> logger,
 		INavigator navigator,
+		ISplitView split,
 		CurrentDay currentDay,
 		CalendarProvider calendar,
 		EntryRepository entries,
@@ -29,17 +31,14 @@ public partial class CalendarDetailsViewModel : ObservableObject
 	{
 		this.logger = logger;
 		this.navigator = navigator;
+		this.split = split;
 		this.calendar = calendar;
 		this.entries = entries;
 		this.flow = flow;
 
 		Date = currentDay.Value;
 
-		flow.Saved += date =>
-		{
-			if (date == Date)
-				_ = LoadAsync(date);
-		};
+		flow.Saved += date => date == Date ? LoadAsync(date) : Task.CompletedTask;
 	}
 
 
@@ -85,7 +84,7 @@ public partial class CalendarDetailsViewModel : ObservableObject
 
 	[RelayCommand]
 	Task EditAsync() =>
-		flow.ShowAsync(Date);
+		flow.ShowAsync(Date, split.IsCollapsed);
 
 	[RelayCommand]
 	async Task DeleteAsync()

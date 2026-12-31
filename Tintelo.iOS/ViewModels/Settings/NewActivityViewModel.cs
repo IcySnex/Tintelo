@@ -12,6 +12,7 @@ public partial class NewActivityViewModel(
 	INavigator navigator,
 	ActivityRepository repository,
 	Action<Activity> created,
+	bool isEmbeddedAsModal = false,
 	Func<Task>? close = null) : ObservableObject
 {
 	public static Color[] Presets { get; } =
@@ -30,7 +31,9 @@ public partial class NewActivityViewModel(
 	];
 	
 	
-	public bool IsEmbeddedAsModal => close is not null;
+	public bool IsEmbeddedAsModal => isEmbeddedAsModal;
+
+	public bool CanClose => close is not null;
 
 	
 	[ObservableProperty]

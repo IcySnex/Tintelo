@@ -11,11 +11,13 @@ public class EntryDraft
 	public EntryDraft(
 		DateOnly date,
 		Entry? existing,
-		AppEntriesConfig config)
+		AppEntriesConfig config,
+		bool isEmbeddedAsPush)
 	{
 		Date = date;
 		Existing = existing;
-
+		IsEmbeddedAsPush = isEmbeddedAsPush;
+ 
 		Mood = existing?.Mood;
 		ActivityCounts = existing?.Activities.ToDictionary(item => item.Activity.Id, item => item.Count) ?? [];
 		Journal = existing?.Journal ?? string.Empty;
@@ -25,10 +27,16 @@ public class EntryDraft
 	}
 
 
+	public event Action? Changed;
+
+
 	public DateOnly Date { get; }
 
 	public Entry? Existing { get; }
 
+	public bool IsEmbeddedAsPush { get; }
+
+	
 	public Mood? Mood { get; set; }
 
 	public Dictionary<Guid, int> ActivityCounts { get; }
@@ -36,14 +44,15 @@ public class EntryDraft
 	public string Journal { get; set; }
 
 
-	public bool HasChanges => Mood != Existing?.Mood
-		|| Journal != (Existing?.Journal ?? string.Empty)
-		|| ActivityCounts.Count != (Existing?.Activities.Count ?? 0)
-		|| Existing?.Activities.Any(item => ActivityCounts.GetValueOrDefault(item.Activity.Id) != item.Count) is true;
-
 	public EntryStep FirstStep => steps[0];
+	
+	public bool HasChanges() =>
+		Mood != Existing?.Mood
+			|| Journal != (Existing?.Journal ?? string.Empty)
+			|| ActivityCounts.Count != (Existing?.Activities.Count ?? 0)
+			|| Existing?.Activities.Any(item => ActivityCounts.GetValueOrDefault(item.Activity.Id) != item.Count) is true;
 
-
+	
 	public EntryStep? GetNextStep(
 		EntryStep step) =>
 		step == steps[^1] ? null : steps[Array.IndexOf(steps, step) + 1];
@@ -64,4 +73,8 @@ public class EntryDraft
 	public bool CanContinue(
 		EntryStep step) =>
 		!IsRequired(step) || HasValue(step);
+
+
+	public void OnChanged() =>
+		Changed?.Invoke();
 }

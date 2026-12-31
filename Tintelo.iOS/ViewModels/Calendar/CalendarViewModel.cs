@@ -16,6 +16,26 @@ public partial class CalendarViewModel(
 	CalendarDetailsViewModel details,
 	EntryFlow flow) : ObservableObject
 {
+	async Task ShowDetailsAsync(
+		DateOnly date)
+	{
+		if (!await details.EnsureLoadedAsync(date))
+		{
+			await navigator.AlertAsync(Texts.Error, Texts.Entry_Load_Failed, Texts.Error_Confirm_Okay);
+			return;
+		}
+
+		if (split.IsCollapsed)
+		{
+			await navigator.PresentAsync<CalendarDetailsViewModel>(ModalStyle.Sheet(Detent.Content));
+			return;
+		}
+
+		await navigator.SelectTabAsync(Texts.Calendar);
+		split.Show(SplitViewColumn.Primary);
+	}
+
+
 	public CalendarProvider Calendar { get; } = calendar;
 
 
@@ -44,15 +64,20 @@ public partial class CalendarViewModel(
 			return;
 		}
 
-		if (!await details.EnsureLoadedAsync(summary.Key))
+		await ShowDetailsAsync(summary.Key);
+	}
+
+	[RelayCommand]
+	async Task OpenCurrentDayAsync()
+	{
+		DateOnly today = currentDay.Value;
+
+		if (await details.EnsureLoadedAsync(today) && details.Entry is null)
 		{
-			await navigator.AlertAsync(Texts.Error, Texts.Entry_Load_Failed, Texts.Error_Confirm_Okay);
+			await flow.ShowAsync(today);
 			return;
 		}
 
-		if (split.IsCollapsed)
-			await navigator.PresentAsync<CalendarDetailsViewModel>(ModalStyle.Sheet(Detent.Content));
-		else
-			split.Show(SplitViewColumn.Primary);
+		await ShowDetailsAsync(today);
 	}
 }

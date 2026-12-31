@@ -1,5 +1,3 @@
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
 using Tintelo.iOS.Localization;
 using Tintelo.iOS.Models.Config;
@@ -10,13 +8,12 @@ using Tintelo.iOS.ViewModels.Entries;
 
 namespace Tintelo.iOS.Services;
 
-public partial class EntryFlow(
+public class EntryFlow(
 	INavigator navigator,
 	AppConfig config,
-	CurrentDay currentDay,
 	CalendarProvider calendar,
 	ActivityRepository activities,
-	EntryRepository entries) : ObservableObject
+	EntryRepository entries)
 {
 	async Task<EntryStepViewModel?> CreateStepAsync(
 		EntryDraft draft,
@@ -92,9 +89,4 @@ public partial class EntryFlow(
 			await navigator.PushAsync(viewModel);
 		}
 	}
-
-
-	[RelayCommand]
-	Task ShowCurrentDayAsync() =>
-		ShowAsync(currentDay.Value);
 }

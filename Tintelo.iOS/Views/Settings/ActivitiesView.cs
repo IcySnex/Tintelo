@@ -119,7 +119,7 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 									await viewModel.DeleteCommand.ExecuteAsync(activity);
 									await Navigator.TryDismissViewAsync<ConfirmView>();
 								})), ModalStyle.Popover(anchor, PopoverArrow.Up | PopoverArrow.Down));
-						else if (!await Navigator.ConfirmAsync(
+						else if (await Navigator.ConfirmAsync(
 							Texts.Question,
 							Texts.Activities_Delete_Description,
 							Texts.Question_Confirm_Delete,

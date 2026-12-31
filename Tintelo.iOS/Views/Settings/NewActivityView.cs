@@ -278,14 +278,7 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 		base.OnAppeared();
 
 		if (ViewModel.IsEmbeddedAsModal)
-		{
-			UIResponder responder = Native;
-			while (responder is not UINavigationController)
-				responder = responder.NextResponder;
-
-			if (responder is UINavigationController stack)
-				SwipeBackSupport.Attach(stack);
-		}
+			SwipeBackSupport.Attach(Native);
 
 		nameField.Focus();
 	}

@@ -6,48 +6,41 @@ public static class SwipeBackSupport
 {
 	sealed class Hook : UIGestureRecognizerDelegate
 	{
-		readonly UINavigationController stack;
-
 		public Func<bool>? CanPop { get; set; }
 
 		public Hook(
 			UINavigationController stack)
 		{
-			this.stack = stack;
-
-			if (stack.InteractivePopGestureRecognizer is UIGestureRecognizer swipe)
+			foreach (UIGestureRecognizer swipe in GetSwipes(stack))
 			{
 				swipe.AddTarget(Reassert);
 				Claim(swipe);
-			}
-
-			if (OperatingSystem.IsIOSVersionAtLeast(26)
-				&& stack.InteractiveContentPopGestureRecognizer is UIGestureRecognizer contentSwipe)
-			{
-				contentSwipe.AddTarget(Reassert);
-				Claim(contentSwipe);
 			}
 		}
 
 		
 		public override bool ShouldBegin(
 			UIGestureRecognizer recognizer) =>
-			stack.ViewControllers is { Length: > 1 }
+			FindStack(recognizer.View) is { ViewControllers.Length: > 1 } stack
 			&& stack.GetTransitionCoordinator() is null
 			&& CanPop?.Invoke() is not false;
 
 		
-		public void Reassert()
+		void Reassert(
+			NSObject sender)
+		{
+			if (FindStack((sender as UIGestureRecognizer)?.View) is UINavigationController stack)
+				Reassert(stack);
+		}
+
+		public void Reassert(
+			UINavigationController stack)
 		{
 			if (stack.TopViewController?.NavigationItem.HidesBackButton is not true)
 				return;
 
-			if (stack.InteractivePopGestureRecognizer is UIGestureRecognizer swipe)
+			foreach (UIGestureRecognizer swipe in GetSwipes(stack))
 				Claim(swipe);
-
-			if (OperatingSystem.IsIOSVersionAtLeast(26)
-				&& stack.InteractiveContentPopGestureRecognizer is UIGestureRecognizer contentSwipe)
-				Claim(contentSwipe);
 		}
 
 		void Claim(
@@ -59,22 +52,52 @@ public static class SwipeBackSupport
 	}
 	
 	
-	static readonly ConditionalWeakTable<UINavigationController, Hook> Hooks = new();
+	static readonly ConditionalWeakTable<UIGestureRecognizer, Hook> Hooks = new();
+
+
+	static IEnumerable<UIGestureRecognizer> GetSwipes(
+		UINavigationController stack)
+	{
+		if (stack.InteractivePopGestureRecognizer is UIGestureRecognizer swipe)
+			yield return swipe;
+
+		if (OperatingSystem.IsIOSVersionAtLeast(26)
+			&& stack.InteractiveContentPopGestureRecognizer is UIGestureRecognizer contentSwipe)
+			yield return contentSwipe;
+	}
+
+	static UINavigationController? FindStack(
+		UIResponder? responder)
+	{
+		while (responder is not null and not UINavigationController)
+		{
+			if (responder is UIViewController { NavigationController: UINavigationController stack })
+				return stack;
+
+			responder = responder.NextResponder;
+		}
+
+		return responder as UINavigationController;
+	}
 
 
 	public static void Attach(
-		UINavigationController stack,
+		UIView page,
 		Func<bool>? canPop = null)
 	{
-		Hook hook = Hooks.GetValue(stack, static stack => new Hook(stack));
+		if (FindStack(page) is not { InteractivePopGestureRecognizer: UIGestureRecognizer swipe } stack)
+			return;
+
+		Hook hook = Hooks.GetValue(swipe, _ => new Hook(stack));
 		hook.CanPop = canPop;
-		hook.Reassert();
+		hook.Reassert(stack);
 	}
 
 	public static void Reassert(
-		UINavigationController stack)
+		UIView page)
 	{
-		if (Hooks.TryGetValue(stack, out Hook? hook))
-			hook.Reassert();
+		if (FindStack(page) is { InteractivePopGestureRecognizer: UIGestureRecognizer swipe } stack
+			&& Hooks.TryGetValue(swipe, out Hook? hook))
+			hook.Reassert(stack);
 	}
 }

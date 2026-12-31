@@ -16,6 +16,10 @@ public partial class CalendarViewModel(
 	CalendarDetailsViewModel details,
 	EntryFlow flow) : ObservableObject
 {
+	bool IsOpening =>
+		OpenSettingsCommand.IsRunning || OpenDayCommand.IsRunning || OpenCurrentDayCommand.IsRunning;
+
+
 	async Task ShowDetailsAsync(
 		DateOnly date)
 	{
@@ -48,14 +52,14 @@ public partial class CalendarViewModel(
 
 	[RelayCommand]
 	Task OpenSettingsAsync() =>
-		navigator.PresentAsync<SettingsViewModel>(ModalStyle.FormSheet);
+		IsOpening ? Task.CompletedTask : navigator.PresentAsync<SettingsViewModel>(ModalStyle.FormSheet);
 
 
 	[RelayCommand]
 	async Task OpenDayAsync(
 		CalendarDaySummary summary)
 	{
-		if (summary.Key > currentDay.Value)
+		if (IsOpening || summary.Key > currentDay.Value)
 			return;
 
 		if (!summary.HasEntry && split.IsCollapsed)
@@ -70,6 +74,9 @@ public partial class CalendarViewModel(
 	[RelayCommand]
 	async Task OpenCurrentDayAsync()
 	{
+		if (IsOpening)
+			return;
+
 		DateOnly today = currentDay.Value;
 
 		if (await details.EnsureLoadedAsync(today) && details.Entry is null)

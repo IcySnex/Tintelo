@@ -7,8 +7,6 @@ namespace Tintelo.iOS.Views.Entries;
 
 public abstract class EntryStepView<TViewModel> : ContentView<TViewModel> where TViewModel : EntryStepViewModel
 {
-	UINavigationController? stack;
-
 	protected EntryStepView(TViewModel viewModel) : base(viewModel)
 	{
 		BackButtonStyle = BackButtonStyle.None;
@@ -66,8 +64,7 @@ public abstract class EntryStepView<TViewModel> : ContentView<TViewModel> where 
 			{
 				ConfirmLeave = ViewModel.Draft.HasChanges() ? ViewModel.ConfirmCloseAsync : null;
 
-				if (stack is not null)
-					SwipeBackSupport.Reassert(stack);
+				SwipeBackSupport.Reassert(Native);
 			};
 	}
 
@@ -75,13 +72,7 @@ public abstract class EntryStepView<TViewModel> : ContentView<TViewModel> where 
 	{
 		base.OnAppeared();
 
-		UIResponder responder = Native;
-		while (responder is not UINavigationController)
-			responder = responder.NextResponder;
-
-		stack = responder as UINavigationController;
-		if (stack is not null)
-			SwipeBackSupport.Attach(stack, ViewModel.IsFirst ? CanSwipeBack : null);
+		SwipeBackSupport.Attach(Native, ViewModel.IsFirst ? CanSwipeBack : null);
 	}
 
 

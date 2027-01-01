@@ -1,9 +1,26 @@
+using Foundation;
 using SkeleKit;
+using UIKit;
 
 namespace Tintelo.iOS.Elements;
 
 public class TitleValuePanel : Panel
 {
+	static bool FitsInTwoLines(
+		UILabel label,
+		double width)
+	{
+		string[] words = (label.Text ?? "").Split(' ');
+		UIStringAttributes attributes = new() { Font = label.Font };
+
+		bool Fits(
+			string[] line) =>
+			Math.Ceiling(new NSString(string.Join(' ', line)).GetSizeUsingAttributes(attributes).Width) <= width;
+
+		return Enumerable.Range(1, words.Length).Any(count => Fits(words[..count]) && Fits(words[count..]));
+	}
+
+
 	public double Spacing { get; set; }
 
 
@@ -16,11 +33,10 @@ public class TitleValuePanel : Panel
 		View title = Children[0];
 		View? value = Children.ElementAtOrDefault(1);
 
-		title.Measure(Size.Infinity);
 		value?.Measure(Size.Infinity);
 
 		double valueWidth = value is { DesiredSize.Width: > 0 } ? value.DesiredSize.Width + Spacing : 0;
-		isStacked = valueWidth > 0 && title.DesiredSize.Width + valueWidth > availableSize.Width;
+		isStacked = valueWidth > 0 && !FitsInTwoLines((UILabel)title.Native, availableSize.Width - valueWidth);
 
 		if (!isStacked)
 		{

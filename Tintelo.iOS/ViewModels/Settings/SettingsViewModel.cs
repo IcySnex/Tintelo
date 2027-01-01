@@ -185,14 +185,14 @@ public partial class SettingsViewModel : ObservableObject
 
 		(string Name, ActivityIcon Icon, string Color)[] sampleActivities =
 		[
-			("Work", ActivityIcon.Work, "#3B82F6"),
-			("Family", ActivityIcon.Family, "#F97316"),
-			("Sport", ActivityIcon.Sport, "#22C55E"),
-			("Friends", ActivityIcon.Friends, "#A855F7"),
-			("Health", ActivityIcon.Health, "#EF4444"),
-			("Travel", ActivityIcon.Travel, "#06B6D4"),
-			("Creative", ActivityIcon.Creative, "#EC4899"),
-			("Food", ActivityIcon.Food, "#EAB308")
+			("Work", ActivityIcon.Work, "#457B9D"),
+			("Family", ActivityIcon.Family, "#F4A261"),
+			("Sport", ActivityIcon.Sport, "#8AB17D"),
+			("Friends", ActivityIcon.Friends, "#8A7AA5"),
+			("Health", ActivityIcon.Health, "#E76F51"),
+			("Travel", ActivityIcon.Travel, "#2A9D8F"),
+			("Creative", ActivityIcon.Creative, "#D17A9E"),
+			("Food", ActivityIcon.Food, "#E9C46A")
 		];
 
 		string[] sampleJournals =

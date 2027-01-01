@@ -98,6 +98,7 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 
 			GroupedItemsSource = viewModel.Sections,
 			SelectedItems = viewModel.SelectedActivities,
+			ItemCommand = viewModel.EditCommand,
 			ReorderCommand = viewModel.ReorderCommand,
 
 			SwipeActions =
@@ -150,6 +151,5 @@ public class ActivitiesView : ContentView<ActivitiesViewModel>
 	protected override void OnDisappeared()
 	{
 		ViewModel.IsEditing = false;
-		ViewModel.SelectedActivities.Clear();
 	}
 }

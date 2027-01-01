@@ -75,6 +75,13 @@ public partial class ActivitiesViewModel : ObservableObject
 	
 	[ObservableProperty]
 	public partial bool IsEditing { get; set; }
+
+	partial void OnIsEditingChanged(
+		bool value)
+	{
+		if (!value)
+			SelectedActivities.Clear();
+	}
 	
 	
 	void Move(
@@ -139,7 +146,18 @@ public partial class ActivitiesViewModel : ObservableObject
 	
 	[RelayCommand]
 	Task AddAsync() =>
-		navigator.PushAsync(new NewActivityViewModel(navigator, repository, ActiveSection.Items.Add));
+		navigator.PushAsync(new ActivityEditorViewModel(navigator, repository, null, ActiveSection.Items.Add));
+
+	[RelayCommand]
+	Task EditAsync(
+		Activity activity) =>
+		navigator.PushAsync(new ActivityEditorViewModel(navigator, repository, activity, updated =>
+		{
+			ActivitySection section = updated.IsArchived ? ArchivedSection : ActiveSection;
+			section.Items[section.Items.IndexOf(activity)] = updated;
+
+			_ = details.LoadAsync(details.Date);
+		}));
 
 
 	[RelayCommand(AllowConcurrentExecutions = true)]

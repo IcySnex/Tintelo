@@ -339,8 +339,11 @@
 	<data name="Activities_Delete_Description" xml:space="preserve">
 		<value>Das löscht das Element für immer aus allen alten Einträgen. OwO, gruselig!</value>
 	</data>
-	<data name="Activities_New" xml:space="preserve">
+	<data name="Activities_NewActivity" xml:space="preserve">
 		<value>Neue Aktivität</value>
+	</data>
+	<data name="Activities_EditActivity" xml:space="preserve">
+		<value>Aktivität bearbeiten</value>
 	</data>
 	<data name="Activities_Save" xml:space="preserve">
 		<value>Speichern</value>
@@ -363,7 +366,7 @@
 	<data name="Activities_Delete_Failed" xml:space="preserve">
 		<value>Es sieht so aus, als wäre das Löschen dieser Aktivität fehlgeschlagen. Bitte versuche es erneut.</value>
 	</data>
-	<data name="Activities_Create_Failed" xml:space="preserve">
+	<data name="Activities_Save_Failed" xml:space="preserve">
 		<value>Es sieht so aus, als wäre das Speichern dieser Aktivität fehlgeschlagen. Bitte versuche es erneut.</value>
 	</data>
 	<data name="Activities_Archive_Failed" xml:space="preserve">

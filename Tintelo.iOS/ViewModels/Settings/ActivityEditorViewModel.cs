@@ -8,10 +8,11 @@ using Tintelo.iOS.Utils.Extensions;
 
 namespace Tintelo.iOS.ViewModels.Settings;
 
-public partial class NewActivityViewModel(
+public partial class ActivityEditorViewModel(
 	INavigator navigator,
 	ActivityRepository repository,
-	Action<Activity> created,
+	Activity? existing,
+	Action<Activity> saved,
 	bool isEmbeddedAsModal = false,
 	Func<Task>? close = null) : ObservableObject
 {
@@ -31,30 +32,34 @@ public partial class NewActivityViewModel(
 	];
 	
 	
+	public bool IsNew => existing is null;
+	
 	public bool IsEmbeddedAsModal => isEmbeddedAsModal;
 
 	public bool CanClose => close is not null;
 
 	
 	[ObservableProperty]
-	public partial ActivityIcon? Icon { get; set; }
+	public partial ActivityIcon? Icon { get; set; } = existing?.Icon;
 
 	[ObservableProperty]
 	[NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-	public partial string Name { get; set; } = string.Empty;
+	public partial string Name { get; set; } = existing?.Name ?? string.Empty;
 	
 
 	[ObservableProperty]
 	[NotifyPropertyChangedFor(nameof(Color))]
-	public partial Color? SelectedPreset { get; set; } = Presets[0];
+	public partial Color? SelectedPreset { get; set; } = existing is null
+		? Presets[0]
+		: Presets.Cast<Color?>().FirstOrDefault(preset => preset == existing.Color.ToColor());
 
 	[ObservableProperty]
 	[NotifyPropertyChangedFor(nameof(Color))]
-	public partial double Hue { get; set; } = 0.2052;
+	public partial double Hue { get; set; } = existing?.Color.ToColor().ToHsb().Hue ?? 0.2052;
 
 	[ObservableProperty]
 	[NotifyPropertyChangedFor(nameof(Color))]
-	public partial double Saturation { get; set; } = 0.4020;
+	public partial double Saturation { get; set; } = Math.Max(0.2, existing?.Color.ToColor().ToHsb().Saturation ?? 0.4020);
 
 	public Color Color => SelectedPreset ?? Color.FromHsb(Hue, Saturation, 0.8);
 
@@ -76,10 +81,21 @@ public partial class NewActivityViewModel(
 	[RelayCommand(CanExecute = nameof(CanSave))]
 	async Task SaveAsync()
 	{
-		if (await repository.CreateAsync(Name, Icon, Color.ToHex()).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Create_Failed) is not Activity activity)
-			return;
+		Activity? activity;
+		if (existing is null)
+		{
+			activity = await repository.CreateAsync(Name, Icon, Color.ToHex()).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Save_Failed);
+			if (activity is null)
+				return;
+		}
+		else
+		{
+			activity = existing with { Name = Name.Trim(), Icon = Icon, Color = Color.ToHex() };
+			if (await repository.UpdateAsync(activity.Id, activity.Name, activity.Icon, activity.Color, activity.IsArchived).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Save_Failed) is null)
+				return;
+		}
 
-		created(activity);
+		saved(activity);
 		await navigator.PopAsync();
 	}
 	

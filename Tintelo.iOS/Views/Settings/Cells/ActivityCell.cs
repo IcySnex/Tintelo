@@ -39,6 +39,8 @@ public sealed class ActivityCell : ItemView<Activity>
 				]
 			});
 
+		Accessories.Add(new DisclosureAccessory { Display = AccessoryDisplay.WhenNotEditing });
+
 		Content = new Grid
 		{
 			Margin = new(16, 0),

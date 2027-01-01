@@ -10,7 +10,7 @@ using Tintelo.iOS.ViewModels.Settings;
 namespace Tintelo.iOS.Views.Settings;
 
 [Page]
-public class NewActivityView : ContentView<NewActivityViewModel>
+public class ActivityEditorView : ContentView<ActivityEditorViewModel>
 {
 	static double SelectedColorPillOffset(
 		Color? preset)
@@ -21,7 +21,7 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 		const double spacing = 12;
 		
 		return preset.HasValue
-			? circle + spacing + divider + spacing + NewActivityViewModel.Presets.IndexOf(preset.Value) * (circle + spacing) + (circle - pill) / 2.0
+			? circle + spacing + divider + spacing + ActivityEditorViewModel.Presets.IndexOf(preset.Value) * (circle + spacing) + (circle - pill) / 2.0
 			: (circle - pill) / 2.0;
 	}
 
@@ -43,12 +43,12 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 	readonly ColorSlider hueSlider;
 	readonly ColorSlider saturationSlider;
 
-	public NewActivityView(NewActivityViewModel viewModel) : base(viewModel)
+	public ActivityEditorView(ActivityEditorViewModel viewModel) : base(viewModel)
 	{
 		RelayCommand<Color?> selectColorCommand = new(Select);
 		
 		
-		Title = Texts.Activities_New;
+		Title = viewModel.IsNew ? Texts.Activities_NewActivity : Texts.Activities_EditActivity;
 		Background = Colors.GroupedBackground;
 		
 		MinimumContentInsets = new Thickness(0, 0, 0, 34); // since also visible in entry flow sheet
@@ -221,7 +221,7 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 														Margin = new(0, 6),
 													},
 													
-													NewActivityViewModel.Presets.Select((preset, index) => new Border
+													ActivityEditorViewModel.Presets.Select((preset, index) => new Border
 													{
 														Height = 36,
 														Width = 36,
@@ -298,7 +298,8 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 		if (ViewModel.IsEmbeddedAsModal)
 			SwipeBackSupport.Attach(Native);
 
-		nameField.Focus();
+		if (ViewModel.IsNew)
+			nameField.Focus();
 	}
 
 	
@@ -308,12 +309,12 @@ public class NewActivityView : ContentView<NewActivityViewModel>
 	{
 		switch (e.PropertyName)
 		{
-			case nameof(NewActivityViewModel.Hue):
+			case nameof(ActivityEditorViewModel.Hue):
 				hueSlider.Value = ViewModel.Hue;
 				saturationSlider.Gradient = SaturationColors(ViewModel.Hue);
 				break;
 
-			case nameof(NewActivityViewModel.Saturation):
+			case nameof(ActivityEditorViewModel.Saturation):
 				saturationSlider.Value = (ViewModel.Saturation - 0.2) / 0.45;
 				break;
 		}

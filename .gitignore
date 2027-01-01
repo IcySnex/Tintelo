@@ -10,5 +10,6 @@ obj/
 .DS_Store
 cscargs.json
 
+Development/
 PLAN.md
 tintelo.json

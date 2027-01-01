@@ -1,4 +1,4 @@
-// dotnet publish Tintelo.iOS/Tintelo.iOS.csproj -f net10.0-ios27.1 -c Release -p:RuntimeIdentifier=ios-arm64 -p:BuildIpa=true
+// dotnet publish Tintelo.iOS/Tintelo.iOS.csproj -f net10.0-ios27.3 -c Release -p:RuntimeIdentifier=ios-arm64 -p:BuildIpa=true
 
 using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;

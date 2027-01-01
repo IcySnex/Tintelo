@@ -5,11 +5,18 @@ namespace Tintelo.iOS.Views.Settings.Cells;
 
 public sealed class SettingsNavigationRowCell : SettingsRowCell<SettingsNavigationRow>
 {
-	readonly LabelAccessory labelAccessory;
+	readonly Label valueView;
 
 	public SettingsNavigationRowCell()
 	{
-		Accessories.Add(labelAccessory = new LabelAccessory());
+		ContainerView.Margin = new(16, 4, 8, 4);
+
+		TitleValueView.Children.Add(valueView = new Label
+		{
+			VerticalAlignment = VerticalAlignment.Center,
+			
+			TextColor = Colors.SecondaryLabel
+		});
 		Accessories.Add(new DisclosureAccessory());
 	}
 	
@@ -17,6 +24,6 @@ public sealed class SettingsNavigationRowCell : SettingsRowCell<SettingsNavigati
 	protected override void OnItemChanged(
 		SettingsNavigationRow item)
 	{
-		labelAccessory.Text = item.Text ?? default;
+		valueView.Text = item.Text ?? default;
 	}
 }

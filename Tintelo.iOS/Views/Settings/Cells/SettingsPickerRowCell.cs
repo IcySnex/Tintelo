@@ -11,9 +11,9 @@ public sealed class SettingsPickerRowCell : SettingsRowCell<SettingsPickerRow>
 	{
 		HighlightBackground = null;
 
-		ContainerView.Columns.Add(GridLength.Auto);
-		ContainerView.Children.Add((picker = new Picker<string>
+		TitleValueView.Children.Add(picker = new Picker<string>
 		{
+			HorizontalAlignment = HorizontalAlignment.Start,
 			VerticalAlignment = VerticalAlignment.Center,
 			Padding = OperatingSystem.IsIOSVersionAtLeast(26) ? null : Thickness.Zero,
 			
@@ -21,7 +21,7 @@ public sealed class SettingsPickerRowCell : SettingsRowCell<SettingsPickerRow>
 			Kind = OperatingSystem.IsIOSVersionAtLeast(26) ? ButtonStyle.Tinted : ButtonStyle.Plain,
 			
 			ItemsSource = Bind(item => item.Options)
-		}).Column(2));
+		});
 	}
 
 

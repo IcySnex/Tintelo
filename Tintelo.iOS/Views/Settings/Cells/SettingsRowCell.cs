@@ -1,4 +1,5 @@
 using SkeleKit;
+using Tintelo.iOS.Elements;
 using Tintelo.iOS.Models.Settings;
 
 namespace Tintelo.iOS.Views.Settings.Cells;
@@ -8,6 +9,7 @@ public abstract class SettingsRowCell<TRow> : ItemView<TRow>
 {
 	protected Grid ContainerView { get; }
 	protected Image IconView { get; }
+	protected TitleValuePanel TitleValueView { get; }
 	protected Label TextView { get; }
 	
 	protected SettingsRowCell()
@@ -37,13 +39,22 @@ public abstract class SettingsRowCell<TRow> : ItemView<TRow>
 					Source = Bind(row => row.Icon)
 						.ConvertTo(icon => ImageSource.Symbol(icon, scale: SymbolScale.Small))
 				}),
-				(TextView = new()
+				(TitleValueView = new()
 				{
 					VerticalAlignment = VerticalAlignment.Center,
-					Margin = new(0, 4),
+					Spacing = 16,
 					
-					Text = Bind(row => row.Title),
-					MaxLines = 2
+					Children =
+					{
+						(TextView = new()
+						{
+							VerticalAlignment = VerticalAlignment.Center,
+							Margin = new(0, 4),
+							
+							Text = Bind(row => row.Title),
+							MaxLines = 2
+						})
+					}
 				}).Column(1)
 			}
 		};

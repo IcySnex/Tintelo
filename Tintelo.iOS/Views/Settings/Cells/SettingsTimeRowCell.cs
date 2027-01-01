@@ -11,10 +11,10 @@ public sealed class SettingsTimeRowCell : SettingsRowCell<SettingsTimeRow>
 	{
 		HighlightBackground = null;
 
-		ContainerView.Columns.Add(GridLength.Auto);
-		ContainerView.Children.Add((picker = new DatePicker
+		TitleValueView.Children.Add(picker = new DatePicker
 		{
 			Width = 100,
+			HorizontalAlignment = HorizontalAlignment.Start,
 			VerticalAlignment = VerticalAlignment.Center,
 			
 			Mode = DatePickerMode.Time,
@@ -22,7 +22,7 @@ public sealed class SettingsTimeRowCell : SettingsRowCell<SettingsTimeRow>
 			Maximum = Bind(item => item.Maximum),
 			
 			Tint = Colors.SecondaryLabel
-		}).Column(2));
+		});
 	}
 
 

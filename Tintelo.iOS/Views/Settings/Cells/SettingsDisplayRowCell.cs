@@ -5,19 +5,24 @@ namespace Tintelo.iOS.Views.Settings.Cells;
 
 public sealed class SettingsDisplayRowCell : SettingsRowCell<SettingsDisplayRow>
 {
-	readonly LabelAccessory labelAccessory;
+	readonly Label valueView;
 	
 	public SettingsDisplayRowCell()
 	{
 		HighlightBackground = null;
 		
-		Accessories.Add(labelAccessory = new LabelAccessory());
+		TitleValueView.Children.Add(valueView = new Label
+		{
+			VerticalAlignment = VerticalAlignment.Center,
+			
+			TextColor = Colors.SecondaryLabel
+		});
 	}
 
 
 	protected override void OnItemChanged(
 		SettingsDisplayRow item)
 	{
-		labelAccessory.Text = item.Text;
+		valueView.Text = item.Text;
 	}
 }

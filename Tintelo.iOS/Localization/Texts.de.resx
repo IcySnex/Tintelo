@@ -334,7 +334,7 @@
 		<value>Uff, ziemlich leer hier :(&#xA;Es sieht so aus, als hättest du noch keine Aktivitäten.</value>
 	</data>
 	<data name="Activities_Empty_CallToAction" xml:space="preserve">
-		<value>Aktivität hinzufügen</value>
+		<value>Neue Aktivität</value>
 	</data>
 	<data name="Activities_Delete_Description" xml:space="preserve">
 		<value>Das löscht das Element für immer aus allen alten Einträgen. OwO, gruselig!</value>

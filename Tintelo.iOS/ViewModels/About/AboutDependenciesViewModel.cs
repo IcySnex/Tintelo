@@ -11,7 +11,7 @@ public partial class AboutDependenciesViewModel(
 	[
 		new("SkeleKit", "IcySnex", "0.1.15", "https://icysnex.github.io/SkeleKit/"),
 		new("CommunityToolkit.Mvvm", "Microsoft & .NET Foundation", "8.4.2", "https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/"),
-		new("Microsoft.Data.Sqlite", "Microsoft", "10.0.12", "https://learn.microsoft.com/dotnet/standard/data/sqlite"),
+		new("Microsoft.Data.Sqlite", "Microsoft", "11.0.1", "https://learn.microsoft.com/dotnet/standard/data/sqlite"),
 		new("Aigamo.ResXGenerator", "ycanardeau", "4.4.0", "https://github.com/ycanardeau/ResXGenerator")
 	];
 

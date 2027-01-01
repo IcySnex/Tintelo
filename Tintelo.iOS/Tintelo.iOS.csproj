@@ -1,13 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFramework>net10.0-ios27.3</TargetFramework>
+		<TargetFramework>net11.0-ios27.3</TargetFramework>
 		
 		<OutputType>Exe</OutputType>
 		<ApplicationId>com.icysnex.tintelo</ApplicationId>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>true</ImplicitUsings>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-		<EnableSGenConc>true</EnableSGenConc>
 
 		<NeutralLanguage>en</NeutralLanguage>
 		<SupportedOSPlatformVersion>15.5</SupportedOSPlatformVersion>
@@ -24,12 +23,16 @@
 	<PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
 		<CodesignKey>iPhone Developer</CodesignKey>
 		<PublishAot>true</PublishAot>
+
+		<Registrar>managed-static</Registrar>
+		<PrepareAssemblies>false</PrepareAssemblies>
+		<PostProcessAssemblies>false</PostProcessAssemblies>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<!--<PackageReference Include="SkeleKit.iOS" Version="0.1.14" />-->
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.12" />
+		<PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
 		<PackageReference Include="Aigamo.ResXGenerator" Version="4.4.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>

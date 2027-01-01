@@ -1,5 +1,6 @@
 // dotnet publish Tintelo.iOS/Tintelo.iOS.csproj -f net10.0-ios27.1 -c Release -p:RuntimeIdentifier=ios-arm64 -p:BuildIpa=true
 
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using SkeleKit;
@@ -8,12 +9,15 @@ using Tintelo.iOS.Logging;
 using Tintelo.iOS.Models.Config;
 using Tintelo.iOS.Services;
 using Tintelo.iOS.Utils;
+using Tintelo.iOS.Utils.Extensions;
 using Tintelo.iOS.ViewModels;
 using Tintelo.iOS.ViewModels.About;
 using Tintelo.iOS.ViewModels.Calendar;
 using Tintelo.iOS.ViewModels.Settings;
 using Tintelo.iOS.Views;
 using Tintelo.iOS.Views.Calendar;
+
+CultureInfo.SetCurrentCalendar<GregorianCalendar>();
 
 SkeleApplication.CreateBuilder()
 	.ConfigureLogging(logging =>

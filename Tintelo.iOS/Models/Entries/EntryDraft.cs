@@ -32,7 +32,7 @@ public class EntryDraft
 
 	public DateOnly Date { get; }
 
-	public Entry? Existing { get; }
+	public Entry? Existing { get; set; }
 
 	public bool IsEmbeddedAsPush { get; }
 

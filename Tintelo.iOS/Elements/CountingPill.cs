@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using SkeleKit;
 using Tintelo.iOS.Localization;
@@ -118,6 +119,28 @@ public class CountingPill : Border
 
 	public Action<int>? CountChanged { get; set; }
 
+	public ICommand? EditCommand
+	{
+		get;
+		set
+		{
+			field = value;
+
+			Apply();
+		}
+	}
+
+	public ICommand? DeleteCommand
+	{
+		get;
+		set
+		{
+			field = value;
+
+			Apply();
+		}
+	}
+
 
 	void ChangeCount(
 		int value)
@@ -141,7 +164,7 @@ public class CountingPill : Border
 		switch (Mode)
 		{
 			case CountMode.HoldToChoose:
-				for (int option = 1; option <= 9; option++)
+				for (int option = 1; option <= 5; option++)
 				{
 					int value = option;
 					ContextMenu.Items.Add(new MenuAction
@@ -170,5 +193,25 @@ public class CountingPill : Border
 				});
 				break;
 		}
+
+		MenuGroup group = new();
+		if (EditCommand is not null)
+			group.Items.Add(new MenuAction
+			{
+				Text = Texts.Activities_Edit,
+				Icon = ImageSource.Symbol("pencil"),
+				Command = new RelayCommand(() => EditCommand.Execute(TapCommandParameter))
+			});
+		if (DeleteCommand is not null)
+			group.Items.Add(new MenuAction
+			{
+				Text = Texts.Activities_Delete,
+				Icon = ImageSource.Symbol("trash"),
+				IsDestructive = true,
+				Command = new RelayCommand(() => DeleteCommand.Execute(TapCommandParameter))
+			});
+
+		if (group.Items.Count > 0)
+			ContextMenu.Items.Add(group);
 	}
 }

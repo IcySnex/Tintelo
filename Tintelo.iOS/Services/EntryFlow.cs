@@ -4,6 +4,7 @@ using Tintelo.iOS.Models.Config;
 using Tintelo.iOS.Models.Entries;
 using Tintelo.iOS.Models.Journal;
 using Tintelo.iOS.Utils.Extensions;
+using Tintelo.iOS.ViewModels.Calendar;
 using Tintelo.iOS.ViewModels.Entries;
 
 namespace Tintelo.iOS.Services;
@@ -15,6 +16,10 @@ public class EntryFlow(
 	ActivityRepository activities,
 	EntryRepository entries)
 {
+	// set when shown... man i know this is ugly, but do it better. i dare you!
+	CalendarDetailsViewModel details = null!;
+
+
 	async Task<EntryStepViewModel?> CreateStepAsync(
 		EntryDraft draft,
 		EntryStep step) =>
@@ -23,7 +28,7 @@ public class EntryFlow(
 			EntryStep.Mood => new EntryMoodViewModel(navigator, this, draft),
 			
 			EntryStep.Activities => await activities.GetAsync(includeArchived: true).OrShowAlertWhenFailsAsync(navigator, Texts.Activities_Load_Failed) is IReadOnlyList<Activity> all 
-				? new EntryActivitiesViewModel(navigator, this, draft, config, activities, all)
+				? new EntryActivitiesViewModel(navigator, this, draft, config, activities, details, all)
 				: null,
 			
 			EntryStep.Journal => new EntryJournalViewModel(navigator, this, draft),
@@ -32,13 +37,13 @@ public class EntryFlow(
 		};
 
 
-	public event Func<DateOnly, Task>? Saved;
-
-
 	public async Task ShowAsync(
+		CalendarDetailsViewModel details,
 		DateOnly date,
 		bool push = false)
 	{
+		this.details = details;
+
 		Entry? existing;
 		try
 		{
@@ -78,8 +83,8 @@ public class EntryFlow(
 
 			calendar.SetDay(draft.Date, draft.Mood, draft.HasValue(EntryStep.Journal));
 
-			if (Saved is not null)
-				await Saved(draft.Date);
+			if (details.Date == draft.Date)
+				await details.LoadAsync(draft.Date);
 
 			await CloseAsync(draft);
 		}

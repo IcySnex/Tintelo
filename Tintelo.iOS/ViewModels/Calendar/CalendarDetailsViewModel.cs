@@ -37,8 +37,6 @@ public partial class CalendarDetailsViewModel : ObservableObject
 		this.flow = flow;
 
 		Date = currentDay.Value;
-
-		flow.Saved += date => date == Date ? LoadAsync(date) : Task.CompletedTask;
 	}
 
 
@@ -89,11 +87,11 @@ public partial class CalendarDetailsViewModel : ObservableObject
 
 	[RelayCommand]
 	Task AddAsync() =>
-		flow.ShowAsync(Date);
+		flow.ShowAsync(this, Date);
 
 	[RelayCommand]
 	Task EditAsync() =>
-		flow.ShowAsync(Date, split.IsCollapsed);
+		flow.ShowAsync(this, Date, split.IsCollapsed);
 
 	[RelayCommand]
 	async Task DeleteAsync()

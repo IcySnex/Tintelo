@@ -64,7 +64,7 @@ public partial class CalendarViewModel(
 
 		if (!summary.HasEntry && split.IsCollapsed)
 		{
-			await flow.ShowAsync(summary.Key);
+			await flow.ShowAsync(details, summary.Key);
 			return;
 		}
 
@@ -81,7 +81,7 @@ public partial class CalendarViewModel(
 
 		if (await details.EnsureLoadedAsync(today) && details.Entry is null)
 		{
-			await flow.ShowAsync(today);
+			await flow.ShowAsync(details, today);
 			return;
 		}
 

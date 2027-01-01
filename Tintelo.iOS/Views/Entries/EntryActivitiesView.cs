@@ -40,16 +40,7 @@ public class EntryActivitiesView : EntryStepView<EntryActivitiesViewModel>
 				
 						Children =
 						{
-							ViewModel.Activities.Select(activity => new CountingPill
-							{
-								Text = activity.Name,
-								SymbolName = activity.Icon is null ? null : activity.Icon.ToSymbol(),
-								Color = activity.Color.ToColor(),
-								Mode = ViewModel.CountMode,
-								Count = ViewModel.GetCount(activity),
-								CountChanged = count => ViewModel.SetCount(activity, count),
-								TapCommandParameter = activity
-							}),
+							ViewModel.Activities.Select(CreatePill),
 							new StackPanel
 							{
 								Orientation = Orientation.Horizontal,
@@ -122,8 +113,31 @@ public class EntryActivitiesView : EntryStepView<EntryActivitiesViewModel>
 	}
 
 
+	CountingPill CreatePill(
+		Activity activity) =>
+		new()
+		{
+			Text = activity.Name,
+			SymbolName = activity.Icon is null ? null : activity.Icon.ToSymbol(),
+			Color = activity.Color.ToColor(),
+			Mode = ViewModel.CountMode,
+			Count = ViewModel.GetCount(activity),
+			CountChanged = count => ViewModel.SetCount(activity, count),
+			EditCommand = ViewModel.EditCommand,
+			DeleteCommand = ViewModel.DeleteCommand,
+			TapCommandParameter = activity
+		};
+
+
 	void OnViewModelActivitiesCollectionChanged(object? sender, NotifyCollectionChangedEventArgs args)
 	{
+		if (args.Action == NotifyCollectionChangedAction.Replace)
+		{
+			wrapperPanel.Children.Remove(wrapperPanel.Children[args.NewStartingIndex]);
+			wrapperPanel.Children.Insert(args.NewStartingIndex, CreatePill((Activity)args.NewItems![0]!));
+			return;
+		}
+
 		Animate(Animation.Spring(0.35), () =>
 		{
 			if (args.OldItems is not null)
@@ -132,7 +146,7 @@ public class EntryActivitiesView : EntryStepView<EntryActivitiesViewModel>
 					if (wrapperPanel.Children.FirstOrDefault(child => child.TapCommandParameter as Activity == activity) is View child)
 						wrapperPanel.Children.Remove(child);
 
-					if (activity.IsArchived)
+					if (ViewModel.ArchivedActivities.Contains(activity))
 						archivedButton.Menu!.Items.Insert(ViewModel.ArchivedActivities.TakeWhile(archived => archived != activity).Count(), new MenuAction
 						{
 							Text = activity.Name,
@@ -149,18 +163,9 @@ public class EntryActivitiesView : EntryStepView<EntryActivitiesViewModel>
 			if (args.NewItems is not null)
 				foreach (Activity activity in args.NewItems.Cast<Activity>())
 				{
-					wrapperPanel.Children.Insert(wrapperPanel.Children.Count - 1, new CountingPill
-					{
-						Text = activity.Name,
-						SymbolName = activity.Icon is null ? null : activity.Icon.ToSymbol(),
-						Color = activity.Color.ToColor(),
-						Mode = ViewModel.CountMode,
-						Count = ViewModel.GetCount(activity),
-						CountChanged = count => ViewModel.SetCount(activity, count),
-						TapCommandParameter = activity
-					});
+					wrapperPanel.Children.Insert(wrapperPanel.Children.Count - 1, CreatePill(activity));
 					
-					if (activity.IsArchived && archivedButton.Menu!.Items.FirstOrDefault(item => item.CommandParameter as Activity == activity) is MenuAction action)
+					if (activity.IsArchived && archivedButton.Menu!.Items.OfType<MenuAction>().FirstOrDefault(item => item.CommandParameter as Activity == activity) is MenuAction action)
 						archivedButton.Menu!.Items.Remove(action);
 				}
 

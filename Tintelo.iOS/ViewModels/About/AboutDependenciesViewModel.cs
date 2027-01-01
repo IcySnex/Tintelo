@@ -16,7 +16,7 @@ public partial class AboutDependenciesViewModel(
 	];
 
 	
-	[RelayCommand(AllowConcurrentExecutions = true)]
+	[RelayCommand]
 	Task OpenDependencyUrlAsync(
 		Dependency dependency) =>
 		navigator.OpenUrlAsync(dependency.Url);

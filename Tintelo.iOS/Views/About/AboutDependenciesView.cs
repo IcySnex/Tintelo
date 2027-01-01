@@ -48,7 +48,7 @@ public class AboutDependenciesView : ContentView<AboutDependenciesViewModel>
 				
 				Kind = ButtonStyle.Tinted,
 				
-				Command = viewModel.OpenDependencyUrlCommand,
+				Command = viewModel.OpenDependencyUrlCommand.SilentCanExecute(),
 				CommandParameter = dependency
 			});
 	}

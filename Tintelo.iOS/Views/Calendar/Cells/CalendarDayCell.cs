@@ -73,8 +73,7 @@ public class CalendarDayCell: ItemView<CalendarDaySummary>
 						Height = 4,
 						HorizontalAlignment = HorizontalAlignment.Center,
 						VerticalAlignment = VerticalAlignment.End,
-						Margin = new Thickness(0, 0, 0, 6),
-					
+
 						CornerRadius = 2
 					})
 				}
@@ -122,6 +121,7 @@ public class CalendarDayCell: ItemView<CalendarDaySummary>
 		contentBorder.Width = size;
 		contentBorder.Height = size;
 		contentBorder.CornerRadius = size / 2;
+		dotBorder.Margin = new Thickness(0, 0, 0, Math.Clamp(size / 4 - 5, 0, 6)); // halfway between the number and the edge
 
 		return base.ArrangeOverride(finalSize);
 	}
